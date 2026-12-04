@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Photo & Sign Resizer — AllTypeSmartTool.com</title>
+  <meta name="description" content="Resize SSC, UPSC, Railway, IBPS exam passport photo and signature to exact KB size (20KB, 50KB) and dimensions instantly." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131b2e;
+      --card2: #19243d;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #26334d;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, #131c36, #1c1842);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px; display: flex; justify-content: space-between;
+      align-items: center; position: sticky; top: 0; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .back-btn {
+      background: rgba(255,255,255,0.08); color: #fff; text-decoration: none;
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 16px; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .badge-btn {
+      background: rgba(79,70,229,0.25); border: 1px solid rgba(99,102,241,0.5);
+      color: #fff; padding: 6px 10px; border-radius: 20px; font-size: 11px;
+      font-weight: 700; cursor: pointer;
+    }
+    .badge-btn.green { background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+    .status-strip {
+      background: #131b2e; border-bottom: 1px solid var(--border);
+      padding: 8px 16px; font-size: 12px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: #e2e8f0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0f172a; color: #fff; font-size: 14px;
+    }
+    input[type="file"] { padding: 8px; background: var(--card2); cursor: pointer; }
+    .btn {
+      padding: 10px 14px; border: none; border-radius: 8px; font-size: 13px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--accent); color: #052e16; }
+    .btn-warning { background: var(--warning); color: #451a03; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 11px; }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-chip {
+      background: var(--card2); border: 1px solid var(--border); color: #cbd5e1;
+      padding: 7px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .preset-chip.active { background: var(--primary); border-color: #818cf8; color: #fff; }
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .preview-box {
+      background: #0f172a; border: 1px dashed var(--border); border-radius: 12px;
+      padding: 12px; text-align: center;
+    }
+    .preview-box img { max-width: 100%; max-height: 220px; border-radius: 6px; border: 1px solid #334155; }
+    .meta-tag {
+      display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 12px;
+      font-size: 11px; font-weight: 700; background: rgba(16,185,129,0.15); color: #34d399;
+    }
+    .hidden { display: none !important; }
+    .auth-wrap { max-width: 420px; margin: 24px auto; }
+    .tab-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-row button { flex: 1; }
+    .modal {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.85); display: flex;
+      align-items: center; justify-content: center; padding: 14px; z-index: 999;
+    }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 460px; width: 100%; padding: 18px; max-height: 92vh; overflow-y: auto;
+    }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .plan-card {
+      background: #0f172a; border: 2px solid var(--border); border-radius: 10px;
+      padding: 10px 6px; text-align: center; cursor: pointer;
+    }
+    .plan-card.selected { border-color: var(--accent); background: rgba(16,185,129,0.12); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { color: var(--muted); background: #0f172a; }
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #052e16; padding: 10px 18px; border-radius: 30px;
+      font-size: 13px; font-weight: 800; z-index: 1200; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <a href="index.html" class="back-btn">← Tools</a>
+    <div>
+      <h1>Exam Photo & Sign Resizer</h1>
+      <small style="font-size:11px; color:#94a3b8;">SSC • UPSC • Railway • IBPS Exact KB</small>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="badge-btn green" data-action="openPlans">₹3/Day Plans ⭐</button>
+    <button type="button" class="badge-btn" data-action="openAdmin">Admin ⚙️</button>
+    <button type="button" class="badge-btn hidden" id="btnLogout" data-action="logout">Logout</button>
+  </div>
+</header>
+
+<div class="status-strip">
+  <span id="userStatusText">👤 Guest Mode — Register for 3-Day Free Trial</span>
+  <span id="planBadgeText" style="color:#34d399; font-weight:700;">₹3/Day • ₹80/Mo</span>
+</div>
+
+<!-- AUTH SCREEN -->
+<div id="screenAuth" class="container auth-wrap">
+  <div class="card">
+    <div class="tab-row">
+      <button type="button" class="btn btn-primary" id="tabLoginBtn" data-action="showLogin">User Login</button>
+      <button type="button" class="btn btn-outline" id="tabRegBtn" data-action="showRegister">New Register</button>
+    </div>
+
+    <div id="formLogin">
+      <h2>Login to Exam Resizer Pro</h2>
+      <div style="margin-bottom:10px;">
+        <label>Mobile Number *</label>
+        <input type="tel" id="loginMobile" placeholder="Enter 10-digit mobile number" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label>Password *</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" />
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" data-action="doLogin">Login Now →</button>
+    </div>
+
+    <div id="formRegister" class="hidden">
+      <h2>Register (3-Day Free Trial)</h2>
+      <div style="margin-bottom:10px;">
+        <label>Full Name / Cyber Cafe Name *</label>
+        <input type="text" id="regName" placeholder="e.g. Amit Kumar / Cyber Point" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Mobile Number *</label>
+        <input type="tel" id="regMobile" placeholder="10-digit mobile number" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label>Create Password *</label>
+        <input type="password" id="regPassword" placeholder="Minimum 4 characters" />
+      </div>
+      <button type="button" class="btn btn-success" style="width:100%;" data-action="doRegister">Start 3-Day Free Trial →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN TOOL SCREEN -->
+<div id="screenTool" class="container hidden">
+  <div id="lockNotice" class="card hidden" style="border-color:#ef4444; background:rgba(239,68,68,0.12); text-align:center;">
+    <h2 style="color:#fca5a5;">🔒 Free Trial / Subscription Expired</h2>
+    <p style="font-size:13px; color:#cbd5e1; margin:0 0 12px;">Apne plan ko ₹3/Day ya ₹80/Month se turant unlock karein.</p>
+    <button type="button" class="btn btn-warning" data-action="openPlans">Unlock Now (₹3/Day) ⭐</button>
+  </div>
+
+  <div id="toolWorkspace">
+    <div class="card">
+      <h2>1. Exam Preset Chunein (One-Click Size & KB)</h2>
+      <div class="preset-row">
+        <button type="button" class="preset-chip active" data-preset="ssc_photo">SSC Photo (3.5×4.5cm • 20-50KB)</button>
+        <button type="button" class="preset-chip" data-preset="ssc_sign">SSC Sign (4×2cm • 10-20KB)</button>
+        <button type="button" class="preset-chip" data-preset="upsc_photo">UPSC Photo (350×350px • 20-300KB)</button>
+        <button type="button" class="preset-chip" data-preset="rrb_photo">Railway RRB Photo (35×45mm • 30-70KB)</button>
+        <button type="button" class="preset-chip" data-preset="ibps_thumb">Thumb / Declaration (50-100KB)</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Photo / Signature Upload Karein *</label>
+          <input type="file" id="imgInput" accept="image/*" />
+        </div>
+        <div>
+          <label>Width (Pixels)</label>
+          <input type="number" id="targetW" value="413" />
+        </div>
+        <div>
+          <label>Height (Pixels)</label>
+          <input type="number" id="targetH" value="531" />
+        </div>
+        <div>
+          <label>Max Target Size (KB)</label>
+          <input type="number" id="targetKB" value="45" />
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:10px;">
+        <div>
+          <label>Photo Par Date Likhni Hai? (Optional)</label>
+          <input type="text" id="photoDateText" placeholder="e.g. DOP: 04-12-2026" />
+        </div>
+        <div>
+          <label>Candidate Name on Photo (Optional)</label>
+          <input type="text" id="photoNameText" placeholder="e.g. ROHIT SHARMA" />
+        </div>
+        <div>
+          <label>Output Format</label>
+          <select id="outFormat">
+            <option value="image/jpeg">JPG / JPEG (Govt Standard)</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" data-action="processImage">⚡ Resize & Compress Image</button>
+        <button type="button" class="btn btn-success hidden" id="btnDownloadImg" data-action="downloadImage">⬇️ Download Exact KB Photo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Live Before & After Preview</h2>
+      <div class="preview-grid">
+        <div class="preview-box">
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:8px;">Original Image</div>
+          <img id="origPreview" alt="Original preview" class="hidden" />
+          <div id="origPlaceholder" style="padding:36px 10px; color:#64748b; font-size:12px;">Koi image select nahi ki gayi</div>
+          <div><span id="origMeta" class="meta-tag hidden">0 KB</span></div>
+        </div>
+        <div class="preview-box">
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:8px;">Resized Exam Output</div>
+          <img id="outPreview" alt="Resized preview" class="hidden" />
+          <div id="outPlaceholder" style="padding:36px 10px; color:#64748b; font-size:12px;">Resize dabane ke baad output dikhega</div>
+          <div><span id="outMeta" class="meta-tag hidden">0 KB</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN SCREEN -->
+<div id="screenAdmin" class="container hidden">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h2 style="margin:0;">⚙️ Master Admin Panel — Exam Resizer</h2>
+      <button type="button" class="btn btn-outline btn-sm" data-action="closeAdmin">← Back to App</button>
+    </div>
+
+    <div class="grid" style="margin-bottom:14px;">
+      <div style="background:#0f172a; padding:12px; border-radius:10px; border:1px solid var(--border);">
+        <label>Activation Mode</label>
+        <select id="adminModeSelect">
+          <option value="auto">Auto-Activate on UTR Submit</option>
+          <option value="manual">Manual Admin Verification</option>
+        </select>
+      </div>
+      <div style="background:#0f172a; padding:12px; border-radius:10px; border:1px solid var(--border);">
+        <label>UPI ID for Payments</label>
+        <input type="text" id="adminUpiInput" value="9315181932@ybl" />
+      </div>
+      <div style="background:#0f172a; padding:12px; border-radius:10px; border:1px solid var(--border);">
+        <label>Support WhatsApp</label>
+        <input type="text" id="adminSupportInput" value="9315181932" />
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" data-action="saveAdminSettings">💾 Save Settings</button>
+
+    <div class="table-wrap" style="margin-top:14px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Pass</th>
+            <th>Package</th>
+            <th>Expiry</th>
+            <th>UTR</th>
+            <th>Manual Controls</th>
+          </tr>
+        </thead>
+        <tbody id="adminUsersBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SUBSCRIPTION MODAL -->
+<div id="modalPlans" class="modal hidden">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0; font-size:16px;">⭐ Upgrade Exam Resizer Pro</h2>
+      <button type="button" class="btn btn-outline btn-sm" data-action="closePlans">✕</button>
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan-card selected" data-plan="1d" data-price="3" data-days="1" data-label="1 Day Pass (₹3)">
+        <div style="font-size:11px; color:#94a3b8;">1 Day Pass</div>
+        <div style="font-size:18px; font-weight:800; color:#34d399;">₹3</div>
+        <div style="font-size:10px; color:#cbd5e1;">24 Hours</div>
+      </div>
+      <div class="plan-card" data-plan="1m" data-price="80" data-days="30" data-label="1 Month Pro (₹80)">
+        <div style="font-size:11px; color:#94a3b8;">1 Month</div>
+        <div style="font-size:18px; font-weight:800; color:#34d399;">₹80</div>
+        <div style="font-size:10px; color:#cbd5e1;">Save ₹10</div>
+      </div>
+      <div class="plan-card" data-plan="1y" data-price="750" data-days="365" data-label="1 Year Pro (₹750)">
+        <div style="font-size:11px; color:#94a3b8;">1 Year</div>
+        <div style="font-size:18px; font-weight:800; color:#34d399;">₹750</div>
+        <div style="font-size:10px; color:#cbd5e1;">Best Value</div>
+      </div>
+    </div>
+
+    <div style="background:#0f172a; padding:12px; border-radius:12px; text-align:center; border:1px solid var(--border);">
+      <div style="font-size:12px; color:#cbd5e1; margin-bottom:6px;">Scan QR & Pay <strong id="selectedPlanAmt" style="color:#34d399;">₹3</strong></div>
+      <img id="upiQrImg" alt="UPI QR" style="width:160px; height:160px; background:#fff; padding:6px; border-radius:8px;" />
+      <div style="font-size:11px; color:#94a3b8; margin-top:6px;">UPI ID: <strong id="displayUpiId" style="color:#fff;">9315181932@ybl</strong></div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label>12-Digit UTR / Transaction Ref Number *</label>
+      <input type="text" id="utrInput" placeholder="Enter 12-digit UTR number" maxlength="16" />
+    </div>
+    <button type="button" class="btn btn-success" style="width:100%; margin-top:10px;" data-action="submitUtr">✅ Submit UTR & Activate Plan</button>
+  </div>
+</div>
+
+<!-- ADMIN PASSWORD MODAL -->
+<div id="modalAdminPass" class="modal hidden">
+  <div class="modal-box" style="max-width:360px;">
+    <h2 style="margin:0 0 10px; font-size:16px;">🔐 Admin Verification</h2>
+    <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button type="button" class="btn btn-primary" style="flex:1;" data-action="verifyAdminPass">Unlock Admin</button>
+      <button type="button" class="btn btn-outline" data-action="closeAdminPass">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<footer>
+  © 2026 AllTypeSmartTool.com • Built by Rajput Dushyant • Support: +91 9315181932
+</footer>
+
+<script>
+(function() {
+  const STORAGE_KEY = "atst_exam_photo_v1";
+  const ADMIN_HASH = "8650634257";
+  let memFallback = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return memFallback || {
+      users: [],
+      currentUserMobile: null,
+      settings: { mode: "auto", upi: "9315181932@ybl", support: "9315181932" }
+    };
+  }
+
+  function saveState(st) {
+    memFallback = st;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  let state = loadState();
+  let selectedPlan = { id: "1d", price: 3, days: 1, label: "1 Day Pass (₹3)" };
+  let uploadedImageObj = null;
+  let finalDataUrl = "";
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    setTimeout(() => t.classList.add("hidden"), 2800);
+  }
+
+  function getCurrentUser() {
+    if (!state.currentUserMobile) return null;
+    return state.users.find(u => u.mobile === state.currentUserMobile) || null;
+  }
+
+  function isUserActive(u) {
+    if (!u || u.locked) return false;
+    return Date.now() < u.expiry;
+  }
+
+  function refreshUI() {
+    const u = getCurrentUser();
+    const authEl = document.getElementById("screenAuth");
+    const toolEl = document.getElementById("screenTool");
+    const logoutBtn = document.getElementById("btnLogout");
+    const statusTxt = document.getElementById("userStatusText");
+    const planTxt = document.getElementById("planBadgeText");
+
+    if (!u) {
+      authEl.classList.remove("hidden");
+      toolEl.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+      statusTxt.textContent = "👤 Guest Mode — Register for 3-Day Free Trial";
+      planTxt.textContent = "₹3/Day • ₹80/Mo";
+      return;
+    }
+
+    authEl.classList.add("hidden");
+    toolEl.classList.remove("hidden");
+    logoutBtn.classList.remove("hidden");
+
+    const active = isUserActive(u);
+    const remDays = Math.max(0, Math.ceil((u.expiry - Date.now()) / 86400000));
+    statusTxt.textContent = `👤 ${u.name} (${u.mobile})`;
+    planTxt.textContent = active ? `✅ ${u.planLabel} (${remDays}d left)` : "🔒 Expired";
+
+    const lockNotice = document.getElementById("lockNotice");
+    const workspace = document.getElementById("toolWorkspace");
+    if (active) {
+      lockNotice.classList.add("hidden");
+      workspace.classList.remove("hidden");
+    } else {
+      lockNotice.classList.remove("hidden");
+      workspace.classList.add("hidden");
+    }
+  }
+
+  function updateQr() {
+    const upi = state.settings.upi || "9315181932@ybl";
+    document.getElementById("displayUpiId").textContent = upi;
+    document.getElementById("selectedPlanAmt").textContent = "₹" + selectedPlan.price;
+    const upiUri = `upi://pay?pa=${encodeURIComponent(upi)}&pn=AllTypeSmartTool&am=${selectedPlan.price}&cu=INR`;
+    document.getElementById("upiQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(upiUri);
+  }
+
+  function renderAdminTable() {
+    document.getElementById("adminModeSelect").value = state.settings.mode;
+    document.getElementById("adminUpiInput").value = state.settings.upi;
+    document.getElementById("adminSupportInput").value = state.settings.support;
+
+    const tbody = document.getElementById("adminUsersBody");
+    tbody.innerHTML = "";
+    if (!state.users.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8;">Abhi koi user register nahi hua hai.</td></tr>`;
+      return;
+    }
+    state.users.forEach((u, idx) => {
+      const expStr = new Date(u.expiry).toLocaleDateString("en-IN");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${u.name}</td>
+        <td>${u.mobile}</td>
+        <td>${u.password}</td>
+        <td>${u.planLabel}${u.locked ? " (Locked)" : ""}</td>
+        <td>${expStr}</td>
+        <td>${u.lastUtr || "-"}</td>
+        <td>
+          <button type="button" class="btn btn-success btn-sm" data-admin-act="add1d" data-idx="${idx}">+1D</button>
+          <button type="button" class="btn btn-primary btn-sm" data-admin-act="add1m" data-idx="${idx}">+1M</button>
+          <button type="button" class="btn btn-warning btn-sm" data-admin-act="add1y" data-idx="${idx}">+1Y</button>
+          <button type="button" class="btn btn-danger btn-sm" data-admin-act="toggleLock" data-idx="${idx}">${u.locked ? "Unlock" : "Lock"}</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Presets
+  const PRESETS = {
+    ssc_photo: { w: 413, h: 531, kb: 45 },
+    ssc_sign: { w: 472, h: 236, kb: 18 },
+    upsc_photo: { w: 350, h: 350, kb: 120 },
+    rrb_photo: { w: 413, h: 531, kb: 60 },
+    ibps_thumb: { w: 400, h: 200, kb: 80 }
+  };
+
+  document.getElementById("imgInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        uploadedImageObj = img;
+        const origPrev = document.getElementById("origPreview");
+        origPrev.src = ev.target.result;
+        origPrev.classList.remove("hidden");
+        document.getElementById("origPlaceholder").classList.add("hidden");
+        const meta = document.getElementById("origMeta");
+        meta.textContent = `${img.width}×${img.height}px • ${(file.size / 1024).toFixed(1)} KB`;
+        meta.classList.remove("hidden");
+        showToast("Photo Loaded! Ab Resize dabayein");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function processImage() {
+    if (!uploadedImageObj) { showToast("Pehle photo upload karein!"); return; }
+    const w = Math.max(50, parseInt(document.getElementById("targetW").value) || 413);
+    const h = Math.max(50, parseInt(document.getElementById("targetH").value) || 531);
+    const maxKb = Math.max(5, parseInt(document.getElementById("targetKB").value) || 45);
+    const format = document.getElementById("outFormat").value;
+    const nameTxt = document.getElementById("photoNameText").value.trim();
+    const dateTxt = document.getElementById("photoDateText").value.trim();
+
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+
+    const hasStrip = nameTxt || dateTxt;
+    const stripH = hasStrip ? Math.round(h * 0.16) : 0;
+    ctx.drawImage(uploadedImageObj, 0, 0, w, h - stripH);
+
+    if (hasStrip) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, h - stripH, w, stripH);
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0, h - stripH, w, stripH);
+      ctx.fillStyle = "#000000";
+      ctx.textAlign = "center";
+      const fontSize = Math.max(10, Math.round(stripH * 0.34));
+      ctx.font = `bold ${fontSize}px Arial`;
+      if (nameTxt && dateTxt) {
+        ctx.fillText(nameTxt.toUpperCase(), w / 2, h - stripH + fontSize + 2);
+        ctx.fillText(dateTxt.toUpperCase(), w / 2, h - 5);
+      } else {
+        ctx.fillText((nameTxt || dateTxt).toUpperCase(), w / 2, h - stripH / 2 + fontSize / 3);
+      }
+    }
+
+    let q = 0.92;
+    let dataUrl = canvas.toDataURL(format, q);
+    while (q > 0.12 && (dataUrl.length * 0.75) / 1024 > maxKb) {
+      q -= 0.06;
+      dataUrl = canvas.toDataURL("image/jpeg", q);
+    }
+
+    finalDataUrl = dataUrl;
+    const finalKb = ((dataUrl.length * 0.75) / 1024).toFixed(1);
+    const outPrev = document.getElementById("outPreview");
+    outPrev.src = dataUrl;
+    outPrev.classList.remove("hidden");
+    document.getElementById("outPlaceholder").classList.add("hidden");
+
+    const outMeta = document.getElementById("outMeta");
+    outMeta.textContent = `${w}×${h}px • ${finalKb} KB (Ready)`;
+    outMeta.classList.remove("hidden");
+    document.getElementById("btnDownloadImg").classList.remove("hidden");
+    showToast(`Photo Ready: ${finalKb} KB!`);
+  }
+
+  document.addEventListener("click", function(e) {
+    const presetBtn = e.target.closest("[data-preset]");
+    if (presetBtn) {
+      document.querySelectorAll(".preset-chip").forEach(c => c.classList.remove("active"));
+      presetBtn.classList.add("active");
+      const p = PRESETS[presetBtn.dataset.preset];
+      if (p) {
+        document.getElementById("targetW").value = p.w;
+        document.getElementById("targetH").value = p.h;
+        document.getElementById("targetKB").value = p.kb;
+      }
+      return;
+    }
+
+    const planCard = e.target.closest("[data-plan]");
+    if (planCard) {
+      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
+      planCard.classList.add("selected");
+      selectedPlan = {
+        id: planCard.dataset.plan,
+        price: parseInt(planCard.dataset.price),
+        days: parseInt(planCard.dataset.days),
+        label: planCard.dataset.label
+      };
+      updateQr();
+      return;
+    }
+
+    const adminAct = e.target.closest("[data-admin-act]");
+    if (adminAct) {
+      const idx = parseInt(adminAct.dataset.idx);
+      const u = state.users[idx];
+      if (!u) return;
+      const act = adminAct.dataset.adminAct;
+      const base = Math.max(Date.now(), u.expiry);
+      if (act === "add1d") { u.expiry = base + 86400000; u.planLabel = "1 Day Pass (₹3)"; u.locked = false; }
+      if (act === "add1m") { u.expiry = base + 30 * 86400000; u.planLabel = "1 Month Pro (₹80)"; u.locked = false; }
+      if (act === "add1y") { u.expiry = base + 365 * 86400000; u.planLabel = "1 Year Pro (₹750)"; u.locked = false; }
+      if (act === "toggleLock") { u.locked = !u.locked; }
+      saveState(state);
+      renderAdminTable();
+      refreshUI();
+      showToast("User Updated!");
+      return;
+    }
+
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const action = btn.dataset.action;
+
+    if (action === "showLogin") {
+      document.getElementById("formLogin").classList.remove("hidden");
+      document.getElementById("formRegister").classList.add("hidden");
+      document.getElementById("tabLoginBtn").className = "btn btn-primary";
+      document.getElementById("tabRegBtn").className = "btn btn-outline";
+    } else if (action === "showRegister") {
+      document.getElementById("formRegister").classList.remove("hidden");
+      document.getElementById("formLogin").classList.add("hidden");
+      document.getElementById("tabRegBtn").className = "btn btn-primary";
+      document.getElementById("tabLoginBtn").className = "btn btn-outline";
+    } else if (action === "doRegister") {
+      const name = document.getElementById("regName").value.trim();
+      const mobile = document.getElementById("regMobile").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
+      if (!name || mobile.length < 10 || password.length < 4) {
+        showToast("Sahi Name, 10-digit Mobile & Password bharein!");
+        return;
+      }
+      if (state.users.some(u => u.mobile === mobile)) {
+        showToast("Yeh mobile pehle se registered hai! Login karein.");
+        return;
+      }
+      state.users.push({
+        name, mobile, password,
+        planLabel: "3-Day Free Trial",
+        expiry: Date.now() + 3 * 86400000,
+        locked: false,
+        lastUtr: ""
+      });
+      state.currentUserMobile = mobile;
+      saveState(state);
+      refreshUI();
+      showToast("3-Day Free Trial Activated!");
+    } else if (action === "doLogin") {
+      const mobile = document.getElementById("loginMobile").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const u = state.users.find(x => x.mobile === mobile && x.password === password);
+      if (!u) { showToast("Galat Mobile Number ya Password!"); return; }
+      state.currentUserMobile = u.mobile;
+      saveState(state);
+      refreshUI();
+      showToast("Login Successful!");
+    } else if (action === "logout") {
+      state.currentUserMobile = null;
+      saveState(state);
+      refreshUI();
+      showToast("Logged Out");
+    } else if (action === "openPlans") {
+      updateQr();
+      document.getElementById("modalPlans").classList.remove("hidden");
+    } else if (action === "closePlans") {
+      document.getElementById("modalPlans").classList.add("hidden");
+    } else if (action === "submitUtr") {
+      const u = getCurrentUser();
+      if (!u) { showToast("Pehle Login ya Register karein!"); return; }
+      const utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 8) { showToast("Sahi UTR Number dalein!"); return; }
+      u.lastUtr = utr;
+      if (state.settings.mode === "auto") {
+        const base = Math.max(Date.now(), u.expiry);
+        u.expiry = base + selectedPlan.days * 86400000;
+        u.planLabel = selectedPlan.label;
+        u.locked = false;
+        showToast("Plan Activated Immediately!");
+      } else {
+        showToast("UTR Submitted! Admin verify karke chalu karega.");
+      }
+      saveState(state);
+      document.getElementById("modalPlans").classList.add("hidden");
+      refreshUI();
+    } else if (action === "openAdmin") {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("modalAdminPass").classList.remove("hidden");
+    } else if (action === "closeAdminPass") {
+      document.getElementById("modalAdminPass").classList.add("hidden");
+    } else if (action === "verifyAdminPass") {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val !== ADMIN_HASH) { showToast("Wrong Admin Password!"); return; }
+      document.getElementById("modalAdminPass").classList.add("hidden");
+      document.getElementById("screenAuth").classList.add("hidden");
+      document.getElementById("screenTool").classList.add("hidden");
+      document.getElementById("screenAdmin").classList.remove("hidden");
+      renderAdminTable();
+    } else if (action === "closeAdmin") {
+      document.getElementById("screenAdmin").classList.add("hidden");
+      refreshUI();
+    } else if (action === "saveAdminSettings") {
+      state.settings.mode = document.getElementById("adminModeSelect").value;
+      state.settings.upi = document.getElementById("adminUpiInput").value.trim();
+      state.settings.support = document.getElementById("adminSupportInput").value.trim();
+      saveState(state);
+      showToast("Admin Settings Saved!");
+    } else if (action === "processImage") {
+      processImage();
+    } else if (action === "downloadImage") {
+      if (!finalDataUrl) return;
+      const a = document.createElement("a");
+      a.href = finalDataUrl;
+      a.download = "exam-photo-resized.jpg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  });
+
+  refreshUI();
+})();
+</script>
+</body>
+</html>
