@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Bio-Data & Resume Maker - AllTypeSmartTool.com</title>
+  
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #0b1120;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+  header {
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); text-decoration: none; }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: 0.2s;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0f172a; }
+  .btn-success { background: var(--success); color: #052e16; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; font-size: 0.82rem; }
+  .container { max-width: 820px; margin: 24px auto; padding: 0 16px 60px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  h1 { margin: 0 0 8px; font-size: 1.55rem; }
+  .subtitle { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
+  label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  input, select, textarea {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 0.96rem;
+    margin-bottom: 14px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .result-box {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+  /* Paywall Overlay */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.94);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-width: 480px;
+    width: 100%;
+    padding: 24px;
+    text-align: center;
+  }
+  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+  .plan-card {
+    background: var(--card2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 8px;
+    cursor: pointer;
+  }
+  .plan-card.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+  .plan-price { font-size: 1.35rem; font-weight: 800; color: var(--text); }
+  .plan-dur { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .qr-box {
+    background: #fff;
+    padding: 14px;
+    border-radius: 14px;
+    display: inline-block;
+    margin: 12px 0;
+  }
+  .hidden { display: none !important; }
+  .badge {
+    display: inline-block;
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+</style>
+
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">⚡ AllTypeSmartTool</a>
+    <div class="header-actions">
+      <span id="accessBadge" class="badge hidden">PRO UNLOCKED</span>
+      <button class="btn btn-ghost" data-action="open-admin">Admin</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h1>Instant Bio-Data & Resume Maker</h1>
+      <p class="subtitle">Fill your details, preview clean resume layout, and save as PDF in 1 click.</p>
+      
+    <div class="grid-2">
+      <div><label>Full Name</label><input type="text" id="rName" placeholder="e.g. Dushyant Kumar" /></div>
+      <div><label>Job Role / Objective Title</label><input type="text" id="rRole" placeholder="e.g. Senior Engineer" /></div>
+    </div>
+    <div class="grid-2">
+      <div><label>Mobile Number</label><input type="text" id="rPhone" placeholder="e.g. 9876543210" /></div>
+      <div><label>Email Address</label><input type="email" id="rEmail" placeholder="e.g. name@email.com" /></div>
+    </div>
+    <label>Address</label>
+    <input type="text" id="rAddr" placeholder="City, State, India" />
+    <label>Education Qualification</label>
+    <textarea id="rEdu" rows="2" placeholder="B.Tech / Graduate - University Name (Year)"></textarea>
+    <label>Work Experience & Skills</label>
+    <textarea id="rExp" rows="3" placeholder="5 Years Experience in..., MS Office, AutoCAD, Management"></textarea>
+    <div class="grid-2">
+      <button class="btn btn-primary" id="genResBtn">Generate Resume Preview</button>
+      <button class="btn btn-success" id="printResBtn">Print / Save PDF</button>
+    </div>
+    <div id="resumePreview" class="result-box hidden" style="background:#fff;color:#0f172a;padding:24px;">
+      <h2 id="pName" style="margin:0;color:#0f172a;"></h2>
+      <div id="pRole" style="color:#0284c7;font-weight:700;margin-bottom:8px;"></div>
+      <div id="pContact" style="font-size:0.88rem;color:#475569;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;"></div>
+      <h4 style="margin:8px 0 4px;">Education</h4>
+      <p id="pEdu" style="margin:0 0 12px;white-space:pre-line;"></p>
+      <h4 style="margin:8px 0 4px;">Experience & Key Skills</h4>
+      <p id="pExp" style="margin:0;white-space:pre-line;"></p>
+    </div>
+    
+    </div>
+  </main>
+
+  <!-- Direct Paywall Modal (No Free Trial) -->
+  <div id="paywallModal" class="overlay">
+    <div class="modal">
+      <span class="badge">PREMIUM SMART TOOL</span>
+      <h2 style="margin:10px 0 6px;">Unlock Instant Bio-Data & Resume Maker</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin:0;">Select a plan below to pay via UPI and unlock instant access.</p>
+
+      <div class="plan-grid">
+        <div class="plan-card active" data-action="select-plan" data-amount="3" data-days="1">
+          <div class="plan-price">₹3</div>
+          <div class="plan-dur">1 Day Pass</div>
+        </div>
+        <div class="plan-card" data-action="select-plan" data-amount="80" data-days="30">
+          <div class="plan-price">₹80</div>
+          <div class="plan-dur">1 Month</div>
+        </div>
+        <div class="plan-card" data-action="select-plan" data-amount="750" data-days="365">
+          <div class="plan-price">₹750</div>
+          <div class="plan-dur">1 Year Pro</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card2);padding:14px;border-radius:14px;border:1px solid var(--border);">
+        <div style="font-weight:700;font-size:0.95rem;">Pay to: <span id="displayPayeeName" style="color:var(--accent);">Dk Raj</span></div>
+        <div style="font-size:0.84rem;color:var(--muted);">UPI ID: <strong id="displayUpiId" style="color:#fff;">dkraj7146@okaxis</strong></div>
+        <div class="qr-box">
+          <img id="upiQrImg" src="" alt="UPI QR Code" width="180" height="180" style="display:block;" />
+        </div>
+        <div>
+          <a id="upiDirectLink" href="#" class="btn btn-primary" style="display:inline-block;text-decoration:none;width:100%;">Pay ₹3 via UPI App</a>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;text-align:left;">
+        <label for="utrInput">Enter 12-Digit UPI Reference / UTR Number</label>
+        <input type="text" id="utrInput" placeholder="e.g. 432198765432" maxlength="20" />
+        <button class="btn btn-success" style="width:100%;" data-action="verify-utr">Verify Payment & Unlock</button>
+      </div>
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
+        <a href="index.html" style="color:var(--muted);font-size:0.84rem;text-decoration:none;">← Back to Tools</a>
+        <button class="btn btn-ghost" data-action="open-admin">Admin Access</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master Admin Modal -->
+  <div id="adminModal" class="overlay hidden">
+    <div class="modal" style="text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:1.25rem;">Master Admin Panel</h2>
+        <button class="btn btn-ghost" data-action="close-admin">✕</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <label for="adminPassInput">Admin Password</label>
+        <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
+        <button class="btn btn-primary" style="width:100%;" data-action="admin-login">Login to Admin</button>
+      </div>
+
+      <div id="adminControlsBox" class="hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          <button class="btn btn-success" data-action="admin-unlock">Unlock Tool for Me</button>
+          <button class="btn btn-danger" data-action="admin-lock">Lock Tool (Test Paywall)</button>
+        </div>
+
+        <label for="cfgName">Payee Name</label>
+        <input type="text" id="cfgName" value="Dk Raj" />
+
+        <label for="cfgUpi">UPI ID</label>
+        <input type="text" id="cfgUpi" value="dkraj7146@okaxis" />
+
+        <label for="cfgApprovalMode">UTR Verification Mode</label>
+        <select id="cfgApprovalMode">
+          <option value="auto">Auto-Approve Valid 12-Digit UTR</option>
+          <option value="manual">Manual Admin Approval Only</option>
+        </select>
+
+        <button class="btn btn-primary" style="width:100%;margin-bottom:14px;" data-action="save-admin-cfg">Save Settings</button>
+
+        <div style="background:var(--card2);padding:12px;border-radius:10px;border:1px solid var(--border);font-size:0.84rem;">
+          <strong>Recent UTR Submissions:</strong>
+          <div id="utrLogList" style="margin-top:8px;color:var(--muted);">No submissions yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const TOOL_KEY = "atst_access_resume-maker";
+      const CFG_KEY = "atst_master_cfg_v2";
+      const UTR_KEY = "atst_utr_logs_v2";
+      const ADMIN_PASS = "8650634257";
+
+      let selectedAmount = 3;
+      let selectedDays = 1;
+
+      function getConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CFG_KEY));
+          if (saved && saved.upi) return saved;
+        } catch (e) {}
+        return { name: "Dk Raj", upi: "dkraj7146@okaxis", mode: "auto" };
+      }
+
+      function saveConfig(cfg) {
+        localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+      }
+
+      function updatePaymentUI() {
+        const cfg = getConfig();
+        document.getElementById("displayPayeeName").textContent = cfg.name;
+        document.getElementById("displayUpiId").textContent = cfg.upi;
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(cfg.upi)}&pn=${encodeURIComponent(cfg.name)}&am=${selectedAmount}&cu=INR`;
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+        document.getElementById("upiQrImg").src = qrSrc;
+        const directBtn = document.getElementById("upiDirectLink");
+        directBtn.href = upiUrl;
+        directBtn.textContent = `Pay ₹${selectedAmount} via UPI App`;
+      }
+
+      function checkAccess() {
+        const raw = localStorage.getItem(TOOL_KEY);
+        if (!raw) {
+          document.getElementById("paywallModal").classList.remove("hidden");
+          document.getElementById("accessBadge").classList.add("hidden");
+          return false;
+        }
+        try {
+          const data = JSON.parse(raw);
+          if (data.admin || (data.expires && Date.now() < data.expires)) {
+            document.getElementById("paywallModal").classList.add("hidden");
+            document.getElementById("accessBadge").classList.remove("hidden");
+            return true;
+          }
+        } catch (e) {}
+        localStorage.removeItem(TOOL_KEY);
+        document.getElementById("paywallModal").classList.remove("hidden");
+        document.getElementById("accessBadge").classList.add("hidden");
+        return false;
+      }
+
+      function renderUtrLogs() {
+        const listEl = document.getElementById("utrLogList");
+        let logs = [];
+        try { logs = JSON.parse(localStorage.getItem(UTR_KEY)) || []; } catch (e) {}
+        if (!logs.length) {
+          listEl.innerHTML = "No submissions yet.";
+          return;
+        }
+        listEl.innerHTML = logs.slice(-5).reverse().map(item =>
+          `<div style="padding:6px 0;border-bottom:1px solid var(--border);">
+            UTR: <b>${item.utr}</b> • ₹${item.amount} (${item.tool}) - <span style="color:var(--success);">${item.status}</span>
+          </div>`
+        ).join("");
+      }
+
+      document.addEventListener("click", function(e) {
+        const target = e.target.closest("[data-action]");
+        if (!target) return;
+        const action = target.getAttribute("data-action");
+
+        if (action === "select-plan") {
+          document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("active"));
+          target.classList.add("active");
+          selectedAmount = parseInt(target.getAttribute("data-amount"), 10);
+          selectedDays = parseInt(target.getAttribute("data-days"), 10);
+          updatePaymentUI();
+        }
+
+        if (action === "verify-utr") {
+          const utr = document.getElementById("utrInput").value.trim();
+          if (!/^\d{12}$/.test(utr)) {
+            alert("Please enter a valid 12-digit numeric UTR / Reference number.");
+            return;
+          }
+          const cfg = getConfig();
+          let logs = [];
+          try { logs = JSON.parse(localStorage.getItem(UTR_KEY)) || []; } catch (err) {}
+          if (logs.some(x => x.utr === utr)) {
+            alert("This UTR has already been used.");
+            return;
+          }
+          const status = cfg.mode === "auto" ? "Approved" : "Pending Admin Approval";
+          logs.push({ utr, amount: selectedAmount, tool: "resume-maker.html", status, time: Date.now() });
+          localStorage.setItem(UTR_KEY, JSON.stringify(logs));
+
+          if (cfg.mode === "auto") {
+            const expires = Date.now() + selectedDays * 24 * 60 * 60 * 1000;
+            localStorage.setItem(TOOL_KEY, JSON.stringify({ expires, utr }));
+            alert("Payment Verified! Tool unlocked for " + selectedDays + " day(s).");
+            checkAccess();
+          } else {
+            alert("UTR submitted! Please wait for Admin verification.");
+          }
+        }
+
+        if (action === "open-admin") {
+          document.getElementById("adminModal").classList.remove("hidden");
+        }
+
+        if (action === "close-admin") {
+          document.getElementById("adminModal").classList.add("hidden");
+        }
+
+        if (action === "admin-login") {
+          const pass = document.getElementById("adminPassInput").value.trim();
+          if (pass === ADMIN_PASS) {
+            document.getElementById("adminLoginBox").classList.add("hidden");
+            document.getElementById("adminControlsBox").classList.remove("hidden");
+            const cfg = getConfig();
+            document.getElementById("cfgName").value = cfg.name;
+            document.getElementById("cfgUpi").value = cfg.upi;
+            document.getElementById("cfgApprovalMode").value = cfg.mode;
+            renderUtrLogs();
+          } else {
+            alert("Incorrect Admin Password!");
+          }
+        }
+
+        if (action === "admin-unlock") {
+          localStorage.setItem(TOOL_KEY, JSON.stringify({ admin: true }));
+          checkAccess();
+          document.getElementById("adminModal").classList.add("hidden");
+          alert("Tool Unlocked for Admin!");
+        }
+
+        if (action === "admin-lock") {
+          localStorage.removeItem(TOOL_KEY);
+          checkAccess();
+          document.getElementById("adminModal").classList.add("hidden");
+          alert("Tool Locked! Paywall is now active.");
+        }
+
+        if (action === "save-admin-cfg") {
+          const name = document.getElementById("cfgName").value.trim() || "Dk Raj";
+          const upi = document.getElementById("cfgUpi").value.trim() || "dkraj7146@okaxis";
+          const mode = document.getElementById("cfgApprovalMode").value;
+          saveConfig({ name, upi, mode });
+          updatePaymentUI();
+          alert("Admin Settings Saved!");
+        }
+      });
+
+      updatePaymentUI();
+      checkAccess();
+    })();
+  </script>
+  
+    <script>
+      document.getElementById("genResBtn").addEventListener("click", function() {
+        document.getElementById("pName").textContent = document.getElementById("rName").value || "Your Name";
+        document.getElementById("pRole").textContent = document.getElementById("rRole").value || "Professional Title";
+        document.getElementById("pContact").textContent =
+          (document.getElementById("rPhone").value || "Phone") + " | " +
+          (document.getElementById("rEmail").value || "Email") + " | " +
+          (document.getElementById("rAddr").value || "Address");
+        document.getElementById("pEdu").textContent = document.getElementById("rEdu").value || "Add education details.";
+        document.getElementById("pExp").textContent = document.getElementById("rExp").value || "Add experience & skills.";
+        document.getElementById("resumePreview").classList.remove("hidden");
+      });
+      document.getElementById("printResBtn").addEventListener("click", function() {
+        const content = document.getElementById("resumePreview").innerHTML;
+        const w = window.open("", "_blank");
+        w.document.write("<html><body style='font-family:sans-serif;padding:30px;'>" + content + "</body></html>");
+        w.document.close();
+        w.print();
+      });
+    </script>
+    
+</body>
+</html>
