@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AllTypeSmartTool.com — Free & Pro Online Tools, Calculators & Utilities</title>
+<meta name="description" content="AllTypeSmartTool.com offers 18+ fast, browser-based online tools for Students & Jobs, Photo/ID/PDF editing, GST & EMI calculation, and Creator utilities.">
+<meta name="keywords" content="AllTypeSmartTool, GST Billing, Exam Photo Resizer, Age Calculator, CGPA Converter, Resume Maker, ID Card Merge, Image to PDF, EMI Calculator, GST Calculator, QR Barcode Generator">
+<link rel="canonical" href="https://alltypesmarttool.com/">
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hover: #26354d;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; }
+  a { text-decoration: none; color: inherit; }
+
+  /* Header */
+  header {
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.3px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #0f172a;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+  }
+  .nav-links {
+    display: flex;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 18px 20px;
+    text-align: center;
+  }
+  .pill {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #ffffff, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto 22px;
+    font-size: 0.98rem;
+  }
+
+  /* Search & Filter */
+  .search-box {
+    max-width: 540px;
+    margin: 0 auto 14px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.98rem;
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 18px 48px;
+  }
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 28px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2e8f0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tool-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--card-hover);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .icon {
+    font-size: 1.6rem;
+    background: rgba(15, 23, 42, 0.65);
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--green);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  .badge.pro {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--amber);
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  .tool-card h3 {
+    font-size: 1.03rem;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+  .tool-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .open-link {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    background: #0b1120;
+    padding: 32px 18px;
+    margin-top: 24px;
+  }
+  .footer-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  .footer-meta {
+    font-size: 0.83rem;
+    color: var(--muted);
+    max-width: 720px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">AT</span>
+      <span>AllTypeSmartTool<span style="color:var(--accent)">.com</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#business">Business & GST</a>
+      <a href="#students">Students & Jobs</a>
+      <a href="#photo">Photo & PDF</a>
+      <a href="#creators">Creators & Web</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="pill">18+ Fast & Secure Browser-Based Smart Tools</div>
+  <h1>All-in-One Smart Tools Dashboard</h1>
+  <p>GST Billing, Inventory Manager, Govt Exam Photo Resizer, ID Card Joiner, Image to PDF, EMI & GST Calculators — everything in one clean platform.</p>
+
+  <div class="search-box">
+    <input type="text" id="toolSearch" placeholder="Search any tool (e.g., GST, Photo, Resume, PDF, EMI, QR)..." onkeyup="filterTools()">
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterCategory('all', this)">All Tools (18)</button>
+    <button class="tab-btn" onclick="filterCategory('business', this)">Business & Finance</button>
+    <button class="tab-btn" onclick="filterCategory('students', this)">Students & Jobs</button>
+    <button class="tab-btn" onclick="filterCategory('photo', this)">Photo, ID & PDF</button>
+    <button class="tab-btn" onclick="filterCategory('creators', this)">Creators & Utility</button>
+  </div>
+</section>
+
+<main id="toolsContainer">
+
+  <!-- Business & Finance -->
+  <h2 class="section-title" id="business" data-cat-head="business">💼 Business, Billing & Finance Tools</h2>
+  <div class="grid" data-cat-grid="business">
+    <a href="gst-billing.html" class="tool-card" data-cat="business" data-keywords="gst billing invoice shop software bill">
+      <div>
+        <div class="card-top"><span class="icon">🧾</span><span class="badge pro">PRO SUITE</span></div>
+        <h3>GST Billing Pro</h3>
+        <p>Create professional GST invoices, manage customers, track stock & print thermal/A4 bills.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="inventory-manager.html" class="tool-card" data-cat="business" data-keywords="inventory stock manager godown shop">
+      <div>
+        <div class="card-top"><span class="icon">📦</span><span class="badge pro">PRO SUITE</span></div>
+        <h3>Inventory & Stock Pro</h3>
+        <p>Track product stock levels, purchase/sale entries, low-stock alerts & business reports.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="gst-calculator.html" class="tool-card" data-cat="business" data-keywords="gst calculator tax cgst sgst igst">
+      <div>
+        <div class="card-top"><span class="icon">🧮</span><span class="badge">SMART TOOL</span></div>
+        <h3>Quick GST Calculator</h3>
+        <p>Instant Add/Remove GST (3%, 5%, 12%, 18%, 28%) with CGST, SGST & IGST breakup.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="emi-calculator.html" class="tool-card" data-cat="business" data-keywords="emi loan sip interest calculator bank">
+      <div>
+        <div class="card-top"><span class="icon">🏦</span><span class="badge">SMART TOOL</span></div>
+        <h3>Loan EMI & SIP Calculator</h3>
+        <p>Calculate Home, Car & Personal Loan monthly EMI, total interest & SIP wealth returns.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="discount-profit.html" class="tool-card" data-cat="business" data-keywords="discount profit margin shopkeeper price">
+      <div>
+        <div class="card-top"><span class="icon">🏷️</span><span class="badge">SMART TOOL</span></div>
+        <h3>Discount & Margin Calculator</h3>
+        <p>Calculate final sale price after discount, customer savings & shop profit margin %.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+  </div>
+
+  <!-- Students & Jobs -->
+  <h2 class="section-title" id="students" data-cat-head="students">🎓 Students & Govt Jobs Tools</h2>
+  <div class="grid" data-cat-grid="students">
+    <a href="exam-photo.html" class="tool-card" data-cat="students" data-keywords="exam photo signature resizer ssc upsc railway kb">
+      <div>
+        <div class="card-top"><span class="icon">🪪</span><span class="badge">POPULAR</span></div>
+        <h3>Exam Photo & Signature Tool</h3>
+        <p>Resize photo & signature in exact pixels and KB for SSC, UPSC, Railway & IBPS forms.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="age-calculator.html" class="tool-card" data-cat="students" data-keywords="age calculator govt exam cutoff dob">
+      <div>
+        <div class="card-top"><span class="icon">📅</span><span class="badge">SMART TOOL</span></div>
+        <h3>Govt Exam Age Calculator</h3>
+        <p>Check exact age (Years, Months, Days) on exam cutoff date with category relaxation.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="cgpa-calculator.html" class="tool-card" data-cat="students" data-keywords="cgpa sgpa percentage marks converter">
+      <div>
+        <div class="card-top"><span class="icon">📊</span><span class="badge">SMART TOOL</span></div>
+        <h3>CGPA / Percentage Converter</h3>
+        <p>Convert 10-Point CGPA to Percentage, SGPA average, and total exam marks percentage.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="resume-maker.html" class="tool-card" data-cat="students" data-keywords="resume maker biodata cv pdf job">
+      <div>
+        <div class="card-top"><span class="icon">📄</span><span class="badge">SMART TOOL</span></div>
+        <h3>Bio-Data & Resume Maker</h3>
+        <p>Build clean job resumes & bio-data with photo and save/print directly as PDF.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+  </div>
+
+  <!-- Photo, ID & PDF -->
+  <h2 class="section-title" id="photo" data-cat-head="photo">🖼️ Photo, ID Card & PDF Tools</h2>
+  <div class="grid" data-cat-grid="photo">
+    <a href="image-converter.html" class="tool-card" data-cat="photo" data-keywords="image compressor converter jpg png webp kb">
+      <div>
+        <div class="card-top"><span class="icon">🗜️</span><span class="badge">SMART TOOL</span></div>
+        <h3>Image Compressor & Converter</h3>
+        <p>Reduce image file size in KB or convert between JPG, PNG, and WEBP formats instantly.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="id-card-merge.html" class="tool-card" data-cat="photo" data-keywords="id card merge aadhaar voter front back joiner">
+      <div>
+        <div class="card-top"><span class="icon">🪪</span><span class="badge">POPULAR</span></div>
+        <h3>Front & Back ID Card Joiner</h3>
+        <p>Merge Aadhaar, Voter ID or DL front & back photos onto one printable A4 sheet.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="pdf-tools.html" class="tool-card" data-cat="photo" data-keywords="image to pdf maker merge photos document">
+      <div>
+        <div class="card-top"><span class="icon">📑</span><span class="badge">SMART TOOL</span></div>
+        <h3>Image to PDF Maker</h3>
+        <p>Combine multiple images into a single organized PDF document with 1-click download.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="qr-barcode.html" class="tool-card" data-cat="photo" data-keywords="qr code barcode generator upi link">
+      <div>
+        <div class="card-top"><span class="icon">📲</span><span class="badge">SMART TOOL</span></div>
+        <h3>QR & Barcode Generator</h3>
+        <p>Create custom colored QR codes for URLs, UPI, WiFi & Code-128 product barcodes.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+  </div>
+
+  <!-- Creators & Utility -->
+  <h2 class="section-title" id="creators" data-cat-head="creators">🚀 Creators, Web & Daily Utilities</h2>
+  <div class="grid" data-cat-grid="creators">
+    <a href="website-to-app.html" class="tool-card" data-cat="creators" data-keywords="website to app apk builder webview">
+      <div>
+        <div class="card-top"><span class="icon">📱</span><span class="badge">CREATOR</span></div>
+        <h3>Website to App Builder</h3>
+        <p>Generate Android WebView app structure, manifest & wrapper config for your website.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="whatsapp-direct.html" class="tool-card" data-cat="creators" data-keywords="whatsapp direct message without saving number">
+      <div>
+        <div class="card-top"><span class="icon">💬</span><span class="badge">SMART TOOL</span></div>
+        <h3>WhatsApp Direct Message</h3>
+        <p>Send WhatsApp messages to any phone number directly without saving contacts.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="youtube-thumb.html" class="tool-card" data-cat="creators" data-keywords="youtube thumbnail downloader hd tags">
+      <div>
+        <div class="card-top"><span class="icon">🎬</span><span class="badge">CREATOR</span></div>
+        <h3>YouTube Thumbnail & Tag Tool</h3>
+        <p>Download HD/MaxRes thumbnails from any YouTube video or Shorts link in one click.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="word-counter.html" class="tool-card" data-cat="creators" data-keywords="word counter character case converter text">
+      <div>
+        <div class="card-top"><span class="icon">✍️</span><span class="badge">SMART TOOL</span></div>
+        <h3>Word, Character & Case Tool</h3>
+        <p>Count words, characters, reading time & convert text to UPPERCASE or Title Case.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+
+    <a href="password-gen.html" class="tool-card" data-cat="creators" data-keywords="strong password generator security">
+      <div>
+        <div class="card-top"><span class="icon">🔐</span><span class="badge">SMART TOOL</span></div>
+        <h3>Strong Password Generator</h3>
+        <p>Generate high-security random passwords with strength meter and 1-click copy.</p>
+      </div>
+      <span class="open-link">Open Tool →</span>
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Refund Policy</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <p class="footer-meta">
+      © 2026 <strong>AllTypeSmartTool.com</strong> — Built &amp; Managed by <strong>Dk Raj</strong>. All image &amp; document tools process files safely inside your browser.
+    </p>
+  </div>
+</footer>
+
+<script>
+  function filterTools() {
+    const q = document.getElementById('toolSearch').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.tool-card');
+    cards.forEach(card => {
+      const text = (card.innerText + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      card.style.display = text.includes(q) ? 'flex' : 'none';
+    });
+  }
+
+  function filterCategory(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('toolSearch').value = '';
+
+    const cards = document.querySelectorAll('.tool-card');
+    cards.forEach(c => {
+      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
+    });
+
+    document.querySelectorAll('[data-cat-head]').forEach(h => {
+      h.style.display = (cat === 'all' || h.dataset.catHead === cat) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('[data-cat-grid]').forEach(g => {
+      g.style.display = (cat === 'all' || g.dataset.catGrid === cat) ? 'grid' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
