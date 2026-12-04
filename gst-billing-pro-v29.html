@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST Billing Pro - Tax Invoice, Proforma & Quotation</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --secondary: #0f172a;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 26px;
+      background: rgba(255,255,255,0.15);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--primary-light); color: #fff; }
+    .btn-primary:hover { background: var(--primary); }
+    .btn-success { background: var(--accent); color: #fff; }
+    .btn-success:hover { background: #059669; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-dark { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-dark:hover { background: rgba(255,255,255,0.25); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #e2e8f0; }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .hidden { display: none !important; }
+
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .auth-tab {
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 6px;
+    }
+
+    .auth-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--text);
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.15);
+    }
+
+    .status-bar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .status-bar.expired {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-trial { background: #fef3c7; color: #b45309; }
+    .badge-active { background: #d1fae5; color: #065f46; }
+    .badge-expired { background: #fee2e2; color: #b91c1c; }
+    .badge-pending { background: #e0e7ff; color: #3730a3; }
+
+    .doc-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .doc-tab {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+    }
+
+    .doc-tab.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .invoice-title h2 {
+      color: var(--primary);
+      font-size: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .invoice-title p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .party-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .party-grid { grid-template-columns: 1fr; }
+    }
+
+    .party-box {
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .party-box h3 {
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    td input, td select {
+      padding: 6px;
+      font-size: 13px;
+    }
+
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 700px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    .totals-box {
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 14px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .total-row.grand {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: none;
+      padding-top: 10px;
+    }
+
+    .sign-box {
+      margin-top: 35px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sign-line {
+      border-top: 1px solid var(--text);
+      width: 180px;
+      margin-left: auto;
+      margin-bottom: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    .stat-card h4 {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-card .val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+
+    .admin-section {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+      background: #fafbfc;
+    }
+
+    .admin-section h3 {
+      font-size: 15px;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 15px;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .plan-card {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .plan-card.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .plan-card .p-name { font-size: 13px; font-weight: 700; }
+    .plan-card .p-price { font-size: 18px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .plan-card .p-days { font-size: 11px; color: var(--muted); }
+
+    .qr-box {
+      text-align: center;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .qr-box img {
+      width: 170px;
+      height: 170px;
+      margin: 8px auto;
+      display: block;
+      border-radius: 6px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--secondary);
+      color: #e2e8f0;
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+      z-index: 900;
+    }
+
+    @media print {
+      header, .status-bar, .doc-tabs, .no-print, footer, #authSection, #adminSection, .modal-backdrop {
+        display: none !important;
+      }
+      body { background: #fff; padding: 0; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      input, select, textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 2px 0 !important;
+        box-shadow: none !important;
+        appearance: none;
+      }
+      .party-box, .totals-box { background: #fff !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🧾</div>
+      <div>
+        <h1>GST Billing Pro</h1>
+        <span>GST Invoice, Proforma & Quotation</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-dark" onclick="openAdminSection()">🔐 Admin Panel</button>
+      <button id="logoutBtn" class="btn-danger hidden" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div id="authSection" class="card">
+      <div class="auth-tabs">
+        <button id="tabReg" class="auth-tab active" onclick="switchAuthTab('register')">New Registration (<span id="trialLabelTab">3</span>-Day Trial)</button>
+        <button id="tabLogin" class="auth-tab" onclick="switchAuthTab('login')">Existing User Login</button>
+      </div>
+
+      <div id="registerBox">
+        <h2 style="margin-bottom:6px; font-size:18px;">New User Registration / Free Trial</h2>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:15px;">
+          Register now to start your <strong id="trialLabelText">3-Day Free Trial</strong> for GST Tax Invoice, Proforma Invoice & Quotation:
+        </p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="regName" placeholder="Enter your full name" />
+          </div>
+          <div class="form-group">
+            <label>Business / Company Name</label>
+            <input type="text" id="regCompany" placeholder="Enter company name" />
+          </div>
+          <div class="form-group">
+            <label>Email ID *</label>
+            <input type="email" id="regEmail" placeholder="example@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" id="regMobile" placeholder="10-digit mobile number" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="registerUser()">Register & Start <span id="trialLabelBtn">3</span>-Day Free Trial</button>
+      </div>
+
+      <div id="loginBox" class="hidden">
+        <h2 style="margin-bottom:6px; font-size:18px;">Existing User Login</h2>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:15px;">
+          Enter your registered Mobile Number or Email ID to open your billing dashboard:
+        </p>
+        <div class="form-grid" style="max-width:450px;">
+          <div class="form-group">
+            <label>Registered Mobile Number or Email ID *</label>
+            <input type="text" id="loginIdentifier" placeholder="Enter mobile or email" />
+          </div>
+        </div>
+        <button class="btn-success" onclick="loginUser()">Login to Billing Dashboard</button>
+      </div>
+    </div>
+
+    <div id="billingSection" class="hidden">
+      <div id="statusBar" class="status-bar">
+        <div>
+          <strong id="welcomeUserText">Welcome, User</strong>
+          <div style="font-size:13px; margin-top:3px;">
+            Status: <span id="subStatusBadge" class="badge badge-trial">3-Day Free Trial</span>
+            <span id="subDaysText" style="margin-left:6px; font-weight:600;"></span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-warning" onclick="openUpgradeModal()">⭐ Upgrade / Renew Plan</button>
+        </div>
+      </div>
+
+      <div id="expiredLockBox" class="card hidden" style="text-align:center; padding:40px 20px;">
+        <div style="font-size:42px; margin-bottom:10px;">🔒</div>
+        <h2 style="color:var(--danger); margin-bottom:8px;">Your Trial / Subscription Has Expired</h2>
+        <p style="color:var(--muted); max-width:500px; margin:0 auto 18px;">
+          Please upgrade your subscription plan to continue generating unlimited GST Tax Invoices, Proforma Invoices, and Quotations.
+        </p>
+        <button class="btn-primary" onclick="openUpgradeModal()">Upgrade Plan Now (Starts at ₹<span id="lockStartPrice">299</span>)</button>
+      </div>
+
+      <div id="invoiceWorkspace">
+        <div class="doc-tabs no-print">
+          <button class="doc-tab active" onclick="setDocType('TAX INVOICE', this)">Tax Invoice</button>
+          <button class="doc-tab" onclick="setDocType('PROFORMA INVOICE', this)">Proforma Invoice</button>
+          <button class="doc-tab" onclick="setDocType('QUOTATION / ESTIMATE', this)">Quotation / Estimate</button>
+        </div>
+
+        <div class="card">
+          <div class="invoice-header">
+            <div class="invoice-title">
+              <h2 id="docHeading">TAX INVOICE</h2>
+              <p>GST Compliant Billing Document</p>
+            </div>
+            <div class="form-grid" style="grid-template-columns: repeat(3, minmax(130px, 1fr)); gap:8px; margin-bottom:0;">
+              <div class="form-group">
+                <label>Invoice No.</label>
+                <input type="text" id="invNumber" value="INV-2026-001" />
+              </div>
+              <div class="form-group">
+                <label>Invoice Date</label>
+                <input type="date" id="invDate" />
+              </div>
+              <div class="form-group">
+                <label>Tax Type (Place of Supply)</label>
+                <select id="taxType" onchange="calculateTotals()">
+                  <option value="intra">Intra-State (CGST + SGST)</option>
+                  <option value="inter">Inter-State (IGST)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Due Date / Valid Until</label>
+                <input type="date" id="dueDate" />
+              </div>
+              <div class="form-group">
+                <label>Place of Supply (State)</label>
+                <input type="text" id="supplyState" placeholder="e.g. Haryana (06)" />
+              </div>
+              <div class="form-group">
+                <label>PO / Reference No.</label>
+                <input type="text" id="poNumber" placeholder="Optional" />
+              </div>
+            </div>
+          </div>
+
+          <div class="party-grid">
+            <div class="party-box">
+              <h3>
+                <span>Seller Details (Billed By)</span>
+                <button class="btn-outline no-print" style="padding:3px 8px; font-size:11px;" onclick="saveSellerProfile()">💾 Save Seller Info</button>
+              </h3>
+              <div class="form-group" style="margin-bottom:8px;">
+                <input type="text" id="sellerName" placeholder="Your Company / Business Name" />
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <input type="text" id="sellerGstin" placeholder="Seller GSTIN (e.g. 06AAAAA0000A1Z5)" />
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <input type="text" id="sellerPhone" placeholder="Phone & Email" />
+              </div>
+              <div class="form-group">
+                <textarea id="sellerAddress" rows="2" placeholder="Complete Business Address"></textarea>
+              </div>
+            </div>
+
+            <div class="party-box">
+              <h3><span>Buyer Details (Billed To)</span></h3>
+              <div class="form-group" style="margin-bottom:8px;">
+                <input type="text" id="buyerName" placeholder="Client / Customer Name" />
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <input type="text" id="buyerGstin" placeholder="Buyer GSTIN (Optional for B2C)" />
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <input type="text" id="buyerPhone" placeholder="Client Phone / Email" />
+              </div>
+              <div class="form-group">
+                <textarea id="buyerAddress" rows="2" placeholder="Client Billing & Shipping Address"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size:14px; color:var(--primary); margin-bottom:8px;">Item & Tax Details</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:40px;">#</th>
+                  <th>Description of Goods / Services</th>
+                  <th style="width:100px;">HSN/SAC</th>
+                  <th style="width:75px;">Qty</th>
+                  <th style="width:110px;">Rate (₹)</th>
+                  <th style="width:90px;">GST %</th>
+                  <th style="width:120px;" class="text-right">Amount (₹)</th>
+                  <th style="width:45px;" class="no-print text-center">Del</th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody"></tbody>
+            </table>
+          </div>
+          <button class="btn-outline no-print" onclick="addItemRow()">+ Add New Item</button>
+
+          <div class="bottom-grid">
+            <div class="party-box">
+              <h3><span>Bank & Terms Details</span></h3>
+              <div class="form-group" style="margin-bottom:8px;">
+                <textarea id="bankDetails" rows="3" placeholder="Bank Name, Account No., IFSC Code, UPI ID"></textarea>
+              </div>
+              <div class="form-group">
+                <textarea id="termsNotes" rows="2" placeholder="Terms & Conditions (e.g. Goods once sold will not be taken back)"></textarea>
+              </div>
+            </div>
+
+            <div class="totals-box">
+              <div class="total-row">
+                <span>Taxable Amount:</span>
+                <strong id="subTotalText">₹0.00</strong>
+              </div>
+              <div class="total-row" id="cgstRow">
+                <span>CGST:</span>
+                <span id="cgstText">₹0.00</span>
+              </div>
+              <div class="total-row" id="sgstRow">
+                <span>SGST:</span>
+                <span id="sgstText">₹0.00</span>
+              </div>
+              <div class="total-row hidden" id="igstRow">
+                <span>IGST:</span>
+                <span id="igstText">₹0.00</span>
+              </div>
+              <div class="total-row grand">
+                <span>Grand Total:</span>
+                <span id="grandTotalText">₹0.00</span>
+              </div>
+
+              <div class="sign-box">
+                <div class="sign-line"></div>
+                Authorized Signatory
+              </div>
+            </div>
+          </div>
+
+          <div class="no-print" style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="window.print()">🖨 Print / Save PDF</button>
+            <button class="btn-outline" onclick="clearInvoiceForm()">Clear Form</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminSection" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h2 style="font-size:20px; color:var(--secondary);">🔐 Admin Control Panel</h2>
+        <button class="btn-outline" onclick="closeAdminSection()">← Back</button>
+      </div>
+
+      <div id="adminLoginGate">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          Enter Admin Password to manage Subscription Plans, UPI QR Settings, Support Number, and User Approvals:
+        </p>
+        <div class="form-grid" style="max-width:400px;">
+          <div class="form-group">
+            <label>Admin Password</label>
+            <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="unlockAdminPanel()">Unlock Admin Panel</button>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h4>Total Users</h4>
+            <div class="val" id="statTotalUsers">0</div>
+          </div>
+          <div class="stat-card" style="border-left-color: var(--accent);">
+            <h4>Active Paid Plans</h4>
+            <div class="val" id="statActiveUsers">0</div>
+          </div>
+          <div class="stat-card" style="border-left-color: var(--warning);">
+            <h4>Pending Approvals</h4>
+            <div class="val" id="statPendingUsers">0</div>
+          </div>
+          <div class="stat-card" style="border-left-color: #8b5cf6;">
+            <h4>Approved Revenue</h4>
+            <div class="val" id="statRevenue">₹0</div>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h3>1. Subscription Plans & Trial Configuration</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Free Trial Days</label>
+              <input type="number" id="cfgTrialDays" min="0" />
+            </div>
+            <div class="form-group">
+              <label>1 Month Plan Price (₹)</label>
+              <input type="number" id="cfgPlan1Price" min="1" />
+            </div>
+            <div class="form-group">
+              <label>3 Months Plan Price (₹)</label>
+              <input type="number" id="cfgPlan3Price" min="1" />
+            </div>
+            <div class="form-group">
+              <label>1 Year Plan Price (₹)</label>
+              <input type="number" id="cfgPlan12Price" min="1" />
+            </div>
+          </div>
+          <button class="btn-success" onclick="savePlanSettings()">Save Plan & Trial Settings</button>
+        </div>
+
+        <div class="admin-section">
+          <h3>2. Payment UPI, Support Number & Admin Password</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Admin Receiving UPI ID</label>
+              <input type="text" id="cfgUpiId" placeholder="e.g. dkraj7146@okaxis" />
+            </div>
+            <div class="form-group">
+              <label>Payee Display Name</label>
+              <input type="text" id="cfgPayeeName" placeholder="e.g. GST Billing Pro" />
+            </div>
+            <div class="form-group">
+              <label>Footer Support Mobile Number</label>
+              <input type="text" id="cfgSupportPhone" placeholder="e.g. 9315181932" />
+            </div>
+            <div class="form-group">
+              <label>Change Admin Password</label>
+              <input type="text" id="cfgAdminPass" placeholder="New Admin Password" />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="saveAdminGeneralSettings()">Save UPI, Support & Password</button>
+        </div>
+
+        <div class="admin-section">
+          <h3>3. Registered Users & Subscription Requests</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name & Business</th>
+                  <th>Mobile / Email</th>
+                  <th>Plan Status</th>
+                  <th>Pending UTR / Plan</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="upgradeModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:18px; color:var(--secondary);">Upgrade Subscription Plan</h3>
+        <button class="btn-outline" style="padding:4px 10px;" onclick="closeUpgradeModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted);">
+        Select a plan and pay directly via UPI to activate unlimited GST Invoices, Proforma & Quotations:
+      </p>
+
+      <div class="plan-grid">
+        <div class="plan-card selected" id="planCard1" onclick="selectPlan(1)">
+          <div class="p-name">1 Month</div>
+          <div class="p-price">₹<span id="modalPrice1">299</span></div>
+          <div class="p-days">30 Days</div>
+        </div>
+        <div class="plan-card" id="planCard3" onclick="selectPlan(3)">
+          <div class="p-name">3 Months</div>
+          <div class="p-price">₹<span id="modalPrice3">852</span></div>
+          <div class="p-days">90 Days</div>
+        </div>
+        <div class="plan-card" id="planCard12" onclick="selectPlan(12)">
+          <div class="p-name">1 Year</div>
+          <div class="p-price">₹<span id="modalPrice12">2691</span></div>
+          <div class="p-days">365 Days</div>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <div style="font-size:13px; font-weight:700; color:var(--secondary);">Scan & Pay via Any UPI App</div>
+        <img id="upiQrImage" src="" alt="UPI QR Code" />
+        <div style="font-size:14px; font-weight:700; color:var(--primary);">
+          Pay ₹<span id="selectedAmountText">299</span> to UPI ID: <span id="displayUpiId">dkraj7146@okaxis</span>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Enter 12-Digit UPI Transaction / UTR Number *</label>
+        <input type="text" id="utrInput" maxlength="12" placeholder="e.g. 412345678901" />
+      </div>
+
+      <button class="btn-success" style="width:100%; padding:11px;" onclick="submitUtrPayment()">Submit Payment for Approval</button>
+    </div>
+  </div>
+
+  <footer>
+    Support By: <strong id="footerSupportPhone">9315181932</strong> | Powered by <strong>Rajput Dushyant</strong>
+  </footer>
+
+  <script>
+    const KEY_CONFIG = 'gst_pro_config_v21';
+    const KEY_USERS = 'gst_pro_users_v21';
+    const KEY_CURRENT_USER = 'gst_pro_current_user_v21';
+    const KEY_SELLER_PROFILE = 'gst_pro_seller_v21';
+
+    const defaultConfig = {
+      adminPass: '8650634257',
+      upiId: 'dkraj7146@okaxis',
+      payeeName: 'GST Billing Pro',
+      supportPhone: '9315181932',
+      trialDays: 3,
+      plans: {
+        1: { name: '1 Month', price: 299, days: 30 },
+        3: { name: '3 Months', price: 852, days: 90 },
+        12: { name: '1 Year', price: 2691, days: 365 }
+      }
+    };
+
+    let selectedPlanKey = 1;
+
+    function getConfig() {
+      const saved = localStorage.getItem(KEY_CONFIG);
+      return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultConfig));
+    }
+
+    function saveConfig(cfg) {
+      localStorage.setItem(KEY_CONFIG, JSON.stringify(cfg));
+      applyConfigToUI();
+    }
+
+    function getUsers() {
+      const saved = localStorage.getItem(KEY_USERS);
+      return saved ? JSON.parse(saved) : [];
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(KEY_USERS, JSON.stringify(users));
+    }
+
+    function applyConfigToUI() {
+      const cfg = getConfig();
+      document.getElementById('footerSupportPhone').innerText = cfg.supportPhone;
+      document.getElementById('trialLabelTab').innerText = cfg.trialDays;
+      document.getElementById('trialLabelText').innerText = `${cfg.trialDays}-Day Free Trial`;
+      document.getElementById('trialLabelBtn').innerText = cfg.trialDays;
+      document.getElementById('lockStartPrice').innerText = cfg.plans[1].price;
+
+      document.getElementById('modalPrice1').innerText = cfg.plans[1].price;
+      document.getElementById('modalPrice3').innerText = cfg.plans[3].price;
+      document.getElementById('modalPrice12').innerText = cfg.plans[12].price;
+      document.getElementById('displayUpiId').innerText = cfg.upiId;
+      updateQrCode();
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('tabReg').classList.toggle('active', tab === 'register');
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('registerBox').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('loginBox').classList.toggle('hidden', tab !== 'login');
+    }
+
+    function registerUser() {
+      const name = document.getElementById('regName').value.trim();
+      const company = document.getElementById('regCompany').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const mobile = document.getElementById('regMobile').value.trim();
+
+      if (!name || !email || !mobile) {
+        alert('Please fill Full Name, Email ID, and Mobile Number.');
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.mobile === mobile || u.email === email)) {
+        alert('This Mobile Number or Email is already registered. Please login.');
+        switchAuthTab('login');
+        return;
+      }
+
+      const cfg = getConfig();
+      const expiry = Date.now() + cfg.trialDays * 24 * 60 * 60 * 1000;
+
+      const newUser = {
+        id: 'USR_' + Date.now(),
+        name,
+        company,
+        email,
+        mobile,
+        planType: 'trial',
+        expiry,
+        blocked: false,
+        pendingPayment: null,
+        totalPaid: 0
+      };
+
+      users.push(newUser);
+      saveUsers(users);
+      localStorage.setItem(KEY_CURRENT_USER, newUser.id);
+      loadUserDashboard();
+    }
+
+    function loginUser() {
+      const identifier = document.getElementById('loginIdentifier').value.trim().toLowerCase();
+      if (!identifier) {
+        alert('Please enter your Mobile Number or Email ID.');
+        return;
+      }
+
+      const users = getUsers();
+      const user = users.find(u => u.mobile === identifier || u.email === identifier);
+      if (!user) {
+        alert('Account not found! Please register first.');
+        return;
+      }
+
+      if (user.blocked) {
+        alert('Your account has been blocked by Admin. Please contact support.');
+        return;
+      }
+
+      localStorage.setItem(KEY_CURRENT_USER, user.id);
+      loadUserDashboard();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(KEY_CURRENT_USER);
+      document.getElementById('billingSection').classList.add('hidden');
+      document.getElementById('adminSection').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+    }
+
+    function loadUserDashboard() {
+      const userId = localStorage.getItem(KEY_CURRENT_USER);
+      if (!userId) return;
+
+      const users = getUsers();
+      const user = users.find(u => u.id === userId);
+      if (!user || user.blocked) {
+        logoutUser();
+        return;
+      }
+
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('adminSection').classList.add('hidden');
+      document.getElementById('billingSection').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+
+      document.getElementById('welcomeUserText').innerText = `Welcome, ${user.name} (${user.company || user.mobile})`;
+
+      const now = Date.now();
+      const remainingMs = user.expiry - now;
+      const remainingDays = Math.ceil(remainingMs / (1000 * 60 * 60 * 24));
+
+      const statusBar = document.getElementById('statusBar');
+      const badge = document.getElementById('subStatusBadge');
+      const daysText = document.getElementById('subDaysText');
+      const lockBox = document.getElementById('expiredLockBox');
+      const workspace = document.getElementById('invoiceWorkspace');
+
+      if (remainingMs > 0) {
+        statusBar.classList.remove('expired');
+        lockBox.classList.add('hidden');
+        workspace.classList.remove('hidden');
+
+        if (user.planType === 'paid') {
+          badge.className = 'badge badge-active';
+          badge.innerText = 'Active Pro Plan';
+        } else {
+          badge.className = 'badge badge-trial';
+          badge.innerText = 'Free Trial';
+        }
+        daysText.innerText = `(${remainingDays} day(s) remaining)`;
+      } else {
+        statusBar.classList.add('expired');
+        badge.className = 'badge badge-expired';
+        badge.innerText = 'Expired';
+        daysText.innerText = '(0 days remaining)';
+        lockBox.classList.remove('hidden');
+        workspace.classList.add('hidden');
+      }
+
+      if (user.pendingPayment) {
+        daysText.innerText += ` | ⏳ Payment Approval Pending (UTR: ${user.pendingPayment.utr})`;
+      }
+
+      loadSellerProfile(user);
+    }
+
+    function saveSellerProfile() {
+      const profile = {
+        name: document.getElementById('sellerName').value,
+        gstin: document.getElementById('sellerGstin').value,
+        phone: document.getElementById('sellerPhone').value,
+        address: document.getElementById('sellerAddress').value,
+        bank: document.getElementById('bankDetails').value,
+        terms: document.getElementById('termsNotes').value
+      };
+      localStorage.setItem(KEY_SELLER_PROFILE, JSON.stringify(profile));
+      alert('Seller & Bank details saved! They will auto-fill on future bills.');
+    }
+
+    function loadSellerProfile(user) {
+      const saved = localStorage.getItem(KEY_SELLER_PROFILE);
+      if (saved) {
+        const p = JSON.parse(saved);
+        if (!document.getElementById('sellerName').value) document.getElementById('sellerName').value = p.name || user.company || '';
+        if (!document.getElementById('sellerGstin').value) document.getElementById('sellerGstin').value = p.gstin || '';
+        if (!document.getElementById('sellerPhone').value) document.getElementById('sellerPhone').value = p.phone || user.mobile || '';
+        if (!document.getElementById('sellerAddress').value) document.getElementById('sellerAddress').value = p.address || '';
+        if (!document.getElementById('bankDetails').value) document.getElementById('bankDetails').value = p.bank || '';
+        if (!document.getElementById('termsNotes').value) document.getElementById('termsNotes').value = p.terms || '';
+      } else if (user) {
+        document.getElementById('sellerName').value = user.company || '';
+        document.getElementById('sellerPhone').value = user.mobile || '';
+      }
+    }
+
+    function setDocType(title, btn) {
+      document.getElementById('docHeading').innerText = title;
+      document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function addItemRow() {
+      const tbody = document.getElementById('itemsBody');
+      const rowCount = tbody.rows.length + 1;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="row-num">${rowCount}</td>
+        <td><input type="text" placeholder="Item / Service Name" /></td>
+        <td><input type="text" placeholder="HSN" /></td>
+        <td><input type="number" class="qty" value="1" min="1" oninput="calculateTotals()" /></td>
+        <td><input type="number" class="rate" value="0" min="0" step="0.01" oninput="calculateTotals()" /></td>
+        <td>
+          <select class="gst" onchange="calculateTotals()">
+            <option value="0">0%</option>
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+          </select>
+        </td>
+        <td class="text-right row-amount">₹0.00</td>
+        <td class="no-print text-center">
+          <button class="btn-danger" style="padding:4px 8px;" onclick="removeItemRow(this)">✕</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      calculateTotals();
+    }
+
+    function removeItemRow(btn) {
+      const tbody = document.getElementById('itemsBody');
+      if (tbody.rows.length <= 1) {
+        alert('At least one item row is required.');
+        return;
+      }
+      btn.closest('tr').remove();
+      Array.from(tbody.rows).forEach((row, idx) => {
+        row.querySelector('.row-num').innerText = idx + 1;
+      });
+      calculateTotals();
+    }
+
+    function calculateTotals() {
+      const taxType = document.getElementById('taxType').value;
+      const rows = document.querySelectorAll('#itemsBody tr');
+      let subTotal = 0;
+      let totalTax = 0;
+
+      rows.forEach(row => {
+        const qty = parseFloat(row.querySelector('.qty').value) || 0;
+        const rate = parseFloat(row.querySelector('.rate').value) || 0;
+        const gstPercent = parseFloat(row.querySelector('.gst').value) || 0;
+
+        const baseAmount = qty * rate;
+        const taxAmount = (baseAmount * gstPercent) / 100;
+        const rowTotal = baseAmount + taxAmount;
+
+        subTotal += baseAmount;
+        totalTax += taxAmount;
+        row.querySelector('.row-amount').innerText = '₹' + rowTotal.toFixed(2);
+      });
+
+      document.getElementById('subTotalText').innerText = '₹' + subTotal.toFixed(2);
+
+      if (taxType === 'intra') {
+        document.getElementById('cgstRow').classList.remove('hidden');
+        document.getElementById('sgstRow').classList.remove('hidden');
+        document.getElementById('igstRow').classList.add('hidden');
+        document.getElementById('cgstText').innerText = '₹' + (totalTax / 2).toFixed(2);
+        document.getElementById('sgstText').innerText = '₹' + (totalTax / 2).toFixed(2);
+      } else {
+        document.getElementById('cgstRow').classList.add('hidden');
+        document.getElementById('sgstRow').classList.add('hidden');
+        document.getElementById('igstRow').classList.remove('hidden');
+        document.getElementById('igstText').innerText = '₹' + totalTax.toFixed(2);
+      }
+
+      document.getElementById('grandTotalText').innerText = '₹' + (subTotal + totalTax).toFixed(2);
+    }
+
+    function clearInvoiceForm() {
+      if (!confirm('Clear buyer details and items?')) return;
+      document.getElementById('buyerName').value = '';
+      document.getElementById('buyerGstin').value = '';
+      document.getElementById('buyerPhone').value = '';
+      document.getElementById('buyerAddress').value = '';
+      document.getElementById('poNumber').value = '';
+      document.getElementById('itemsBody').innerHTML = '';
+      addItemRow();
+    }
+
+    function openUpgradeModal() {
+      applyConfigToUI();
+      selectPlan(1);
+      document.getElementById('upgradeModal').classList.remove('hidden');
+    }
+
+    function closeUpgradeModal() {
+      document.getElementById('upgradeModal').classList.add('hidden');
+    }
+
+    function selectPlan(planKey) {
+      selectedPlanKey = planKey;
+      [1, 3, 12].forEach(k => {
+        document.getElementById('planCard' + k).classList.toggle('selected', k === planKey);
+      });
+      updateQrCode();
+    }
+
+    function updateQrCode() {
+      const cfg = getConfig();
+      const plan = cfg.plans[selectedPlanKey];
+      document.getElementById('selectedAmountText').innerText = plan.price;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(cfg.upiId)}&pn=${encodeURIComponent(cfg.payeeName)}&am=${plan.price}&cu=INR`;
+      document.getElementById('upiQrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+    }
+
+    function submitUtrPayment() {
+      const utr = document.getElementById('utrInput').value.trim();
+      if (utr.length < 10) {
+        alert('Please enter a valid 12-digit UPI UTR / Transaction Number.');
+        return;
+      }
+
+      const userId = localStorage.getItem(KEY_CURRENT_USER);
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === userId);
+      if (idx === -1) return;
+
+      const cfg = getConfig();
+      const plan = cfg.plans[selectedPlanKey];
+
+      users[idx].pendingPayment = {
+        planKey: selectedPlanKey,
+        planName: plan.name,
+        amount: plan.price,
+        days: plan.days,
+        utr: utr,
+        submittedAt: new Date().toLocaleString()
+      };
+
+      saveUsers(users);
+      document.getElementById('utrInput').value = '';
+      closeUpgradeModal();
+      loadUserDashboard();
+      alert('Payment submitted! Admin will verify your UTR and activate your subscription shortly.');
+    }
+
+    function openAdminSection() {
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('billingSection').classList.add('hidden');
+      document.getElementById('adminSection').classList.remove('hidden');
+      document.getElementById('adminLoginGate').classList.remove('hidden');
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('adminPassInput').value = '';
+    }
+
+    function closeAdminSection() {
+      document.getElementById('adminSection').classList.add('hidden');
+      if (localStorage.getItem(KEY_CURRENT_USER)) {
+        loadUserDashboard();
+      } else {
+        document.getElementById('authSection').classList.remove('hidden');
+      }
+    }
+
+    function unlockAdminPanel() {
+      const entered = document.getElementById('adminPassInput').value;
+      const cfg = getConfig();
+      if (entered !== cfg.adminPass) {
+        alert('Incorrect Admin Password!');
+        return;
+      }
+
+      document.getElementById('adminLoginGate').classList.add('hidden');
+      document.getElementById('adminDashboard').classList.remove('hidden');
+      loadAdminDashboard();
+    }
+
+    function loadAdminDashboard() {
+      const cfg = getConfig();
+      document.getElementById('cfgTrialDays').value = cfg.trialDays;
+      document.getElementById('cfgPlan1Price').value = cfg.plans[1].price;
+      document.getElementById('cfgPlan3Price').value = cfg.plans[3].price;
+      document.getElementById('cfgPlan12Price').value = cfg.plans[12].price;
+
+      document.getElementById('cfgUpiId').value = cfg.upiId;
+      document.getElementById('cfgPayeeName').value = cfg.payeeName;
+      document.getElementById('cfgSupportPhone').value = cfg.supportPhone;
+      document.getElementById('cfgAdminPass').value = cfg.adminPass;
+
+      renderAdminUsers();
+    }
+
+    function savePlanSettings() {
+      const cfg = getConfig();
+      cfg.trialDays = parseInt(document.getElementById('cfgTrialDays').value) || 3;
+      cfg.plans[1].price = parseInt(document.getElementById('cfgPlan1Price').value) || 299;
+      cfg.plans[3].price = parseInt(document.getElementById('cfgPlan3Price').value) || 852;
+      cfg.plans[12].price = parseInt(document.getElementById('cfgPlan12Price').value) || 2691;
+      saveConfig(cfg);
+      alert('Subscription Plans & Trial Days updated successfully!');
+    }
+
+    function saveAdminGeneralSettings() {
+      const cfg = getConfig();
+      const newUpi = document.getElementById('cfgUpiId').value.trim();
+      const newPayee = document.getElementById('cfgPayeeName').value.trim();
+      const newPhone = document.getElementById('cfgSupportPhone').value.trim();
+      const newPass = document.getElementById('cfgAdminPass').value.trim();
+
+      if (!newUpi || !newPhone || !newPass) {
+        alert('UPI ID, Support Number, and Admin Password cannot be empty.');
+        return;
+      }
+
+      cfg.upiId = newUpi;
+      cfg.payeeName = newPayee || 'GST Billing Pro';
+      cfg.supportPhone = newPhone;
+      cfg.adminPass = newPass;
+      saveConfig(cfg);
+      alert('UPI ID, Support Number, and Admin Password saved!');
+    }
+
+    function renderAdminUsers() {
+      const users = getUsers();
+      const tbody = document.getElementById('adminUsersTable');
+      tbody.innerHTML = '';
+
+      let activeCount = 0;
+      let pendingCount = 0;
+      let totalRevenue = 0;
+
+      users.forEach(user => {
+        const isExpired = user.expiry <= Date.now();
+        const remDays = Math.max(0, Math.ceil((user.expiry - Date.now()) / (1000 * 60 * 60 * 24)));
+        if (!isExpired && user.planType === 'paid') activeCount++;
+        if (user.pendingPayment) pendingCount++;
+        totalRevenue += (user.totalPaid || 0);
+
+        let statusHtml = '';
+        if (user.blocked) {
+          statusHtml = `<span class="badge badge-expired">Blocked</span>`;
+        } else if (isExpired) {
+          statusHtml = `<span class="badge badge-expired">Expired</span>`;
+        } else if (user.planType === 'paid') {
+          statusHtml = `<span class="badge badge-active">Active (${remDays}d)</span>`;
+        } else {
+          statusHtml = `<span class="badge badge-trial">Trial (${remDays}d)</span>`;
+        }
+
+        let pendingHtml = '—';
+        if (user.pendingPayment) {
+          pendingHtml = `
+            <span class="badge badge-pending">₹${user.pendingPayment.amount} (${user.pendingPayment.planName})</span>
+            <div style="font-size:11px; margin-top:3px;">UTR: <strong>${user.pendingPayment.utr}</strong></div>
+            <div style="margin-top:5px; display:flex; gap:4px;">
+              <button class="btn-success" style="padding:3px 7px; font-size:11px;" onclick="approveUserPayment('${user.id}')">✓ Approve</button>
+              <button class="btn-danger" style="padding:3px 7px; font-size:11px;" onclick="rejectUserPayment('${user.id}')">✕ Reject</button>
+            </div>
+          `;
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <strong>${user.name}</strong>
+            <div style="font-size:11px; color:var(--muted);">${user.company || 'No Company'}</div>
+          </td>
+          <td>
+            <div>${user.mobile}</div>
+            <div style="font-size:11px; color:var(--muted);">${user.email}</div>
+          </td>
+          <td>${statusHtml}</td>
+          <td>${pendingHtml}</td>
+          <td>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button class="btn-primary" style="padding:4px 7px; font-size:11px;" onclick="extendUserDays('${user.id}', 30)">+30d</button>
+              <button class="btn-primary" style="padding:4px 7px; font-size:11px;" onclick="extendUserDays('${user.id}', 365)">+1Yr</button>
+              <button class="btn-warning" style="padding:4px 7px; font-size:11px;" onclick="toggleBlockUser('${user.id}')">${user.blocked ? 'Unblock' : 'Block'}</button>
+              <button class="btn-danger" style="padding:4px 7px; font-size:11px;" onclick="deleteUser('${user.id}')">Del</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('statTotalUsers').innerText = users.length;
+      document.getElementById('statActiveUsers').innerText = activeCount;
+      document.getElementById('statPendingUsers').innerText = pendingCount;
+      document.getElementById('statRevenue').innerText = '₹' + totalRevenue;
+    }
+
+    function approveUserPayment(userId) {
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === userId);
+      if (idx === -1 || !users[idx].pendingPayment) return;
+
+      const req = users[idx].pendingPayment;
+      const baseTime = Math.max(Date.now(), users[idx].expiry);
+      users[idx].expiry = baseTime + req.days * 24 * 60 * 60 * 1000;
+      users[idx].planType = 'paid';
+      users[idx].totalPaid = (users[idx].totalPaid || 0) + req.amount;
+      users[idx].pendingPayment = null;
+
+      saveUsers(users);
+      renderAdminUsers();
+      alert(`Payment approved! ${req.days} days added to ${users[idx].name}.`);
+    }
+
+    function rejectUserPayment(userId) {
+      if (!confirm('Reject this payment request?')) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === userId);
+      if (idx === -1) return;
+      users[idx].pendingPayment = null;
+      saveUsers(users);
+      renderAdminUsers();
+    }
+
+    function extendUserDays(userId, days) {
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === userId);
+      if (idx === -1) return;
+      const baseTime = Math.max(Date.now(), users[idx].expiry);
+      users[idx].expiry = baseTime + days * 24 * 60 * 60 * 1000;
+      users[idx].planType = 'paid';
+      saveUsers(users);
+      renderAdminUsers();
+    }
+
+    function toggleBlockUser(userId) {
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === userId);
+      if (idx === -1) return;
+      users[idx].blocked = !users[idx].blocked;
+      saveUsers(users);
+      renderAdminUsers();
+    }
+
+    function deleteUser(userId) {
+      if (!confirm('Delete this user permanently?')) return;
+      const users = getUsers().filter(u => u.id !== userId);
+      saveUsers(users);
+      renderAdminUsers();
+    }
+
+    window.onload = function() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('invDate').value = today;
+      document.getElementById('dueDate').value = today;
+      applyConfigToUI();
+      addItemRow();
+
+      if (localStorage.getItem(KEY_CURRENT_USER)) {
+        loadUserDashboard();
+      }
+    };
+  </script>
+</body>
+</html>
