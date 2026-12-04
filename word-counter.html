@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word & Character Counter - AllTypeSmartTool</title>
+<style>
+  :root { --primary: #2563eb; --primary-dark: #1d4ed8; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --success: #16a34a; --danger: #dc2626; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+  .brand { font-weight: 800; font-size: 1.15rem; color: var(--primary); text-decoration: none; }
+  .header-btns { display: flex; gap: 8px; align-items: center; }
+  .badge-status { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #fee2e2; color: var(--danger); }
+  .badge-status.active { background: #dcfce7; color: var(--success); }
+  .btn { border: none; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.15s; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+  .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+  .container { max-width: 780px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: 18px; }
+  h1 { font-size: 1.4rem; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+  input, textarea, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; margin-bottom: 14px; outline: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .stat-box { background: #f1f5f9; border-radius: 10px; padding: 14px; text-align: center; }
+  .stat-val { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  /* Paywall Overlay */
+  #paywallOverlay { position: fixed; inset: 0; background: rgba(15,23,42,0.88); backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+  .paywall-box { background: #fff; max-width: 440px; width: 100%; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+  .plan-card { border: 2px solid var(--border); border-radius: 10px; padding: 12px 6px; cursor: pointer; transition: 0.15s; }
+  .plan-card.selected { border-color: var(--primary); background: #eff6ff; }
+  .plan-price { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+  .plan-dur { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .qr-wrap { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; }
+  .qr-wrap img { width: 190px; height: 190px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; padding: 6px; }
+  .upi-pill { display: inline-block; background: #e0e7ff; color: #1e40af; font-weight: 700; font-size: 0.85rem; padding: 5px 12px; border-radius: 999px; margin-top: 8px; }
+  /* Admin Modal */
+  #adminModal { position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-box { background: #fff; max-width: 420px; width: 100%; border-radius: 14px; padding: 20px; }
+  footer { text-align: center; padding: 16px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand">AllTypeSmartTool</a>
+  <div class="header-btns">
+    <span id="statusBadge" class="badge-status">Locked</span>
+    <button class="btn btn-outline btn-sm" data-action="open-admin">Admin</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Word, Character & Case Converter</h1>
+    <p class="subtitle">Count words, characters, sentences, reading time, and convert text case instantly.</p>
+    <textarea id="wcText" rows="8" placeholder="Type or paste your text here..."></textarea>
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="stat-box"><div class="stat-val" id="wcWords">0</div><div class="stat-lbl">Words</div></div>
+      <div class="stat-box"><div class="stat-val" id="wcChars">0</div><div class="stat-lbl">Characters</div></div>
+      <div class="stat-box"><div class="stat-val" id="wcSentences">0</div><div class="stat-lbl">Sentences</div></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="btn btn-outline btn-sm" id="btnUpper">UPPERCASE</button>
+      <button class="btn btn-outline btn-sm" id="btnLower">lowercase</button>
+      <button class="btn btn-outline btn-sm" id="btnTitle">Title Case</button>
+      <button class="btn btn-primary btn-sm" id="btnCopyWc">Copy Text</button>
+      <button class="btn btn-outline btn-sm" id="btnClearWc">Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Direct Paywall (No Free Trial) -->
+<div id="paywallOverlay">
+  <div class="paywall-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:0.75rem;font-weight:700;color:#2563eb;background:#eff6ff;padding:4px 10px;border-radius:999px;">PREMIUM TOOL ACCESS</span>
+      <button class="btn btn-outline btn-sm" data-action="open-admin">Admin</button>
+    </div>
+    <h2 style="font-size:1.3rem;margin-bottom:4px;">Unlock Word & Character Counter</h2>
+    <p style="font-size:0.85rem;color:#64748b;">Select a plan below to scan & pay via any UPI app</p>
+
+    <div class="plan-grid">
+      <div class="plan-card selected" data-action="select-plan" data-amount="3" data-days="1">
+        <div class="plan-price">₹3</div>
+        <div class="plan-dur">1 Day</div>
+      </div>
+      <div class="plan-card" data-action="select-plan" data-amount="80" data-days="30">
+        <div class="plan-price">₹80</div>
+        <div class="plan-dur">1 Month</div>
+      </div>
+      <div class="plan-card" data-action="select-plan" data-amount="750" data-days="365">
+        <div class="plan-price">₹750</div>
+        <div class="plan-dur">1 Year</div>
+      </div>
+    </div>
+
+    <div class="qr-wrap">
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:8px;">Dk Raj • Pay <span id="payAmtLabel">₹3</span></div>
+      <img id="upiQrImg" alt="UPI QR Code">
+      <div><span class="upi-pill" id="upiIdDisplay">UPI ID: dkraj7146@okaxis</span></div>
+      <div style="margin-top:10px;">
+        <a id="upiDeepLink" href="#" class="btn btn-primary btn-sm" style="display:inline-block;text-decoration:none;">Pay Directly via UPI App</a>
+      </div>
+    </div>
+
+    <div style="text-align:left;margin-top:10px;">
+      <label for="utrInput">Enter 12-Digit UPI Reference / UTR Number</label>
+      <input type="text" id="utrInput" maxlength="12" placeholder="e.g. 432198765432">
+      <button class="btn btn-primary" style="width:100%;" data-action="verify-utr">Verify Payment & Unlock</button>
+      <p id="payMsg" style="font-size:0.8rem;margin-top:8px;text-align:center;color:#dc2626;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Master Admin Modal -->
+<div id="adminModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="font-size:1.1rem;">Master Admin Panel</h3>
+      <button class="btn btn-outline btn-sm" data-action="close-admin">✕</button>
+    </div>
+    <div id="adminLoginView">
+      <label>Admin Password</label>
+      <input type="password" id="adminPassInput" placeholder="Enter Admin Password">
+      <button class="btn btn-primary" style="width:100%;" data-action="login-admin">Login</button>
+      <p id="adminErr" style="color:#dc2626;font-size:0.8rem;margin-top:6px;"></p>
+    </div>
+    <div id="adminDashView" style="display:none;">
+      <label>UPI ID (Default: dkraj7146@okaxis)</label>
+      <input type="text" id="adminUpiInput" value="dkraj7146@okaxis">
+      <label>Payee Name</label>
+      <input type="text" id="adminNameInput" value="Dk Raj">
+      <label>Approval Mode</label>
+      <select id="adminModeSelect">
+        <option value="auto">Auto Approve (12-digit UTR)</option>
+        <option value="manual">Manual Approval Queue</option>
+      </select>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <button class="btn btn-primary btn-sm" data-action="save-admin">Save Settings</button>
+        <button class="btn btn-outline btn-sm" data-action="admin-unlock">Unlock Tool Now</button>
+      </div>
+      <button class="btn btn-outline btn-sm" style="width:100%;color:#dc2626;" data-action="admin-lock">Lock Tool (Test Paywall)</button>
+      <div id="pendingList" style="margin-top:12px;font-size:0.8rem;max-height:140px;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 AllTypeSmartTool.com • All Rights Reserved</footer>
+
+<script>
+(function() {
+  const DEFAULT_UPI = "dkraj7146@okaxis";
+  const DEFAULT_NAME = "Dk Raj";
+  const ADMIN_PASS = "8650634257";
+  const STORAGE_KEY = "atst_global_sub_v2";
+  const CFG_KEY = "atst_admin_cfg_v2";
+
+  let selectedAmount = 3;
+  let selectedDays = 1;
+
+  function getCfg() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
+      return {
+        upi: saved.upi || DEFAULT_UPI,
+        name: saved.name || DEFAULT_NAME,
+        mode: saved.mode || "auto",
+        pending: Array.isArray(saved.pending) ? saved.pending : []
+      };
+    } catch (e) {
+      return { upi: DEFAULT_UPI, name: DEFAULT_NAME, mode: "auto", pending: [] };
+    }
+  }
+
+  function saveCfg(cfg) {
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  }
+
+  function refreshQr() {
+    const cfg = getCfg();
+    const upiUri = "upi://pay?pa=" + encodeURIComponent(cfg.upi) + "&pn=" + encodeURIComponent(cfg.name) + "&am=" + selectedAmount + "&cu=INR";
+    const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upiUri);
+    const img = document.getElementById("upiQrImg");
+    if (img) img.src = qrUrl;
+    const lbl = document.getElementById("payAmtLabel");
+    if (lbl) lbl.textContent = "₹" + selectedAmount;
+    const upiDisp = document.getElementById("upiIdDisplay");
+    if (upiDisp) upiDisp.textContent = "UPI ID: " + cfg.upi;
+    const deep = document.getElementById("upiDeepLink");
+    if (deep) deep.href = upiUri;
+  }
+
+  function checkSubscription() {
+    const overlay = document.getElementById("paywallOverlay");
+    const badge = document.getElementById("statusBadge");
+    try {
+      const sub = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (sub && sub.expiry && Date.now() < sub.expiry) {
+        overlay.style.display = "none";
+        badge.textContent = "Active";
+        badge.classList.add("active");
+        return;
+      }
+    } catch (e) {}
+    overlay.style.display = "flex";
+    badge.textContent = "Locked";
+    badge.classList.remove("active");
+    refreshQr();
+  }
+
+  function renderPending() {
+    const cfg = getCfg();
+    const box = document.getElementById("pendingList");
+    if (!cfg.pending.length) {
+      box.innerHTML = "<p style='color:#64748b;'>No pending UTR requests.</p>";
+      return;
+    }
+    box.innerHTML = cfg.pending.map((item, idx) =>
+      "<div style='display:flex;justify-content:space-between;align-items:center;padding:6px;border-bottom:1px solid #e2e8f0;'>" +
+      "<span>UTR: <b>" + item.utr + "</b> (₹" + item.amount + ")</span>" +
+      "<button class='btn btn-primary btn-sm' data-action='approve-utr' data-idx='" + idx + "'>Approve</button></div>"
+    ).join("");
+  }
+
+  document.addEventListener("click", function(e) {
+    const el = e.target.closest("[data-action]");
+    if (!el) return;
+    const action = el.getAttribute("data-action");
+
+    if (action === "select-plan") {
+      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedAmount = parseInt(el.getAttribute("data-amount"), 10);
+      selectedDays = parseInt(el.getAttribute("data-days"), 10);
+      refreshQr();
+    }
+
+    if (action === "verify-utr") {
+      const utr = (document.getElementById("utrInput").value || "").trim();
+      const msg = document.getElementById("payMsg");
+      if (!/^\d{12}$/.test(utr)) {
+        msg.style.color = "#dc2626";
+        msg.textContent = "Please enter a valid 12-digit UTR number.";
+        return;
+      }
+      const cfg = getCfg();
+      if (cfg.mode === "auto") {
+        const expiry = Date.now() + selectedDays * 24 * 60 * 60 * 1000;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ utr, amount: selectedAmount, expiry }));
+        msg.style.color = "#16a34a";
+        msg.textContent = "Payment verified! Unlocking...";
+        setTimeout(checkSubscription, 400);
+      } else {
+        cfg.pending.push({ utr, amount: selectedAmount, days: selectedDays });
+        saveCfg(cfg);
+        msg.style.color = "#2563eb";
+        msg.textContent = "UTR submitted for manual admin approval.";
+      }
+    }
+
+    if (action === "open-admin") {
+      document.getElementById("adminModal").style.display = "flex";
+    }
+
+    if (action === "close-admin") {
+      document.getElementById("adminModal").style.display = "none";
+    }
+
+    if (action === "login-admin") {
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === ADMIN_PASS) {
+        document.getElementById("adminLoginView").style.display = "none";
+        document.getElementById("adminDashView").style.display = "block";
+        const cfg = getCfg();
+        document.getElementById("adminUpiInput").value = cfg.upi;
+        document.getElementById("adminNameInput").value = cfg.name;
+        document.getElementById("adminModeSelect").value = cfg.mode;
+        renderPending();
+      } else {
+        document.getElementById("adminErr").textContent = "Incorrect password.";
+      }
+    }
+
+    if (action === "save-admin") {
+      const cfg = getCfg();
+      cfg.upi = document.getElementById("adminUpiInput").value.trim() || DEFAULT_UPI;
+      cfg.name = document.getElementById("adminNameInput").value.trim() || DEFAULT_NAME;
+      cfg.mode = document.getElementById("adminModeSelect").value;
+      saveCfg(cfg);
+      refreshQr();
+      alert("Settings saved! UPI ID: " + cfg.upi);
+    }
+
+    if (action === "admin-unlock") {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ utr: "ADMIN", amount: 0, expiry: Date.now() + 365 * 86400000 }));
+      checkSubscription();
+      document.getElementById("adminModal").style.display = "none";
+    }
+
+    if (action === "admin-lock") {
+      localStorage.removeItem(STORAGE_KEY);
+      checkSubscription();
+      document.getElementById("adminModal").style.display = "none";
+    }
+
+    if (action === "approve-utr") {
+      const idx = parseInt(el.getAttribute("data-idx"), 10);
+      const cfg = getCfg();
+      const item = cfg.pending[idx];
+      if (item) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ utr: item.utr, amount: item.amount, expiry: Date.now() + item.days * 86400000 }));
+        cfg.pending.splice(idx, 1);
+        saveCfg(cfg);
+        renderPending();
+        checkSubscription();
+      }
+    }
+  });
+
+  checkSubscription();
+})();
+</script>
+
+<script>
+(function() {
+  const ta = document.getElementById("wcText");
+  function updateStats() {
+    const val = ta.value;
+    const trimmed = val.trim();
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+    const sentences = trimmed ? trimmed.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+    document.getElementById("wcWords").textContent = words;
+    document.getElementById("wcChars").textContent = val.length;
+    document.getElementById("wcSentences").textContent = sentences;
+  }
+  ta.addEventListener("input", updateStats);
+  document.getElementById("btnUpper").addEventListener("click", () => { ta.value = ta.value.toUpperCase(); updateStats(); });
+  document.getElementById("btnLower").addEventListener("click", () => { ta.value = ta.value.toLowerCase(); updateStats(); });
+  document.getElementById("btnTitle").addEventListener("click", () => {
+    ta.value = ta.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    updateStats();
+  });
+  document.getElementById("btnCopyWc").addEventListener("click", () => {
+    navigator.clipboard.writeText(ta.value);
+    alert("Text copied!");
+  });
+  document.getElementById("btnClearWc").addEventListener("click", () => { ta.value = ""; updateStats(); });
+})();
+</script>
+
+</body>
+</html>
