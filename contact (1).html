@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — AllTypeSmartTool.com</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #23314d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .logo-badge {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff; font-weight: 800; padding: 6px 10px; border-radius: 10px; font-size: 0.95rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; color: #cbd5e1; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { text-align: center; padding: 42px 16px 28px; }
+    .hero h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 10px; background: linear-gradient(90deg, #38bdf8, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 0.98rem; }
+    .section { padding: 24px 0; }
+    .section-title { font-size: 1.25rem; margin-bottom: 16px; color: #e2e8f0; border-left: 4px solid var(--accent); padding-left: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .icon-box { font-size: 1.5rem; background: rgba(56, 189, 248, 0.12); padding: 8px 11px; border-radius: 10px; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .badge.pro { background: rgba(129, 140, 248, 0.18); color: #a5b4fc; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #f8fafc; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .open-link { font-size: 0.88rem; font-weight: 600; color: var(--accent); }
+    .page-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin: 28px auto; max-width: 860px; }
+    .page-box h1 { font-size: 1.65rem; margin-bottom: 12px; color: #38bdf8; }
+    .page-box h2 { font-size: 1.15rem; margin: 20px 0 8px; color: #e2e8f0; }
+    .page-box p, .page-box li { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 10px; }
+    .page-box ul { padding-left: 20px; }
+    .footer { border-top: 1px solid var(--border); margin-top: 44px; padding: 28px 16px; text-align: center; background: #080d19; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 14px; font-size: 0.9rem; color: #cbd5e1; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { font-size: 0.84rem; color: var(--muted); max-width: 680px; margin: 0 auto; }
+    .btn { display: inline-block; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-weight: 600; padding: 11px 20px; border-radius: 10px; border: none; cursor: pointer; font-size: 0.95rem; }
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 0.88rem; color: #cbd5e1; margin-bottom: 5px; }
+    .input-group input, .input-group textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0b1120; color: #fff; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="logo-badge">AT</span>
+        <span>AllTypeSmartTool.com</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#business">Business &amp; GST</a>
+        <a href="index.html#students">Students &amp; Jobs</a>
+        <a href="index.html#photo">Photo &amp; PDF</a>
+        <a href="index.html#creators">Creators &amp; Web</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-box">
+      <h1>Contact &amp; Support</h1>
+      <p>Need help with tool activation, UTR verification, or custom feature feedback? Reach out directly using the details or quick WhatsApp form below.</p>
+      <ul>
+        <li><strong>Managed &amp; Built By:</strong> Rajput Dushyant</li>
+        <li><strong>Support Email:</strong> dkraj7146@gmail.com</li>
+        <li><strong>WhatsApp Support:</strong> +91 9315181932</li>
+        <li><strong>Support Hours:</strong> Monday – Saturday, 9:00 AM – 8:00 PM IST</li>
+      </ul>
+      <h2>Send Quick WhatsApp Message</h2>
+      <div class="input-group">
+        <label for="cname">Your Name</label>
+        <input type="text" id="cname" placeholder="Enter your name" />
+      </div>
+      <div class="input-group">
+        <label for="cmsg">Message / Tool Name / UTR ID</label>
+        <textarea id="cmsg" rows="4" placeholder="Write your query or UTR number here..."></textarea>
+      </div>
+      <button class="btn" onclick="sendWA()">Send via WhatsApp →</button>
+    </div>
+  </main>
+  <script>
+    function sendWA() {
+      const name = document.getElementById('cname').value.trim() || 'User';
+      const msg = document.getElementById('cmsg').value.trim() || 'Hello, I need help with AllTypeSmartTool.com';
+      const text = encodeURIComponent('Hello Rajput Dushyant,\nName: ' + name + '\nQuery: ' + msg);
+      window.open('https://wa.me/919315181932?text=' + text, '_blank');
+    }
+  </script>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Refund Policy</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <p class="footer-copy">© 2026 AllTypeSmartTool.com — Managed and built by Rajput Dushyant. All image &amp; document tools process files safely inside your browser.</p>
+    </div>
+  </footer>
+</body>
+</html>
