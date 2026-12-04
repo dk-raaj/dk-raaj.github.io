@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllTypeSmartTool.com — 18 Smart Web, Business, Exam & PDF Tools</title>
+  <meta name="description" content="AllTypeSmartTool.com offers 18 fast, browser-based online tools for GST billing, inventory management, government exam photo resizing, ID card merging, PDF conversion, EMI calculation, and QR generation." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://alltypesmarttool.com/" />
+  <style>
+    :root {
+      --bg: #081120;
+      --surface: #0f1b31;
+      --surface-2: #152542;
+      --border: #223559;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    header {
+      background: rgba(8, 17, 32, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: #fff;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      padding: 36px 0 26px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 0.98rem;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 34px 0 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .rate-badge {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: #34d399;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .card h3 {
+      font-size: 1.06rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(34, 53, 89, 0.7);
+      padding-top: 12px;
+      font-size: 0.82rem;
+    }
+    .cat-label { color: #64748b; font-weight: 600; }
+    .open-btn { color: var(--accent); font-weight: 700; }
+
+    /* SEO & Editorial Guide Section for AdSense Compliance */
+    .editorial-section {
+      margin-top: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .editorial-section h2 {
+      font-size: 1.45rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .editorial-section h3 {
+      font-size: 1.12rem;
+      color: var(--accent);
+      margin: 22px 0 8px;
+    }
+    .editorial-section p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .editorial-section ul {
+      margin: 8px 0 16px 20px;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+    .editorial-section li { margin-bottom: 8px; }
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .faq-item:first-of-type { border-top: none; }
+    .faq-q {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+    .faq-a {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+      padding: 32px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">AT</span>
+        <span>AllTypeSmartTool.com</span>
+      </a>
+      <nav>
+        <a href="#business">Business &amp; GST</a>
+        <a href="#students">Students &amp; Jobs</a>
+        <a href="#photo">Photo &amp; PDF</a>
+        <a href="#creators">Creators &amp; Web</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">18 Smart Web &amp; Business Tools</span>
+      <h1>All-in-One Digital Utility Suite for Business, Students &amp; Everyday Work</h1>
+      <p>Fast, browser-based tools for GST invoicing, stock management, government exam photo &amp; signature resizing, Aadhaar/ID card joining, PDF conversion, financial calculators, and creator utilities—engineered to run directly inside your browser without storing personal files on external servers.</p>
+    </section>
+
+    <h2 id="business" class="section-title">Business, Finance &amp; GST Tools</h2>
+    <div class="grid">
+      <a href="gst-billing.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🧾</div>
+            <span class="rate-badge">₹299/Mo • ₹2,691/Yr</span>
+          </div>
+          <h3>GST Billing &amp; Invoice Pro</h3>
+          <p>Create professional GST tax invoices, manage customer ledgers, track item rates, and print or download clean PDF bills.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Finance &amp; Business</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="inventory-manager.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📦</div>
+            <span class="rate-badge">₹299/Mo • ₹2,691/Yr</span>
+          </div>
+          <h3>Inventory &amp; Stock Pro</h3>
+          <p>Monitor product stock levels, purchase/sale entries, low-stock alerts, and profit valuation for shops and warehouses.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Finance &amp; Business</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="emi-calculator.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🏦</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Loan EMI &amp; SIP Calculator</h3>
+          <p>Calculate home, car, or personal loan monthly EMI, total interest breakdown, amortization schedule, and SIP wealth returns.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Finance &amp; Business</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="gst-calculator.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🧮</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Quick GST Calculator</h3>
+          <p>Add or remove 3%, 5%, 12%, 18%, and 28% GST instantly with clear CGST, SGST, and IGST tax breakdowns.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Finance &amp; Business</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="discount-profit.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🏷️</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Discount &amp; Margin Calculator</h3>
+          <p>Find final sale prices after discount percentages and calculate exact retail profit margins from cost and selling prices.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Finance &amp; Business</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+    </div>
+
+    <h2 id="students" class="section-title">Students, Exams &amp; Career Tools</h2>
+    <div class="grid">
+      <a href="exam-photo.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🪪</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Govt Exam Photo &amp; Sign Resizer</h3>
+          <p>Resize passport photos and signatures to exact pixel dimensions and KB limits for SSC, UPSC, Railway, and Banking forms.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Students &amp; Jobs</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="age-calculator.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📅</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Govt Exam Age Calculator</h3>
+          <p>Check exact age in years, months, and days on official recruitment cutoff dates along with category age relaxation rules.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Students &amp; Jobs</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="cgpa-calculator.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🎓</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>CGPA &amp; Percentage Converter</h3>
+          <p>Convert 10-point CGPA to percentage, calculate semester SGPA averages, and determine overall exam marks percentage.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Students &amp; Jobs</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="resume-maker.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📄</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Instant Bio-Data &amp; Resume Maker</h3>
+          <p>Build a clean, structured job resume or marriage bio-data with photo upload and 1-click PDF print layout.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Students &amp; Jobs</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+    </div>
+
+    <h2 id="photo" class="section-title">Photo, ID Card, QR &amp; PDF Tools</h2>
+    <div class="grid">
+      <a href="image-converter.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🖼️</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Image Compressor &amp; Converter</h3>
+          <p>Compress heavy JPG, PNG, or WEBP photos to smaller KB sizes and convert between image formats locally in your browser.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Photo, ID &amp; QR</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="qr-barcode.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📲</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>QR Code &amp; Barcode Generator</h3>
+          <p>Generate custom-colored QR codes for websites, UPI payments, or WiFi and Code-128 barcodes for retail products.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Photo, ID &amp; QR</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="id-card-merge.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🪪</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Front &amp; Back ID Card Joiner</h3>
+          <p>Merge Aadhaar, PAN, or Voter ID front and back photos onto a single printable A4 page side-by-side or top-to-bottom.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Photo, ID &amp; QR</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="pdf-tools.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📑</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Image to PDF &amp; PDF Maker</h3>
+          <p>Combine multiple scanned documents or photos into a single multi-page PDF file offline inside your browser.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Photo, ID &amp; QR</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+    </div>
+
+    <h2 id="creators" class="section-title">Creators, Communication &amp; Web Utilities</h2>
+    <div class="grid">
+      <a href="website-to-app.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📱</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Website to Android App Builder</h3>
+          <p>Generate WebView wrapper code, manifest files, and Android app structure for any responsive website URL.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Creators &amp; Web</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="whatsapp-direct.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">💬</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>WhatsApp Direct Message</h3>
+          <p>Send WhatsApp messages to any phone number with country code and quick templates without saving the contact first.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Creators &amp; Web</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="youtube-thumb.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">▶️</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>YouTube Thumbnail Downloader</h3>
+          <p>Extract and download HD, SD, and MaxRes thumbnails from any YouTube video or Shorts URL in one click.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Creators &amp; Web</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="word-counter.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">✍️</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Word Counter &amp; Case Converter</h3>
+          <p>Count words, characters, sentences, reading time, and convert text to UPPERCASE, lowercase, or Title Case instantly.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Creators &amp; Web</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+
+      <a href="password-gen.html" class="card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🔐</div>
+            <span class="rate-badge">₹3/Day • ₹80/Mo</span>
+          </div>
+          <h3>Strong Password Generator</h3>
+          <p>Generate high-security random passwords with custom length, symbols, strength meter, and 1-click copy.</p>
+        </div>
+        <div class="card-foot">
+          <span class="cat-label">Creators &amp; Web</span>
+          <span class="open-btn">Open Tool →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Comprehensive Editorial & User Guide Section -->
+    <section class="editorial-section">
+      <h2>How AllTypeSmartTool.com Helps Businesses, Students &amp; Daily Internet Users</h2>
+      <p><strong>AllTypeSmartTool.com</strong> is built to replace dozens of slow, ad-cluttered, or complicated desktop programs with fast, mobile-friendly web utilities that open directly inside Chrome, Safari, Edge, or any smartphone browser. Whether you run a retail shop, prepare for competitive government examinations in India, or handle everyday digital paperwork, every tool is structured for speed, clarity, and accuracy.</p>
+
+      <h3>1. Client-Side Privacy &amp; Zero Server File Uploads</h3>
+      <p>One of the biggest concerns when resizing passport photographs, merging front-and-back Aadhaar or Voter ID cards, or creating PDFs online is document privacy. On AllTypeSmartTool.com, image processing, PDF generation, and ID card joining run locally using your device browser's HTML5 Canvas and JavaScript engine. Your personal photos and identity documents stay on your own phone or computer instead of being uploaded to third-party cloud storage.</p>
+
+      <h3>2. Practical Tools for Indian Shopkeepers &amp; Freelancers</h3>
+      <ul>
+        <li><strong>GST Billing &amp; Inventory Tracking:</strong> Small business owners and freelancers can generate structured tax invoices with CGST, SGST, and IGST splits and keep track of available stock without buying heavy accounting installations.</li>
+        <li><strong>Financial Planning:</strong> Before taking a home, vehicle, or personal loan, users can check exact monthly installments and total interest payable using the Loan EMI &amp; SIP Calculator.</li>
+      </ul>
+
+      <h3>3. Dedicated Utilities for Competitive Exam Aspirants</h3>
+      <ul>
+        <li><strong>Exact Exam Photo &amp; Signature Formatting:</strong> Recruitment portals such as SSC, UPSC, IBPS, and State Police boards enforce strict pixel and kilobyte rules. Our Exam Photo Resizer helps candidates prepare compliant images with optional name and date labels.</li>
+        <li><strong>Cutoff Date Eligibility &amp; Marks Conversion:</strong> Applicants can verify exact age eligibility on official notification dates and convert university CGPA scores to percentages accurately.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions (FAQs)</h3>
+      <div class="faq-item">
+        <div class="faq-q">Q1. Are my uploaded photos, ID cards, and PDF files safe on AllTypeSmartTool.com?</div>
+        <div class="faq-a">Yes. All image resizing, ID card merging, and PDF creation tasks happen directly inside your local web browser. Your files are never transmitted to or stored on any external server.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q2. Can I use these tools on my Android phone or iPhone?</div>
+        <div class="faq-a">Yes. Every tool on AllTypeSmartTool.com is mobile-responsive and designed to work smoothly on smartphone screens without needing to install separate apps.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q3. How do subscription plans and activation work?</div>
+        <div class="faq-a">Users can choose flexible daily, monthly, or annual access plans via UPI. Once the UTR reference is verified, access activates immediately on your browser.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q4. Who manages and develops AllTypeSmartTool.com?</div>
+        <div class="faq-a">AllTypeSmartTool.com is independently engineered, managed, and maintained by Rajput Dushyant. For support, billing queries, or feedback, users can reach out anytime via our Contact page.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Refund Policy</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <p>© 2026 AllTypeSmartTool.com — Managed and built by Rajput Dushyant. All image &amp; document tools process files safely inside your browser.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
