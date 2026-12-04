@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website to App (APK) Maker Pro — AllTypeSmartTool.com</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131b2e;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, #131c36, #1c1842);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; margin: 0; color: #fff; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .header-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .nav-btn.gold { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #fcd34d; }
+    .status-strip {
+      background: #064e3b;
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 10px;
+      border-bottom: 1px solid #047857;
+    }
+    .status-strip.warn { background: #78350f; color: #fde68a; border-color: #b45309; }
+    .status-strip.locked { background: #7f1d1d; color: #fecaca; border-color: #b91c1c; }
+    .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    h2 { margin: 0 0 12px; font-size: 16px; color: #fff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--accent); color: #fff; }
+    .btn-warning { background: var(--warning); color: #000; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid #334155; color: #e2e8f0; }
+    .btn-sm { padding: 5px 8px; font-size: 11px; }
+    .hidden { display: none !important; }
+    .auth-wrap { max-width: 430px; margin: 20px auto; }
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .auth-tabs button { flex: 1; }
+    .code-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .code-tab {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .code-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    pre {
+      background: #070b14;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #a5f3fc;
+      max-height: 340px;
+      margin: 0;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .modal-box {
+      background: #131b2e;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .plan-card {
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .plan-card.selected { border-color: var(--accent); background: rgba(16, 185, 129, 0.12); }
+    .plan-name { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .plan-amt { font-size: 18px; font-weight: 800; color: #fff; margin: 4px 0; }
+    .plan-note { font-size: 10px; color: #34d399; font-weight: 600; }
+    .qr-box {
+      background: #fff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .qr-box img { width: 170px; height: 170px; display: block; margin: 0 auto 8px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+    th { color: var(--muted); background: #0f172a; }
+    .pill { padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; }
+    .pill-ok { background: rgba(16,185,129,0.2); color: #34d399; }
+    .pill-warn { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .pill-bad { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; text-align: center; }
+    .stat-num { font-size: 18px; font-weight: 800; color: #38bdf8; }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; padding: 0 12px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 class="brand-title">📱 Website to App (APK) Maker Pro</h1>
+    <div class="brand-sub" id="userSubHeader">₹3/Day • ₹80/Mo • 3-Day Free Trial</div>
+  </div>
+  <div class="header-btns">
+    <a href="index.html" class="nav-btn">← All Tools</a>
+    <button type="button" class="nav-btn gold" data-action="openPlans">Pro Plans ⭐</button>
+    <button type="button" class="nav-btn" data-action="openAdminAuth">Admin ⚙️</button>
+    <button type="button" class="nav-btn hidden" id="btnLogout" data-action="logout">Logout</button>
+  </div>
+</header>
+
+<div id="statusBanner" class="status-strip">✅ App Ready • Register for 3-Day Free Trial (₹3/Day Plan)</div>
+
+<!-- SCREEN 1: LOGIN & REGISTRATION -->
+<div id="screenAuth" class="container">
+  <div class="card auth-wrap">
+    <div class="auth-tabs">
+      <button type="button" class="btn btn-primary" id="tabLoginBtn" data-action="showLogin">User Login</button>
+      <button type="button" class="btn btn-outline" id="tabRegBtn" data-action="showRegister">New Register</button>
+    </div>
+
+    <div id="boxLogin">
+      <h2>Login to App Builder</h2>
+      <label>Mobile Number *</label>
+      <input type="tel" id="loginMobile" placeholder="Enter 10-digit mobile number" />
+      <label>Password *</label>
+      <input type="password" id="loginPassword" placeholder="Enter password" />
+      <button type="button" class="btn btn-primary" style="width:100%;" data-action="doLogin">Login Now</button>
+      <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:12px;">
+        New user? Click <b>New Register</b> above for 3-Day Free Trial.
+      </p>
+    </div>
+
+    <div id="boxRegister" class="hidden">
+      <h2>Create Account (3-Day Free Trial)</h2>
+      <label>Full Name / Brand Name *</label>
+      <input type="text" id="regName" placeholder="e.g. Rajput Dushyant" />
+      <label>Mobile Number (10 Digits) *</label>
+      <input type="tel" id="regMobile" placeholder="e.g. 9315181932" />
+      <label>City / State</label>
+      <input type="text" id="regCity" placeholder="e.g. Gurugram, Haryana" />
+      <label>Create Password *</label>
+      <input type="password" id="regPassword" placeholder="Set a strong password" />
+      <button type="button" class="btn btn-success" style="width:100%;" data-action="doRegister">Start 3-Day Free Trial</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: MAIN APP BUILDER -->
+<div id="screenApp" class="container hidden">
+  <div id="lockNotice" class="card hidden" style="border-color:#ef4444; background:rgba(127,29,29,0.25);">
+    <h2 style="color:#fca5a5;">🔒 Trial / Subscription Expired</h2>
+    <p style="font-size:13px; color:#fecaca; margin:0 0 12px;">
+      Your 3-Day Free Trial or active plan has ended. Unlock full APK code generation starting at just <b>₹3/Day (₹80/Month)</b>.
+    </p>
+    <button type="button" class="btn btn-warning" data-action="openPlans">Unlock Now (₹3/Day • ₹80/Mo) ⭐</button>
+  </div>
+
+  <div id="builderSection">
+    <div class="card">
+      <h2>
+        <span>Configure Your Android App</span>
+        <span class="pill pill-ok" id="activePlanBadge">Trial Active</span>
+      </h2>
+      <div class="grid">
+        <div>
+          <label>Website URL (with https://) *</label>
+          <input type="url" id="appUrl" value="https://alltypesmarttool.com" placeholder="https://example.com" />
+        </div>
+        <div>
+          <label>App Name *</label>
+          <input type="text" id="appName" value="AllTypeSmartTool" placeholder="My Smart App" />
+        </div>
+        <div>
+          <label>Package Name (Unique ID) *</label>
+          <input type="text" id="appPkg" value="com.alltypesmarttool.app" placeholder="com.yourname.app" />
+        </div>
+        <div>
+          <label>Primary Theme Color</label>
+          <input type="color" id="appColor" value="#1e40af" style="height:42px; padding:4px;" />
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+        <button type="button" class="btn btn-primary" data-action="generateAppCode">⚡ Generate Android App Files</button>
+        <button type="button" class="btn btn-outline" data-action="copyActiveCode">📋 Copy Active Code</button>
+        <button type="button" class="btn btn-success" data-action="downloadActiveFile">⬇️ Download File</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Generated Android Project & PWA Files</h2>
+      <div class="code-tabs">
+        <button type="button" class="code-tab active" data-action="switchCodeTab" data-tab="java">MainActivity.java</button>
+        <button type="button" class="code-tab" data-action="switchCodeTab" data-tab="xml">AndroidManifest.xml</button>
+        <button type="button" class="code-tab" data-action="switchCodeTab" data-tab="pwa">manifest.json (PWA)</button>
+      </div>
+      <pre id="codeOutput"></pre>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: MASTER ADMIN PANEL -->
+<div id="screenAdmin" class="container hidden">
+  <div class="card">
+    <h2>
+      <span>⚙️ Master Admin Control Panel</span>
+      <button type="button" class="btn btn-outline btn-sm" data-action="closeAdmin">← Back to App</button>
+    </h2>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num" id="admTotalUsers">0</div>
+        <div class="stat-lbl">Total Users</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="admActivePaid" style="color:#34d399;">0</div>
+        <div class="stat-lbl">Active Paid</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="admPendingUtr" style="color:#fcd34d;">0</div>
+        <div class="stat-lbl">Pending UTR</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="admRevenue" style="color:#a78bfa;">₹0</div>
+        <div class="stat-lbl">Total Revenue</div>
+      </div>
+    </div>
+
+    <div class="grid" style="background:#0f172a; padding:12px; border-radius:10px; border:1px solid #1e293b; margin-bottom:14px;">
+      <div>
+        <label>Activation Mode</label>
+        <select id="admModeSelect">
+          <option value="manual">Manual Approval (Admin Approves UTR)</option>
+          <option value="auto">Auto-Activate (Instant on UTR Submit)</option>
+        </select>
+      </div>
+      <div>
+        <label>Receiver UPI ID</label>
+        <input type="text" id="admUpiId" placeholder="yourupi@bank" />
+      </div>
+      <div>
+        <label>Support WhatsApp Number</label>
+        <input type="text" id="admSupportPhone" placeholder="9315181932" />
+      </div>
+      <div>
+        <label>Change Admin Password</label>
+        <input type="password" id="admNewPass" placeholder="Leave blank to keep current" />
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" style="margin-bottom:16px;" data-action="saveAdminSettings">💾 Save Admin Settings</button>
+
+    <h2>All Registered Users & Packages</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>User & Mobile</th>
+            <th>Password</th>
+            <th>Package</th>
+            <th>Status & Expiry</th>
+            <th>UTR / Paid</th>
+            <th>Admin Controls</th>
+          </tr>
+        </thead>
+        <tbody id="admUserTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PRO SUBSCRIPTION PLANS (₹3/DAY MODEL) -->
+<div id="modalPlans" class="modal hidden">
+  <div class="modal-box">
+    <h2>
+      <span>⭐ Unlock Pro APK Builder</span>
+      <button type="button" class="btn btn-outline btn-sm" data-action="closePlans">✕</button>
+    </h2>
+    <p style="font-size:12px; color:var(--muted); margin:0 0 12px;">
+      Choose an affordable plan starting at just <b>₹3/Day</b>:
+    </p>
+
+    <div class="plan-grid">
+      <div class="plan-card" data-action="selectPlan" data-plan="1day">
+        <div class="plan-name">1 Day Pass</div>
+        <div class="plan-amt">₹3</div>
+        <div class="plan-note">₹3 / Day</div>
+      </div>
+      <div class="plan-card selected" data-action="selectPlan" data-plan="1month">
+        <div class="plan-name">1 Month</div>
+        <div class="plan-amt">₹80</div>
+        <div class="plan-note">Save ₹10 • Best</div>
+      </div>
+      <div class="plan-card" data-action="selectPlan" data-plan="1year">
+        <div class="plan-name">1 Year Pro</div>
+        <div class="plan-amt">₹750</div>
+        <div class="plan-note">₹2/Day • Value</div>
+      </div>
+    </div>
+
+    <div class="qr-box">
+      <img id="upiQrImg" src="" alt="UPI QR Code" />
+      <div style="font-size:13px; font-weight:800;" id="qrPayText">Pay ₹80 via any UPI App</div>
+      <div style="font-size:11px; color:#475569;" id="qrUpiText">UPI ID: 9315181932@ybl</div>
+    </div>
+
+    <label>Enter 12-Digit UPI Transaction / UTR Number *</label>
+    <input type="text" id="utrInput" maxlength="20" placeholder="e.g. 432198765432" />
+    <button type="button" class="btn btn-success" style="width:100%;" data-action="submitUtr">Submit UTR & Activate Plan</button>
+    <div style="text-align:center; margin-top:10px;">
+      <a id="waHelpLink" href="https://wa.me/919315181932" target="_blank" style="font-size:12px; color:#38bdf8;">Need Help? Chat on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADMIN LOGIN -->
+<div id="modalAdminLogin" class="modal hidden">
+  <div class="modal-box" style="max-width:360px;">
+    <h2>
+      <span>🔐 Admin Verification</span>
+      <button type="button" class="btn btn-outline btn-sm" data-action="closeAdminModal">✕</button>
+    </h2>
+    <label>Enter Admin Password</label>
+    <input type="password" id="adminPassInput" placeholder="••••••••••" />
+    <button type="button" class="btn btn-primary" style="width:100%;" data-action="verifyAdmin">Unlock Admin Panel</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 AllTypeSmartTool.com • Built by Rajput Dushyant • Support: +91 9315181932
+</footer>
+
+<script>
+(function() {
+  var memStore = {};
+  function getStore(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+  }
+  function setStore(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
+  }
+
+  var DEFAULT_HASH = "h_8650634257_sec";
+  function makeHash(p) { return "h_" + String(p || "").trim() + "_sec"; }
+
+  var PLANS = {
+    "1day": { name: "1 Day Pass", price: 3, days: 1 },
+    "1month": { name: "1 Month Pro", price: 80, days: 30 },
+    "1year": { name: "1 Year Pro", price: 750, days: 365 }
+  };
+
+  var selectedPlanKey = "1month";
+  var activeCodeTab = "java";
+  var generatedFiles = { java: "", xml: "", pwa: "" };
+
+  function getSettings() {
+    var raw = getStore("w2a_settings_v1");
+    if (raw) {
+      try { return JSON.parse(raw); } catch (e) {}
+    }
+    return {
+      mode: "manual",
+      upi: "9315181932@ybl",
+      support: "9315181932",
+      passHash: DEFAULT_HASH
+    };
+  }
+  function saveSettings(s) { setStore("w2a_settings_v1", JSON.stringify(s)); }
+
+  function getUsers() {
+    var raw = getStore("w2a_users_v1");
+    if (raw) {
+      try { return JSON.parse(raw); } catch (e) {}
+    }
+    return [];
+  }
+  function saveUsers(u) { setStore("w2a_users_v1", JSON.stringify(u)); }
+
+  function getCurrentMobile() { return getStore("w2a_current_user") || ""; }
+  function setCurrentMobile(m) { setStore("w2a_current_user", m || ""); }
+
+  function showToast(msg, type) {
+    var b = document.getElementById("statusBanner");
+    b.textContent = msg;
+    b.className = "status-strip" + (type ? " " + type : "");
+  }
+
+  function formatDate(ts) {
+    if (!ts) return "-";
+    var d = new Date(ts);
+    return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  }
+
+  function getRemainingDays(expiryTs) {
+    if (!expiryTs) return 0;
+    var diff = expiryTs - Date.now();
+    return diff > 0 ? Math.ceil(diff / (1000 * 60 * 60 * 24)) : 0;
+  }
+
+  function updateQrModal() {
+    var s = getSettings();
+    var p = PLANS[selectedPlanKey] || PLANS["1month"];
+    var upiUri = "upi://pay?pa=" + encodeURIComponent(s.upi) + "&pn=" + encodeURIComponent("AllTypeSmartTool") + "&am=" + p.price + "&cu=INR";
+    document.getElementById("upiQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiUri);
+    document.getElementById("qrPayText").textContent = "Pay ₹" + p.price + " (" + p.name + ") via UPI";
+    document.getElementById("qrUpiText").textContent = "UPI ID: " + s.upi;
+    document.getElementById("waHelpLink").href = "https://wa.me/91" + s.support.replace(/\D/g, "");
+  }
+
+  function generateFilesContent() {
+    var url = (document.getElementById("appUrl").value || "https://alltypesmarttool.com").trim();
+    var name = (document.getElementById("appName").value || "MySmartApp").trim();
+    var pkg = (document.getElementById("appPkg").value || "com.smarttool.app").trim();
+    var color = document.getElementById("appColor").value || "#1e40af";
+
+    generatedFiles.java =
+      "package " + pkg + ";\n\n" +
+      "import android.os.Bundle;\n" +
+      "import android.webkit.WebSettings;\n" +
+      "import android.webkit.WebView;\n" +
+      "import android.webkit.WebViewClient;\n" +
+      "import androidx.appcompat.app.AppCompatActivity;\n\n" +
+      "public class MainActivity extends AppCompatActivity {\n" +
+      "    private WebView webView;\n\n" +
+      "    @Override\n" +
+      "    protected void onCreate(Bundle savedInstanceState) {\n" +
+      "        super.onCreate(savedInstanceState);\n" +
+      "        webView = new WebView(this);\n" +
+      "        setContentView(webView);\n" +
+      "        WebSettings settings = webView.getSettings();\n" +
+      "        settings.setJavaScriptEnabled(true);\n" +
+      "        settings.setDomStorageEnabled(true);\n" +
+      "        webView.setWebViewClient(new WebViewClient());\n" +
+      "        webView.loadUrl(\"" + url + "\");\n" +
+      "    }\n\n" +
+      "    @Override\n" +
+      "    public void onBackPressed() {\n" +
+      "        if (webView.canGoBack()) { webView.goBack(); } else { super.onBackPressed(); }\n" +
+      "    }\n" +
+      "}";
+
+    generatedFiles.xml =
+      "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
+      "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n" +
+      "    package=\"" + pkg + "\">\n\n" +
+      "    <uses-permission android:name=\"android.permission.INTERNET\" />\n" +
+      "    <uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />\n\n" +
+      "    <application\n" +
+      "        android:allowBackup=\"true\"\n" +
+      "        android:label=\"" + name + "\"\n" +
+      "        android:usesCleartextTraffic=\"true\"\n" +
+      "        android:theme=\"@style/Theme.AppCompat.Light.NoActionBar\">\n" +
+      "        <activity android:name=\".MainActivity\" android:exported=\"true\">\n" +
+      "            <intent-filter>\n" +
+      "                <action android:name=\"android.intent.action.MAIN\" />\n" +
+      "                <category android:name=\"android.intent.category.LAUNCHER\" />\n" +
+      "            </intent-filter>\n" +
+      "        </activity>\n" +
+      "    </application>\n" +
+      "</manifest>";
+
+    generatedFiles.pwa = JSON.stringify({
+      name: name,
+      short_name: name,
+      start_url: url,
+      display: "standalone",
+      background_color: "#0b1120",
+      theme_color: color,
+      icons: [
+        { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+        { src: "icon-512.png", sizes: "512x512", type: "image/png" }
+      ]
+    }, null, 2);
+
+    document.getElementById("codeOutput").textContent = generatedFiles[activeCodeTab];
+  }
+
+  function renderAppScreen() {
+    var mob = getCurrentMobile();
+    var users = getUsers();
+    var user = null;
+    for (var i = 0; i < users.length; i++) {
+      if (users[i].mobile === mob) { user = users[i]; break; }
+    }
+
+    document.getElementById("screenAdmin").classList.add("hidden");
+
+    if (!user) {
+      document.getElementById("screenAuth").classList.remove("hidden");
+      document.getElementById("screenApp").classList.add("hidden");
+      document.getElementById("btnLogout").classList.add("hidden");
+      document.getElementById("userSubHeader").textContent = "₹3/Day • ₹80/Mo • 3-Day Free Trial";
+      showToast("✅ App Ready • Register for 3-Day Free Trial (₹3/Day Plan)");
+      return;
+    }
+
+    document.getElementById("screenAuth").classList.add("hidden");
+    document.getElementById("screenApp").classList.remove("hidden");
+    document.getElementById("btnLogout").classList.remove("hidden");
+    document.getElementById("userSubHeader").textContent = user.name + " (" + user.mobile + ")";
+
+    var rem = getRemainingDays(user.expiry);
+    var isLocked = user.locked || rem <= 0;
+
+    if (isLocked) {
+      document.getElementById("lockNotice").classList.remove("hidden");
+      document.getElementById("builderSection").classList.add("hidden");
+      showToast("🔒 Subscription Expired! Unlock starting at ₹3/Day (₹80/Mo)", "locked");
+    } else {
+      document.getElementById("lockNotice").classList.add("hidden");
+      document.getElementById("builderSection").classList.remove("hidden");
+      document.getElementById("activePlanBadge").textContent = user.planName + " (" + rem + "d left)";
+      if (user.pendingUtr) {
+        showToast("⏳ UTR " + user.pendingUtr + " Pending Approval • " + rem + " Days Left", "warn");
+      } else {
+        showToast("✅ " + user.planName + " Active • Valid till " + formatDate(user.expiry));
+      }
+      generateFilesContent();
+    }
+  }
+
+  function renderAdminTable() {
+    var users = getUsers();
+    var s = getSettings();
+    document.getElementById("admModeSelect").value = s.mode;
+    document.getElementById("admUpiId").value = s.upi;
+    document.getElementById("admSupportPhone").value = s.support;
+
+    var activePaid = 0, pendingUtr = 0, rev = 0;
+    var tbody = document.getElementById("admUserTable");
+    tbody.innerHTML = "";
+
+    for (var i = 0; i < users.length; i++) {
+      var u = users[i];
+      var rem = getRemainingDays(u.expiry);
+      if (!u.locked && rem > 0 && u.planName !== "3-Day Free Trial") activePaid++;
+      if (u.pendingUtr) pendingUtr++;
+      rev += Number(u.totalPaid || 0);
+
+      var statusBadge = u.locked
+        ? '<span class="pill pill-bad">Locked</span>'
+        : (rem > 0 ? '<span class="pill pill-ok">Active (' + rem + 'd)</span>' : '<span class="pill pill-bad">Expired</span>');
+
+      var utrHtml = u.pendingUtr
+        ? '<span class="pill pill-warn">UTR: ' + u.pendingUtr + ' (' + (u.pendingPlan || "") + ')</span>'
+        : 'Paid: ₹' + (u.totalPaid || 0);
+
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><b>' + u.name + '</b><br><span style="color:#94a3b8;">' + u.mobile + ' • ' + (u.city || "-") + '</span></td>' +
+        '<td><code>' + u.password + '</code></td>' +
+        '<td>' + u.planName + '</td>' +
+        '<td>' + statusBadge + '<br><span style="color:#94a3b8;">Exp: ' + formatDate(u.expiry) + '</span></td>' +
+        '<td>' + utrHtml + '</td>' +
+        '<td>' +
+          (u.pendingUtr ? '<button type="button" class="btn btn-success btn-sm" data-action="admApprove" data-mob="' + u.mobile + '">Approve UTR</button> ' : '') +
+          '<button type="button" class="btn btn-primary btn-sm" data-action="admExtend" data-mob="' + u.mobile + '" data-plan="1day">+1D (₹3)</button> ' +
+          '<button type="button" class="btn btn-primary btn-sm" data-action="admExtend" data-mob="' + u.mobile + '" data-plan="1month">+1M (₹80)</button> ' +
+          '<button type="button" class="btn btn-warning btn-sm" data-action="admExtend" data-mob="' + u.mobile + '" data-plan="1year">+1Y (₹750)</button> ' +
+          '<button type="button" class="btn btn-danger btn-sm" data-action="admToggleLock" data-mob="' + u.mobile + '">' + (u.locked ? 'Unlock' : 'Lock') + '</button>' +
+        '</td>';
+      tbody.appendChild(tr);
+    }
+
+    document.getElementById("admTotalUsers").textContent = users.length;
+    document.getElementById("admActivePaid").textContent = activePaid;
+    document.getElementById("admPendingUtr").textContent = pendingUtr;
+    document.getElementById("admRevenue").textContent = "₹" + rev;
+  }
+
+  document.addEventListener("click", function(e) {
+    var el = e.target.closest("[data-action]");
+    if (!el) return;
+    var act = el.getAttribute("data-action");
+
+    if (act === "showLogin") {
+      document.getElementById("boxLogin").classList.remove("hidden");
+      document.getElementById("boxRegister").classList.add("hidden");
+      document.getElementById("tabLoginBtn").className = "btn btn-primary";
+      document.getElementById("tabRegBtn").className = "btn btn-outline";
+    } else if (act === "showRegister") {
+      document.getElementById("boxLogin").classList.add("hidden");
+      document.getElementById("boxRegister").classList.remove("hidden");
+      document.getElementById("tabLoginBtn").className = "btn btn-outline";
+      document.getElementById("tabRegBtn").className = "btn btn-primary";
+    } else if (act === "doRegister") {
+      var name = document.getElementById("regName").value.trim();
+      var mob = document.getElementById("regMobile").value.replace(/\D/g, "");
+      var city = document.getElementById("regCity").value.trim();
+      var pass = document.getElementById("regPassword").value.trim();
+      if (!name || mob.length < 10 || !pass) {
+        alert("Please enter Name, 10-digit Mobile Number, and Password.");
+        return;
+      }
+      var users = getUsers();
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].mobile === mob) {
+          alert("Mobile number already registered! Please login.");
+          return;
+        }
+      }
+      var now = Date.now();
+      users.push({
+        name: name,
+        mobile: mob,
+        city: city,
+        password: pass,
+        regDate: now,
+        planName: "3-Day Free Trial",
+        expiry: now + 3 * 24 * 60 * 60 * 1000,
+        locked: false,
+        totalPaid: 0,
+        pendingUtr: "",
+        pendingPlan: ""
+      });
+      saveUsers(users);
+      setCurrentMobile(mob);
+      renderAppScreen();
+    } else if (act === "doLogin") {
+      var mob = document.getElementById("loginMobile").value.replace(/\D/g, "");
+      var pass = document.getElementById("loginPassword").value.trim();
+      var users = getUsers();
+      var found = null;
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].mobile === mob && users[i].password === pass) { found = users[i]; break; }
+      }
+      if (!found) {
+        alert("Invalid Mobile Number or Password.");
+        return;
+      }
+      setCurrentMobile(found.mobile);
+      renderAppScreen();
+    } else if (act === "logout") {
+      setCurrentMobile("");
+      renderAppScreen();
+    } else if (act === "openPlans") {
+      updateQrModal();
+      document.getElementById("modalPlans").classList.remove("hidden");
+    } else if (act === "closePlans") {
+      document.getElementById("modalPlans").classList.add("hidden");
+    } else if (act === "selectPlan") {
+      selectedPlanKey = el.getAttribute("data-plan") || "1month";
+      var cards = document.querySelectorAll(".plan-card");
+      for (var i = 0; i < cards.length; i++) cards[i].classList.remove("selected");
+      el.classList.add("selected");
+      updateQrModal();
+    } else if (act === "submitUtr") {
+      var utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 8) {
+        alert("Please enter a valid 12-digit UPI UTR / Transaction number.");
+        return;
+      }
+      var mob = getCurrentMobile();
+      if (!mob) {
+        alert("Please Register or Login first before submitting UTR.");
+        document.getElementById("modalPlans").classList.add("hidden");
+        return;
+      }
+      var users = getUsers();
+      var s = getSettings();
+      var p = PLANS[selectedPlanKey] || PLANS["1month"];
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].mobile === mob) {
+          if (s.mode === "auto") {
+            var base = Math.max(Date.now(), users[i].expiry || 0);
+            users[i].expiry = base + p.days * 24 * 60 * 60 * 1000;
+            users[i].planName = p.name;
+            users[i].locked = false;
+            users[i].totalPaid = Number(users[i].totalPaid || 0) + p.price;
+            users[i].pendingUtr = "";
+            users[i].pendingPlan = "";
+            alert("✅ Instant Activated! " + p.name + " is now active.");
+          } else {
+            users[i].pendingUtr = utr;
+            users[i].pendingPlan = selectedPlanKey;
+            alert("⏳ UTR Submitted! Admin will verify & activate your " + p.name + " shortly.");
+          }
+          break;
+        }
+      }
+      saveUsers(users);
+      document.getElementById("utrInput").value = "";
+      document.getElementById("modalPlans").classList.add("hidden");
+      renderAppScreen();
+    } else if (act === "generateAppCode") {
+      generateFilesContent();
+      showToast("✅ Android & PWA App Code Generated!");
+    } else if (act === "switchCodeTab") {
+      activeCodeTab = el.getAttribute("data-tab") || "java";
+      var tabs = document.querySelectorAll(".code-tab");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+      el.classList.add("active");
+      generateFilesContent();
+    } else if (act === "copyActiveCode") {
+      generateFilesContent();
+      var txt = generatedFiles[activeCodeTab];
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt);
+      }
+      alert("Code copied to clipboard!");
+    } else if (act === "downloadActiveFile") {
+      generateFilesContent();
+      var fname = activeCodeTab === "java" ? "MainActivity.java" : (activeCodeTab === "xml" ? "AndroidManifest.xml" : "manifest.json");
+      var blob = new Blob([generatedFiles[activeCodeTab]], { type: "text/plain" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = fname;
+      a.click();
+    } else if (act === "openAdminAuth") {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("modalAdminLogin").classList.remove("hidden");
+    } else if (act === "closeAdminModal") {
+      document.getElementById("modalAdminLogin").classList.add("hidden");
+    } else if (act === "verifyAdmin") {
+      var entered = document.getElementById("adminPassInput").value.trim();
+      var s = getSettings();
+      if (makeHash(entered) !== s.passHash) {
+        alert("Incorrect Admin Password!");
+        return;
+      }
+      document.getElementById("modalAdminLogin").classList.add("hidden");
+      document.getElementById("screenAuth").classList.add("hidden");
+      document.getElementById("screenApp").classList.add("hidden");
+      document.getElementById("screenAdmin").classList.remove("hidden");
+      renderAdminTable();
+    } else if (act === "closeAdmin") {
+      renderAppScreen();
+    } else if (act === "saveAdminSettings") {
+      var s = getSettings();
+      s.mode = document.getElementById("admModeSelect").value;
+      s.upi = document.getElementById("admUpiId").value.trim() || s.upi;
+      s.support = document.getElementById("admSupportPhone").value.trim() || s.support;
+      var np = document.getElementById("admNewPass").value.trim();
+      if (np.length >= 4) s.passHash = makeHash(np);
+      saveSettings(s);
+      document.getElementById("admNewPass").value = "";
+      alert("✅ Admin Settings Saved!");
+    } else if (act === "admApprove") {
+      var mob = el.getAttribute("data-mob");
+      var users = getUsers();
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].mobile === mob) {
+          var p = PLANS[users[i].pendingPlan] || PLANS["1month"];
+          var base = Math.max(Date.now(), users[i].expiry || 0);
+          users[i].expiry = base + p.days * 24 * 60 * 60 * 1000;
+          users[i].planName = p.name;
+          users[i].locked = false;
+          users[i].totalPaid = Number(users[i].totalPaid || 0) + p.price;
+          users[i].pendingUtr = "";
+          users[i].pendingPlan = "";
+          break;
+        }
+      }
+      saveUsers(users);
+      renderAdminTable();
+    } else if (act === "admExtend") {
+      var mob = el.getAttribute("data-mob");
+      var pk = el.getAttribute("data-plan") || "1month";
+      var p = PLANS[pk] || PLANS["1month"];
+      var users = getUsers();
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].mobile === mob) {
+          var base = Math.max(Date.now(), users[i].expiry || 0);
+          users[i].expiry = base + p.days * 24 * 60 * 60 * 1000;
+          users[i].planName = p.name;
+          users[i].locked = false;
+          users[i].totalPaid = Number(users[i].totalPaid || 0) + p.price;
+          users[i].pendingUtr = "";
+          break;
+        }
+      }
+      saveUsers(users);
+      renderAdminTable();
+    } else if (act === "admToggleLock") {
+      var mob = el.getAttribute("data-mob");
+      var users = getUsers();
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].mobile === mob) {
+          users[i].locked = !users[i].locked;
+          break;
+        }
+      }
+      saveUsers(users);
+      renderAdminTable();
+    }
+  });
+
+  renderAppScreen();
+})();
+</script>
+</body>
+</html>
