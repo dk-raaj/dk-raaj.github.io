@@ -6,6 +6,8 @@
   <title>AllTypeSmartTool.com — 18 Smart Web, Business, Exam &amp; Utility Tools</title>
   <meta name="description" content="AllTypeSmartTool.com offers 18 smart online utilities including GST Billing Pro, Inventory Manager, Exam Photo Resizer, Age &amp; CGPA Calculators, ID Card Joiner, Image to PDF, EMI &amp; GST Calculators." />
   <meta name="google-adsense-account" content="ca-pub-9799991454659161" />
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b111e">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9799991454659161"
      crossorigin="anonymous"></script>
   <style>
@@ -331,6 +333,34 @@
           <h2>Resume &amp; Bio-Data Maker</h2>
           <p>Build a clean job resume or marriage/official bio-data with photo preview and 1-click PDF export.</p>
         </div>
+        <button id="installAppBtn" style="display:none; background:#10b981; color:#0b111e; padding:8px 16px; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">
+  📲 Install App
+</button>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('installAppBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'inline-block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    }
+  });
+</script>
+        
         <div class="card-foot">
           <span class="cat-label">Students &amp; Jobs</span>
           <span class="open-link">Open Tool →</span>
