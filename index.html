@@ -233,6 +233,34 @@
           <a href="terms.html">Terms</a>
           <a href="contact.html">Contact</a>
         </div>
+        <button id="installAppBtn" style="display:inline-block; background:#10b981; color:#0b111e; padding:8px 16px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:8px;">
+  📲 Install App
+</button>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('installAppBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      alert('App install karne ke liye upar Chrome ke 3 dots (⋮) par click karein aur "Add to Home screen" ya "Install app" chunein.');
+    }
+  });
+</script>
+        
       </div>
       <div class="count-pill">18 Smart Web &amp; Business Tools</div>
       <p class="hero-sub">Fast, browser-based business billing, government exam photo &amp; age calculators, ID/PDF utilities, and financial calculators designed for Indian users, students, and shopkeepers.</p>
