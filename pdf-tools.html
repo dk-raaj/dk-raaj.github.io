@@ -1,460 +1,120 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Image to PDF Maker - AllTypeSmartTool.com</title>
-<style>
-  :root {
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --success: #16a34a;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
-  header {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: #fff;
-    padding: 14px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-  }
-  header h1 { margin: 0; font-size: 1.05rem; font-weight: 700; }
-  .hdr-btns { display: flex; gap: 8px; }
-  .btn-sm {
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.35);
-    padding: 6px 11px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .container { max-width: 720px; margin: 18px auto; padding: 0 14px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
-    margin-bottom: 16px;
-  }
-  label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
-  input, select, textarea {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    margin-bottom: 14px;
-    background: #fff;
-  }
-  .btn {
-    width: 100%;
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin-bottom: 8px;
-  }
-  .btn:hover { background: var(--primary-dark); }
-  .btn-success { background: var(--success); }
-  .btn-outline { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  /* Paywall Overlay */
-  #paywallModal {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.88);
-    backdrop-filter: blur(5px); z-index: 999;
-    display: flex; align-items: center; justify-content: center; padding: 14px;
-    overflow-y: auto;
-  }
-  .pw-box {
-    background: #fff; border-radius: 16px; max-width: 430px; width: 100%;
-    padding: 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-  }
-  .plan-card {
-    border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 6px;
-    cursor: pointer; transition: 0.2s;
-  }
-  .plan-card.active { border-color: #2563eb; background: #eff6ff; }
-  .plan-price { font-size: 1.2rem; font-weight: 800; color: #1e3a8a; }
-  .plan-dur { font-size: 0.78rem; color: #475569; font-weight: 600; }
-  .qr-wrap {
-    background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px;
-    padding: 12px; margin: 12px 0;
-  }
-  #adminModal {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.85);
-    z-index: 1000; display: none; align-items: center; justify-content: center; padding: 14px;
-  }
-  .hidden { display: none !important; }
-  @media print {
-    header, .no-print, #paywallModal, #adminModal { display: none !important; }
-    body { background: #fff; padding: 0; }
-    .card { border: none; box-shadow: none; padding: 0; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Online PDF Tools (Merge PDF & Image to PDF) - AllTypeSmartTool.com</title>
+  <meta name="description" content="बिना किसी सॉफ्टवेयर के कई PDF फ़ाइलों को एक साथ जोड़ने (Merge PDF) और फोटो से PDF बनाने (Image to PDF) का मुफ़्त ऑनलाइन टूल।" />
+  <script src="https://unpkg.com"></script>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #22c55e; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 14px; }
+    button { width: 100%; padding: 14px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
+  </style>
 </head>
 <body>
-<header>
-  <h1>📄 Image to PDF Maker</h1>
-  <div class="hdr-btns">
-    <a href="index.html" class="btn-sm">🏠 Home</a>
-    <button class="btn-sm" data-action="openAdmin">⚙️ Admin</button>
-  </div>
-</header>
+  <div class="container">
+    <header>
+      <a href="index.html">← AllTypeSmartTool.com</a>
+      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
+    </header>
 
-<div class="container">
-  <div class="card no-print">
-    <h2 style="margin-top:0;font-size:1.15rem;">📄 Image to PDF & Multi-Page PDF Maker</h2>
-    <p style="font-size:0.86rem;color:#64748b;margin-top:0;">एक साथ कई फोटो/दस्तावेज़ चुनें, पेज क्रम सेट करें और 1-क्लिक में PDF सेव करें।</p>
+    <div class="card">
+      <h1>Online PDF Tools (Merge & Image to PDF)</h1>
+      <p class="sub">कई PDF फ़ाइलों को एक में जोड़ें या कई फोटो (JPG/PNG) से एक PDF दस्तावेज़ बनाएं।</p>
 
-    <label>फोटो / डॉक्यूमेंट इमेज चुनें (Multiple Select):</label>
-    <input type="file" id="pdfImagesInput" accept="image/*" multiple>
-
-    <label>डॉक्यूमेंट टाइटल (वैकल्पिक):</label>
-    <input type="text" id="pdfDocTitle" placeholder="उदाहरण: My Documents PDF">
-
-    <div class="grid-2">
-      <button class="btn btn-success" id="savePdfBtn">📥 Save / Print as PDF</button>
-      <button class="btn btn-outline" id="clearPagesBtn">🗑️ Clear All Pages</button>
-    </div>
-  </div>
-
-  <div id="pdfPagesContainer">
-    <div class="card" style="text-align:center;color:#64748b;padding:30px;">
-      ऊपर से फोटो चुनें — यहाँ आपके PDF पेजों का लाइव प्रीव्यू दिखेगा।
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  let pages = [];
-  const container = document.getElementById("pdfPagesContainer");
-
-  function renderPages() {
-    if (!pages.length) {
-      container.innerHTML = '<div class="card" style="text-align:center;color:#64748b;padding:30px;">ऊपर से फोटो चुनें — यहाँ आपके PDF पेजों का लाइव प्रीव्यू दिखेगा।</div>';
-      return;
-    }
-    container.innerHTML = pages.map((src, idx) => `
-      <div class="card" style="page-break-after:always;text-align:center;">
-        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.82rem;color:#475569;">
-          <strong>Page ${idx + 1} of ${pages.length}</strong>
-          <button data-remove-idx="${idx}" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-weight:700;">Remove</button>
-        </div>
-        <img src="${src}" style="max-width:100%;max-height:850px;border-radius:6px;">
-      </div>
-    `).join("");
-  }
-
-  document.getElementById("pdfImagesInput").addEventListener("change", function(e) {
-    const files = Array.from(e.target.files || []);
-    files.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        pages.push(ev.target.result);
-        renderPages();
-      };
-      reader.readAsDataURL(file);
-    });
-  });
-
-  container.addEventListener("click", function(e) {
-    const idx = e.target.getAttribute("data-remove-idx");
-    if (idx !== null) {
-      pages.splice(parseInt(idx, 10), 1);
-      renderPages();
-    }
-  });
-
-  document.getElementById("clearPagesBtn").addEventListener("click", function() {
-    pages = [];
-    document.getElementById("pdfImagesInput").value = "";
-    renderPages();
-  });
-
-  document.getElementById("savePdfBtn").addEventListener("click", function() {
-    if (!pages.length) {
-      alert("कृपया पहले कम से कम एक फोटो चुनें।");
-      return;
-    }
-    const title = document.getElementById("pdfDocTitle").value.trim();
-    if (title) document.title = title;
-    window.print();
-  });
-})();
-</script>
-
-<!-- PAYWALL MODAL (NO FREE TRIAL) -->
-<div id="paywallModal">
-  <div class="pw-box">
-    <div style="font-size:0.78rem;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:0.5px;">AllTypeSmartTool.com Premium</div>
-    <h2 style="margin:6px 0 4px;font-size:1.25rem;">Image to PDF Maker अनलॉक करें</h2>
-    <p style="margin:0 0 12px;font-size:0.85rem;color:#64748b;">तुरंत उपयोग शुरू करने के लिए नीचे से एक प्लान चुनें और UPI से भुगतान करें:</p>
-
-    <div class="grid-3" style="margin-bottom:10px;">
-      <div class="plan-card active" data-action="selectPlan" data-amt="3" data-days="1" data-label="1 Day Access">
-        <div class="plan-price">₹3</div>
-        <div class="plan-dur">1 Day</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amt="80" data-days="30" data-label="1 Month Access">
-        <div class="plan-price">₹80</div>
-        <div class="plan-dur">1 Month</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amt="750" data-days="365" data-label="1 Year Access">
-        <div class="plan-price">₹750</div>
-        <div class="plan-dur">1 Year</div>
-      </div>
-    </div>
-
-    <div class="qr-wrap">
-      <div style="font-size:0.82rem;font-weight:700;color:#0f172a;margin-bottom:6px;">Pay to: <span id="pwPayeeName">Dk Raj</span> (<span id="pwUpiText">dkraj7146@okaxis</span>)</div>
-      <img id="pwQrImg" src="" alt="UPI QR Code" style="width:185px;height:185px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;padding:6px;">
-      <div style="font-size:0.85rem;font-weight:700;color:#16a34a;margin-top:6px;">Selected: <span id="pwPlanSummary">₹3 (1 Day Access)</span></div>
-      <a id="pwUpiLink" href="#" class="btn btn-success" style="display:inline-block;margin-top:8px;padding:9px 12px;font-size:0.88rem;text-decoration:none;">📲 Pay Directly via UPI App</a>
-    </div>
-
-    <div style="text-align:left;">
-      <label style="font-size:0.8rem;">12-Digit UPI UTR / Ref Number डालें:</label>
-      <input type="text" id="utrInput" maxlength="12" placeholder="उदाहरण: 432198765432" style="margin-bottom:8px;">
-      <button class="btn" data-action="verifyUtr">✅ Verify Payment & Unlock Tool</button>
-    </div>
-
-    <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#64748b;">
-      <span>Instant Activation</span>
-      <button data-action="openAdmin" style="background:none;border:none;color:#2563eb;font-weight:700;cursor:pointer;text-decoration:underline;">Admin Login</button>
-    </div>
-  </div>
-</div>
-
-<!-- MASTER ADMIN MODAL -->
-<div id="adminModal">
-  <div class="pw-box" style="text-align:left;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;font-size:1.1rem;">⚙️ Master Admin Panel</h3>
-      <button data-action="closeAdmin" style="background:#f1f5f9;border:none;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;">✕</button>
-    </div>
-
-    <div id="adminLoginBox">
-      <label>Admin Password डालें:</label>
-      <input type="password" id="adminPassInput" placeholder="Enter Master Password">
-      <button class="btn" data-action="loginAdmin">Unlock Admin Panel</button>
-    </div>
-
-    <div id="adminControlsBox" class="hidden">
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;padding:10px;border-radius:10px;margin-bottom:12px;">
-        <div style="font-size:0.82rem;font-weight:700;color:#1e3a8a;margin-bottom:6px;">Owner Quick Access (Free Preview)</div>
-        <div class="grid-2">
-          <button class="btn btn-success" style="margin:0;padding:8px;font-size:0.82rem;" data-action="adminUnlockSelf">🔓 Unlock Tool for Me</button>
-          <button class="btn btn-outline" style="margin:0;padding:8px;font-size:0.82rem;" data-action="adminLockSelf">🔒 Lock (Test Paywall)</button>
-        </div>
-      </div>
-
-      <label>Payee Name:</label>
-      <input type="text" id="cfgPayeeName" value="Dk Raj">
-
-      <label>UPI ID:</label>
-      <input type="text" id="cfgUpiId" value="dkraj7146@okaxis">
-
-      <label>UTR Verification Mode:</label>
-      <select id="cfgApprovalMode">
-        <option value="auto">Auto Approve (12-Digit UTR Check)</option>
-        <option value="manual">Manual UTR Whitelist Only</option>
+      <label>1. टूल चुनें (Select Mode)</label>
+      <select id="pdfMode" onchange="updateAccept()">
+        <option value="merge">Merge Multiple PDFs (कई PDF जोड़ें)</option>
+        <option value="img2pdf">Images to PDF (फोटो से PDF बनाएं)</option>
       </select>
 
-      <label>Approved UTRs (comma separated):</label>
-      <input type="text" id="cfgApprovedUtrs" placeholder="432198765432, 987654321012">
+      <label>2. फ़ाइलें चुनें (एक से अधिक फ़ाइलें चुन सकते हैं)</label>
+      <input type="file" id="pdfFiles" accept="application/pdf" multiple />
 
-      <button class="btn" data-action="saveAdminConfig">💾 Save Admin Settings</button>
-      <div id="adminLogs" style="font-size:0.78rem;color:#475569;max-height:90px;overflow-y:auto;background:#f8fafc;padding:8px;border-radius:8px;"></div>
+      <button onclick="processPDF()">Create & Download PDF</button>
+      <div id="statusMsg" style="margin-top:12px; color:var(--success); font-weight:600; text-align:center;"></div>
     </div>
+
+    <!-- AdSense & SEO Content Section Start -->
+    <div class="card" style="line-height: 1.7;">
+      <h2 style="color: var(--accent); margin-top: 0;">Online PDF Tools कैसे काम करते हैं?</h2>
+      <p style="color: var(--muted);">यह <strong>All-in-One PDF Utility Tool</strong> आपको बिना किसी भारी सॉफ्टवेयर को डाउनलोड किए अपनी PDF फ़ाइलों को मैनेज करने की सुविधा देता है। चाहे आपको कई PDF जोड़नी (Merge) हों या इमेज से PDF बनानी हो, यह टूल कुछ ही सेकंड में आपका काम पूरा कर देता है।</p>
+
+      <h3 style="margin-top: 20px;">PDF टूल इस्तेमाल करने का तरीका</h3>
+      <ol style="color: var(--muted); padding-left: 20px;">
+        <li><strong>विकल्प चुनें:</strong> Merge PDF या Images to PDF मोड चुनें।</li>
+        <li><strong>फ़ाइलें चुनें:</strong> अपने मोबाइल या कंप्यूटर से एक से अधिक फ़ाइलें चुनें।</li>
+        <li><strong>Create & Download पर क्लिक करें:</strong> तुरंत आपकी नई PDF फ़ाइल तैयार होकर डाउनलोड हो जाएगी।</li>
+      </ol>
+
+      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
+      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: क्या मेरी निजी PDF फ़ाइलें किसी सर्वर पर अपलोड होती हैं?</strong><br>
+      <span style="color: var(--muted);">उत्तर: नहीं, यह पूरी तरह आपके ब्राउज़र में प्रोसेस होता है, इसलिए आपके दस्तावेज़ 100% सुरक्षित रहते हैं।</span></p>
+
+      <p style="margin-bottom: 0;"><strong>प्रश्न 2: क्या तैयार PDF पर कोई वॉटरमार्क आता है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: बिल्कुल नहीं, आपको बिना किसी वॉटरमार्क के साफ़-सुथरी PDF फ़ाइल मिलती है।</span></p>
+    </div>
+    <!-- AdSense & SEO Content Section End -->
   </div>
-</div>
 
-<script>
-(function() {
-  const TOOL_KEY = "pdf_tools";
-  const MASTER_PASS = "8650634257";
-  const DEFAULT_CFG = {
-    payeeName: "Dk Raj",
-    upiId: "dkraj7146@okaxis",
-    mode: "auto",
-    approvedUtrs: ""
-  };
-
-  let selectedPlan = { amt: 3, days: 1, label: "1 Day Access" };
-
-  function getCfg() {
-    try {
-      return Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem("atst_admin_cfg") || "{}"));
-    } catch (e) {
-      return DEFAULT_CFG;
+  <script>
+    function updateAccept() {
+      const mode = document.getElementById("pdfMode").value;
+      const inp = document.getElementById("pdfFiles");
+      inp.value = "";
+      inp.accept = mode === "merge" ? "application/pdf" : "image/jpeg,image/png";
     }
-  }
 
-  function saveCfg(cfg) {
-    localStorage.setItem("atst_admin_cfg", JSON.stringify(cfg));
-  }
+    async function processPDF() {
+      const mode = document.getElementById("pdfMode").value;
+      const files = document.getElementById("pdfFiles").files;
+      const status = document.getElementById("statusMsg");
 
-  function checkAccess() {
-    const exp = parseInt(localStorage.getItem("atst_unlock_" + TOOL_KEY) || "0", 10);
-    const modal = document.getElementById("paywallModal");
-    if (exp > Date.now()) {
-      modal.classList.add("hidden");
-    } else {
-      modal.classList.remove("hidden");
-      refreshQr();
+      if (!files || files.length === 0) { alert("कृपया कम से कम एक फ़ाइल चुनें।"); return; }
+      status.innerText = "प्रोसेस हो रहा है, कृपया प्रतीक्षा करें...";
+
+      try {
+        const { PDFDocument } = PDFLib;
+        const outPdf = await PDFDocument.create();
+
+        if (mode === "merge") {
+          for (const file of files) {
+            const bytes = await file.arrayBuffer();
+            const pdf = await PDFDocument.load(bytes);
+            const pages = await outPdf.copyPages(pdf, pdf.getPageIndices());
+            pages.forEach(p => outPdf.addPage(p));
+          }
+        } else {
+          for (const file of files) {
+            const bytes = await file.arrayBuffer();
+            const img = file.type === "image/png" ? await outPdf.embedPng(bytes) : await outPdf.embedJpg(bytes);
+            const page = outPdf.addPage([img.width, img.height]);
+            page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+          }
+        }
+
+        const pdfBytes = await outPdf.save();
+        const blob = new Blob([pdfBytes], { type: "application/pdf" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `alltypesmarttool-${Date.now()}.pdf`;
+        link.click();
+        status.innerText = "✔ आपकी PDF फ़ाइल सफलतापूर्वक डाउनलोड हो गई!";
+      } catch (e) {
+        status.innerText = "";
+        alert("फ़ाइल प्रोसेस करने में त्रुटि हुई। कृपया सही फ़ाइल चुनें।");
+      }
     }
-  }
-
-  function refreshQr() {
-    const cfg = getCfg();
-    document.getElementById("pwPayeeName").textContent = cfg.payeeName;
-    document.getElementById("pwUpiText").textContent = cfg.upiId;
-    document.getElementById("pwPlanSummary").textContent = "₹" + selectedPlan.amt + " (" + selectedPlan.label + ")";
-    const upiUri = "upi://pay?pa=" + encodeURIComponent(cfg.upiId) +
-                   "&pn=" + encodeURIComponent(cfg.payeeName) +
-                   "&am=" + encodeURIComponent(selectedPlan.amt) +
-                   "&cu=INR&tn=" + encodeURIComponent(TOOL_KEY + " " + selectedPlan.label);
-    document.getElementById("pwUpiLink").href = upiUri;
-    document.getElementById("pwQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upiUri);
-  }
-
-  function addLog(msg) {
-    const logs = JSON.parse(localStorage.getItem("atst_utr_logs") || "[]");
-    logs.unshift(new Date().toLocaleString() + " - " + msg);
-    localStorage.setItem("atst_utr_logs", JSON.stringify(logs.slice(0, 20)));
-  }
-
-  function renderLogs() {
-    const logs = JSON.parse(localStorage.getItem("atst_utr_logs") || "[]");
-    document.getElementById("adminLogs").innerHTML = logs.length ? logs.map(l => "<div>• " + l + "</div>").join("") : "No UTR logs yet.";
-  }
-
-  document.addEventListener("click", function(e) {
-    const target = e.target.closest("[data-action]");
-    if (!target) return;
-    const action = target.getAttribute("data-action");
-
-    if (action === "selectPlan") {
-      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("active"));
-      target.classList.add("active");
-      selectedPlan = {
-        amt: parseInt(target.getAttribute("data-amt"), 10),
-        days: parseInt(target.getAttribute("data-days"), 10),
-        label: target.getAttribute("data-label")
-      };
-      refreshQr();
-    } else if (action === "verifyUtr") {
-      const utr = (document.getElementById("utrInput").value || "").trim();
-      if (!/^\d{12}$/.test(utr)) {
-        alert("कृपया सही 12-अंकों का UPI UTR नंबर दर्ज करें।");
-        return;
-      }
-      const cfg = getCfg();
-      const allowed = cfg.approvedUtrs.split(",").map(s => s.trim()).filter(Boolean);
-      if (cfg.mode === "manual" && !allowed.includes(utr)) {
-        addLog("Pending Manual UTR: " + utr + " (₹" + selectedPlan.amt + ")");
-        alert("आपका UTR (" + utr + ") सबमिट हो गया है। एडमिन अप्रूवल के बाद टूल अनलॉक होगा।");
-        return;
-      }
-      const validUntil = Date.now() + selectedPlan.days * 24 * 60 * 60 * 1000;
-      localStorage.setItem("atst_unlock_" + TOOL_KEY, String(validUntil));
-      addLog("Activated UTR: " + utr + " | ₹" + selectedPlan.amt + " | " + TOOL_KEY);
-      alert("भुगतान सफल! टूल अनलॉक हो गया है।");
-      checkAccess();
-    } else if (action === "openAdmin") {
-      const cfg = getCfg();
-      document.getElementById("cfgPayeeName").value = cfg.payeeName;
-      document.getElementById("cfgUpiId").value = cfg.upiId;
-      document.getElementById("cfgApprovalMode").value = cfg.mode;
-      document.getElementById("cfgApprovedUtrs").value = cfg.approvedUtrs;
-      renderLogs();
-      document.getElementById("adminModal").style.display = "flex";
-    } else if (action === "closeAdmin") {
-      document.getElementById("adminModal").style.display = "none";
-    } else if (action === "loginAdmin") {
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass === MASTER_PASS) {
-        document.getElementById("adminLoginBox").classList.add("hidden");
-        document.getElementById("adminControlsBox").classList.remove("hidden");
-        renderLogs();
-      } else {
-        alert("गलत एडमिन पासवर्ड!");
-      }
-    } else if (action === "adminUnlockSelf") {
-      localStorage.setItem("atst_unlock_" + TOOL_KEY, String(Date.now() + 3650 * 24 * 60 * 60 * 1000));
-      document.getElementById("adminModal").style.display = "none";
-      checkAccess();
-    } else if (action === "adminLockSelf") {
-      localStorage.removeItem("atst_unlock_" + TOOL_KEY);
-      document.getElementById("adminModal").style.display = "none";
-      checkAccess();
-    } else if (action === "saveAdminConfig") {
-      const newCfg = {
-        payeeName: document.getElementById("cfgPayeeName").value.trim() || "Dk Raj",
-        upiId: document.getElementById("cfgUpiId").value.trim() || "dkraj7146@okaxis",
-        mode: document.getElementById("cfgApprovalMode").value,
-        approvedUtrs: document.getElementById("cfgApprovedUtrs").value
-      };
-      saveCfg(newCfg);
-      refreshQr();
-      alert("Admin Settings सेव हो गई हैं!");
-    }
-  });
-
-  checkAccess();
-})();
-</script>
-  <!-- AdSense & SEO Content Section Start -->
-<section class="container" style="margin-top: 24px; margin-bottom: 40px;">
-  <div class="card" style="line-height: 1.7; color: var(--text);">
-    <h2 style="color: var(--accent); margin-top: 0;">Online PDF Tools कैसे काम करते हैं?</h2>
-    <p style="color: var(--muted);">यह <strong>All-in-One PDF Utility Tool</strong> आपको बिना किसी भारी सॉफ्टवेयर को डाउनलोड किए अपनी PDF फ़ाइलों को मैनेज करने की सुविधा देता है। चाहे आपको कई PDF जोड़नी (Merge) हों, अलग करनी (Split) हों या इमेज से PDF बनानी हो, यह टूल कुछ ही सेकंड में आपका काम पूरा कर देता है।</p>
-
-    <h3 style="color: var(--text); margin-top: 20px;">PDF टूल इस्तेमाल करने का तरीका</h3>
-    <ol style="color: var(--muted); padding-left: 20px;">
-      <li><strong>आवश्यक विकल्प चुनें:</strong> अपनी ज़रूरत के अनुसार PDF Merge, Split या Image to PDF टूल चुनें।</li>
-      <li><strong>फ़ाइलें अपलोड करें:</strong> अपने मोबाइल या कंप्यूटर से एक या अधिक फ़ाइलें चुनें।</li>
-      <li><strong>Process पर क्लिक करें:</strong> टूल तुरंत आपकी फ़ाइलों को प्रोसेस करेगा।</li>
-      <li><strong>PDF डाउनलोड करें:</strong> तैयार नई PDF फ़ाइल को एक क्लिक में अपने डिवाइस में सेव करें।</li>
-    </ol>
-
-    <h3 style="color: var(--text); margin-top: 20px;">मुख्य फायदे</h3>
-    <ul style="color: var(--muted); padding-left: 20px;">
-      <li><strong>दस्तावेजों की पूरी सुरक्षा:</strong> आपकी निजी PDF फ़ाइलें किसी बाहरी सर्वर पर अपलोड नहीं होतीं, सब कुछ ब्राउज़र में ही प्रोसेस होता है।</li>
-      <li><strong>बिना वॉटरमार्क के साफ़ फ़ाइल:</strong> तैयार होने वाली PDF पर कोई अनचाहा लोगो या वॉटरमार्क नहीं आता।</li>
-      <li><strong>छात्रों और ऑफिस के लिए बेस्ट:</strong> असाइनमेंट, नोट्स, बिल और सरकारी दस्तावेजों को एक साथ जोड़ने के लिए बेहद उपयोगी।</li>
-    </ul>
-
-    <h3 style="color: var(--text); margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-    <p style="margin-bottom: 12px;"><strong>प्रश्न 1: क्या इस टूल से PDF बनाने पर क्वालिटी कम होती है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: नहीं, यह टूल आपके दस्तावेजों की मूल स्पष्टता और टेक्स्ट क्वालिटी को बरकरार रखता है।</span></p>
-
-    <p style="margin-bottom: 0;"><strong>प्रश्न 2: क्या मैं मोबाइल फोन से भी PDF मर्ज कर सकता हूँ?</strong><br>
-    <span style="color: var(--muted);">उत्तर: जी हाँ, यह टूल Android, iPhone और कंप्यूटर सभी ब्राउज़र पर बिना किसी ऐप के काम करता है।</span></p>
-  </div>
-</section>
-<!-- AdSense & SEO Content Section End -->
-  
+  </script>
 </body>
 </html>
