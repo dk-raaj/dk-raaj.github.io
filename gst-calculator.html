@@ -1,412 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quick GST Calculator - AllTypeSmartTool</title>
-<style>
-  :root {
-    --primary: #4f46e5;
-    --primary-dark: #4338ca;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --success: #16a34a;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); }
-  header {
-    background: var(--card); border-bottom: 1px solid var(--border);
-    padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
-    position: sticky; top: 0; z-index: 50;
-  }
-  .brand { font-weight: 800; font-size: 18px; color: var(--primary); text-decoration: none; }
-  .hdr-actions { display: flex; gap: 8px; align-items: center; }
-  .btn {
-    border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600;
-    cursor: pointer; font-size: 14px; transition: 0.2s;
-  }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-dark); }
-  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-  .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
-  .container { max-width: 780px; margin: 24px auto; padding: 0 16px; }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 20px;
-  }
-  h1 { font-size: 22px; margin: 6px 0; }
-  .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-  .badge {
-    display: inline-block; background: #eef2ff; color: var(--primary);
-    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  }
-  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
-  input, select, textarea {
-    width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
-    font-size: 15px; background: #fff;
-  }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-  .result-box {
-    background: #f1f5f9; border-radius: 12px; padding: 16px; margin-top: 16px;
-    border-left: 4px solid var(--primary);
-  }
-  /* Paywall Overlay */
-  .overlay {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.82); backdrop-filter: blur(6px);
-    display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px;
-  }
-  .modal {
-    background: #fff; border-radius: 20px; max-width: 440px; width: 100%;
-    padding: 24px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-  }
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-  .plan-card {
-    border: 2px solid var(--border); border-radius: 12px; padding: 12px 8px;
-    text-align: center; cursor: pointer;
-  }
-  .plan-card.active { border-color: var(--primary); background: #eef2ff; }
-  .plan-price { font-size: 18px; font-weight: 800; color: var(--primary); }
-  .plan-dur { font-size: 12px; color: var(--muted); }
-  .qr-box {
-    text-align: center; background: #f8fafc; border: 1px dashed #cbd5e1;
-    border-radius: 14px; padding: 14px; margin: 12px 0;
-  }
-  .qr-box img { width: 190px; height: 190px; border-radius: 10px; background: #fff; padding: 6px; }
-  .hidden { display: none !important; }
-  .status-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online GST Calculator India - AllTypeSmartTool.com</title>
+  <meta name="description" content="5%, 12%, 18% और 28% GST स्लैब के अनुसार किसी भी राशि में GST जोड़ने (Add GST) या हटाने (Remove GST) का मुफ़्त कैलकुलेटर।" />
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #22c55e; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; }
+    button { width: 100%; padding: 14px; margin-top: 16px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
+    .result-box { display: none; margin-top: 18px; padding: 16px; background: var(--bg); border-radius: 10px; border: 1px solid var(--accent); }
+    .row-res { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .row-res:last-child { border-bottom: none; font-weight: 700; color: var(--accent); font-size: 18px; }
+  </style>
 </head>
 <body>
-<header>
-  <a href="index.html" class="brand">AllTypeSmartTool</a>
-  <div class="hdr-actions">
-    <span id="subStatus" class="status-pill hidden">Active</span>
-    <button class="btn btn-outline btn-sm" data-action="openAdmin">Admin</button>
-    <a href="index.html" class="btn btn-outline btn-sm">Home</a>
+  <div class="container">
+    <header>
+      <a href="index.html">← AllTypeSmartTool.com</a>
+      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
+    </header>
+
+    <div class="card">
+      <h1>Online GST Calculator (India)</h1>
+      <p class="sub">किसी भी राशि में GST जोड़ें (Exclusive) या कुल बिल में से GST अलग करें (Inclusive)।</p>
+
+      <div class="grid">
+        <div>
+          <label>राशि (Amount ₹)</label>
+          <input type="number" id="gstAmount" placeholder="उदा. 1000" value="1000" />
+        </div>
+        <div>
+          <label>GST दर (Tax Slab %)</label>
+          <select id="gstRate">
+            <option value="5">5% GST</option>
+            <option value="12">12% GST</option>
+            <option value="18" selected>18% GST</option>
+            <option value="28">28% GST</option>
+            <option value="3">3% GST (Gold/Silver)</option>
+          </select>
+        </div>
+        <div>
+          <label>गणना का प्रकार (Tax Type)</label>
+          <select id="gstMode">
+            <option value="add">Add GST (+ GST जोड़ें)</option>
+            <option value="remove">Remove GST (- GST हटाएं)</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="calcGST()">Calculate GST</button>
+
+      <div class="result-box" id="resultBox">
+        <div class="row-res"><span>मूल राशि (Net Amount):</span><span id="netAmt"></span></div>
+        <div class="row-res"><span>CGST (केंद्रीय टैक्स):</span><span id="cgstAmt"></span></div>
+        <div class="row-res"><span>SGST (राज्य टैक्स):</span><span id="sgstAmt"></span></div>
+        <div class="row-res"><span>कुल GST राशि:</span><span id="totGst"></span></div>
+        <div class="row-res"><span>कुल बिल राशि (Gross Total):</span><span id="grossAmt"></span></div>
+      </div>
+    </div>
+
+    <!-- AdSense & SEO Content Section Start -->
+    <div class="card" style="line-height: 1.7;">
+      <h2 style="color: var(--accent); margin-top: 0;">Online GST Calculator कैसे काम करता है?</h2>
+      <p style="color: var(--muted);">यह ऑनलाइन <strong>GST (Goods and Services Tax) Calculator</strong> भारत के सभी GST स्लैब (5%, 12%, 18%, और 28%) के अनुसार किसी भी राशि में टैक्स जोड़ने (Add GST) या कुल राशि में से मूल कीमत और टैक्स अलग करने (Remove GST) का सबसे आसान तरीका है।</p>
+
+      <h3 style="margin-top: 20px;">GST कैलकुलेट करने का तरीका</h3>
+      <ol style="color: var(--muted); padding-left: 20px;">
+        <li><strong>मूल राशि दर्ज करें:</strong> जिस रकम पर आपको GST निकालना है, उसे टाइप करें।</li>
+        <li><strong>GST स्लैब (%) चुनें:</strong> 5%, 12%, 18% या 28% में से सही टैक्स दर चुनें।</li>
+        <li><strong>प्रकार चुनें:</strong> कीमत में टैक्स जोड़ने के लिए Add GST और बिल में से टैक्स अलग करने के लिए Remove GST चुनें।</li>
+      </ol>
+
+      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
+      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: Inclusive और Exclusive GST में क्या अंतर है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: Exclusive GST में मूल कीमत के ऊपर अलग से टैक्स जोड़ा जाता है, जबकि Inclusive GST में कुल कीमत के अंदर टैक्स पहले से शामिल होता है।</span></p>
+
+      <p style="margin-bottom: 0;"><strong>प्रश्न 2: CGST और SGST क्या होता है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: एक ही राज्य के भीतर बिक्री होने पर कुल GST दो बराबर भागों में बंट जाता है—आधा केंद्र सरकार (CGST) और आधा राज्य सरकार (SGST) को जाता है।</span></p>
+    </div>
+    <!-- AdSense & SEO Content Section End -->
   </div>
-</header>
 
-<div class="container">
-  <div class="card">
-    <span class="badge">Tax & Business</span>
-    <h1>Quick GST Calculator</h1>
-    <p class="sub">Instant Exclusive & Inclusive GST calculation with CGST / SGST split.</p>
-    
-    <div class="grid-2">
-      <div>
-        <label>Amount (₹)</label>
-        <input type="number" id="gstAmt" value="1000" />
-      </div>
-      <div>
-        <label>GST Rate (%)</label>
-        <select id="gstRate">
-          <option value="3">3%</option>
-          <option value="5">5%</option>
-          <option value="12">12%</option>
-          <option value="18" selected>18%</option>
-          <option value="28">28%</option>
-        </select>
-      </div>
-    </div>
-    <label>Calculation Type</label>
-    <select id="gstType">
-      <option value="add">Add GST (Exclusive)</option>
-      <option value="remove">Remove GST (Inclusive)</option>
-    </select>
-    <button class="btn btn-primary" style="margin-top:14px;width:100%;" onclick="calcGst()">Calculate GST</button>
-    <div id="gstRes" class="result-box"></div>
-    
-  </div>
-</div>
+  <script>
+    function calcGST() {
+      const amt = parseFloat(document.getElementById("gstAmount").value);
+      const rate = parseFloat(document.getElementById("gstRate").value);
+      const mode = document.getElementById("gstMode").value;
 
-<!-- DIRECT PAYWALL (NO FREE TRIAL) -->
-<div id="paywallModal" class="overlay">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span class="badge">Premium Tool Access</span>
-      <button class="btn btn-outline btn-sm" data-action="openAdmin">Admin</button>
-    </div>
-    <h2 style="margin:10px 0 4px;font-size:20px;">Unlock Quick GST Calculator</h2>
-    <p style="margin:0;color:var(--muted);font-size:13px;">Select a plan & pay via UPI to unlock immediately.</p>
+      if (isNaN(amt) || amt <= 0) { alert("कृपया सही राशि दर्ज करें।"); return; }
 
-    <div class="plans">
-      <div class="plan-card active" data-action="selectPlan" data-amount="3" data-days="1" data-label="1 Day">
-        <div class="plan-price">₹3</div>
-        <div class="plan-dur">1 Day</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amount="80" data-days="30" data-label="1 Month">
-        <div class="plan-price">₹80</div>
-        <div class="plan-dur">1 Month</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amount="750" data-days="365" data-label="1 Year">
-        <div class="plan-price">₹750</div>
-        <div class="plan-dur">1 Year</div>
-      </div>
-    </div>
-
-    <div class="qr-box">
-      <div style="font-weight:700;font-size:14px;margin-bottom:4px;" id="payeeDisplay">Dk Raj</div>
-      <img id="upiQrImg" alt="UPI QR Code" />
-      <div style="font-size:12px;color:var(--muted);margin-top:6px;">UPI ID: <strong id="upiIdDisplay">dkraj7146@okaxis</strong></div>
-      <div style="font-size:13px;font-weight:700;color:var(--primary);margin-top:4px;" id="payAmountText">Pay ₹3 for 1 Day</div>
-      <a id="upiDeepLink" href="#" class="btn btn-primary btn-sm" style="display:inline-block;margin-top:8px;text-decoration:none;">Pay via UPI App</a>
-    </div>
-
-    <label>Enter 12-Digit UPI UTR / Reference Number</label>
-    <input type="text" id="utrInput" maxlength="16" placeholder="e.g. 432987654321" />
-    <button class="btn btn-primary" style="width:100%;margin-top:10px;" data-action="submitUtr">Verify Payment & Unlock</button>
-    <p id="payMsg" style="font-size:13px;margin:8px 0 0;font-weight:600;"></p>
-  </div>
-</div>
-
-<!-- MASTER ADMIN MODAL -->
-<div id="adminModal" class="overlay hidden">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;">Master Admin Panel</h3>
-      <button class="btn btn-outline btn-sm" data-action="closeAdmin">Close</button>
-    </div>
-
-    <div id="adminLoginBox">
-      <label>Admin Password</label>
-      <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
-      <button class="btn btn-primary" style="width:100%;margin-top:10px;" data-action="loginAdmin">Login</button>
-      <p id="adminLoginMsg" style="color:#dc2626;font-size:13px;margin-top:6px;"></p>
-    </div>
-
-    <div id="adminControlsBox" class="hidden">
-      <label>Payee Name</label>
-      <input type="text" id="admPayee" />
-      <label>UPI ID</label>
-      <input type="text" id="admUpi" />
-      <label>UTR Approval Mode</label>
-      <select id="admMode">
-        <option value="auto">Auto Approve (12-digit UTR)</option>
-        <option value="manual">Manual Pending Queue</option>
-      </select>
-      <div class="grid-2" style="margin-top:12px;">
-        <button class="btn btn-primary btn-sm" data-action="saveAdmin">Save Settings</button>
-        <button class="btn btn-outline btn-sm" data-action="adminUnlock">Unlock Self (1 Yr)</button>
-      </div>
-      <button class="btn btn-outline btn-sm" style="width:100%;margin-top:8px;color:#dc2626;" data-action="adminLock">Lock Tool (Test Paywall)</button>
-      <div id="pendingList" style="margin-top:12px;font-size:13px;"></div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  const TOOL_KEY = "atst_sub_gst-calculator";
-  const CFG_KEY = "atst_global_admin_cfg";
-  const ADMIN_PASS = "8650634257";
-
-  const defaultCfg = {
-    payee: "Dk Raj",
-    upi: "dkraj7146@okaxis",
-    mode: "auto",
-    pending: []
-  };
-
-  function getCfg() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(CFG_KEY));
-      return Object.assign({}, defaultCfg, saved || {});
-    } catch(e) {
-      return Object.assign({}, defaultCfg);
-    }
-  }
-
-  function saveCfg(cfg) {
-    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-  }
-
-  let selectedPlan = { amount: 3, days: 1, label: "1 Day" };
-
-  function updateQr() {
-    const cfg = getCfg();
-    document.getElementById("payeeDisplay").textContent = cfg.payee;
-    document.getElementById("upiIdDisplay").textContent = cfg.upi;
-    document.getElementById("payAmountText").textContent = `Pay ₹${selectedPlan.amount} for ${selectedPlan.label}`;
-    const upiUrl = `upi://pay?pa=${encodeURIComponent(cfg.upi)}&pn=${encodeURIComponent(cfg.payee)}&am=${selectedPlan.amount}&cu=INR&tn=${encodeURIComponent("AllTypeSmartTool " + selectedPlan.label)}`;
-    document.getElementById("upiDeepLink").href = upiUrl;
-    document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
-  }
-
-  function checkSub() {
-    const raw = localStorage.getItem(TOOL_KEY);
-    if (!raw) return false;
-    try {
-      const data = JSON.parse(raw);
-      if (data.expiry && Date.now() < data.expiry) {
-        document.getElementById("paywallModal").classList.add("hidden");
-        const st = document.getElementById("subStatus");
-        st.classList.remove("hidden");
-        st.textContent = "Active (" + data.label + ")";
-        return true;
-      }
-    } catch(e) {}
-    return false;
-  }
-
-  function renderPending() {
-    const cfg = getCfg();
-    const box = document.getElementById("pendingList");
-    if (!cfg.pending || !cfg.pending.length) {
-      box.innerHTML = "<div style='color:#64748b;'>No pending UTRs.</div>";
-      return;
-    }
-    box.innerHTML = "<strong>Pending UTRs:</strong>" + cfg.pending.map((p, idx) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #e2e8f0;">
-        <span>${p.utr} (₹${p.amount})</span>
-        <button class="btn btn-primary btn-sm" data-action="approvePending" data-idx="${idx}">Approve</button>
-      </div>
-    `).join("");
-  }
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("[data-action]");
-    if (!btn) return;
-    const act = btn.getAttribute("data-action");
-
-    if (act === "selectPlan") {
-      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      selectedPlan = {
-        amount: Number(btn.getAttribute("data-amount")),
-        days: Number(btn.getAttribute("data-days")),
-        label: btn.getAttribute("data-label")
-      };
-      updateQr();
-    } else if (act === "submitUtr") {
-      const utr = document.getElementById("utrInput").value.trim();
-      const msg = document.getElementById("payMsg");
-      if (!/^\d{12}$/.test(utr)) {
-        msg.style.color = "#dc2626";
-        msg.textContent = "Please enter a valid 12-digit UTR number.";
-        return;
-      }
-      const cfg = getCfg();
-      if (cfg.mode === "auto") {
-        const expiry = Date.now() + selectedPlan.days * 86400000;
-        localStorage.setItem(TOOL_KEY, JSON.stringify({ expiry, label: selectedPlan.label, utr }));
-        msg.style.color = "#16a34a";
-        msg.textContent = "Payment verified! Unlocking tool...";
-        setTimeout(() => checkSub(), 500);
-      } else {
-        cfg.pending.push({ utr, amount: selectedPlan.amount, days: selectedPlan.days, label: selectedPlan.label });
-        saveCfg(cfg);
-        msg.style.color = "#d97706";
-        msg.textContent = "UTR submitted for Admin approval.";
-      }
-    } else if (act === "openAdmin") {
-      document.getElementById("adminModal").classList.remove("hidden");
-    } else if (act === "closeAdmin") {
-      document.getElementById("adminModal").classList.add("hidden");
-    } else if (act === "loginAdmin") {
-      const val = document.getElementById("adminPassInput").value.trim();
-      if (val === ADMIN_PASS) {
-        document.getElementById("adminLoginBox").classList.add("hidden");
-        document.getElementById("adminControlsBox").classList.remove("hidden");
-        const cfg = getCfg();
-        document.getElementById("admPayee").value = cfg.payee;
-        document.getElementById("admUpi").value = cfg.upi;
-        document.getElementById("admMode").value = cfg.mode;
-        renderPending();
-      } else {
-        document.getElementById("adminLoginMsg").textContent = "Wrong password!";
-      }
-    } else if (act === "saveAdmin") {
-      const cfg = getCfg();
-      cfg.payee = document.getElementById("admPayee").value.trim() || "Dk Raj";
-      cfg.upi = document.getElementById("admUpi").value.trim() || "dkraj7146@okaxis";
-      cfg.mode = document.getElementById("admMode").value;
-      saveCfg(cfg);
-      updateQr();
-      alert("Settings saved!");
-    } else if (act === "adminUnlock") {
-      localStorage.setItem(TOOL_KEY, JSON.stringify({ expiry: Date.now() + 365 * 86400000, label: "Admin VIP", utr: "ADMIN" }));
-      checkSub();
-      document.getElementById("adminModal").classList.add("hidden");
-    } else if (act === "adminLock") {
-      localStorage.removeItem(TOOL_KEY);
-      location.reload();
-    } else if (act === "approvePending") {
-      const idx = Number(btn.getAttribute("data-idx"));
-      const cfg = getCfg();
-      const item = cfg.pending[idx];
-      if (item) {
-        localStorage.setItem(TOOL_KEY, JSON.stringify({ expiry: Date.now() + item.days * 86400000, label: item.label, utr: item.utr }));
-        cfg.pending.splice(idx, 1);
-        saveCfg(cfg);
-        renderPending();
-        checkSub();
-      }
-    }
-  });
-
-  updateQr();
-  if (!checkSub()) {
-    document.getElementById("paywallModal").classList.remove("hidden");
-  }
-})();
-
-    function calcGst() {
-      const amt = parseFloat(document.getElementById('gstAmt').value) || 0;
-      const rate = parseFloat(document.getElementById('gstRate').value) || 0;
-      const type = document.getElementById('gstType').value;
       let net = 0, gst = 0, gross = 0;
-      if (type === 'add') {
+      if (mode === "add") {
         net = amt;
-        gst = amt * (rate / 100);
+        gst = (amt * rate) / 100;
         gross = net + gst;
       } else {
         gross = amt;
         net = amt / (1 + rate / 100);
         gst = gross - net;
       }
-      document.getElementById('gstRes').innerHTML = `
-        <div style="font-size:15px;">Base Amount: <strong>₹${net.toFixed(2)}</strong></div>
-        <div style="font-size:15px;margin-top:4px;">Total GST (${rate}%): <strong>₹${gst.toFixed(2)}</strong> (CGST: ₹${(gst/2).toFixed(2)} + SGST: ₹${(gst/2).toFixed(2)})</div>
-        <div style="font-size:18px;font-weight:800;color:#4f46e5;margin-top:6px;">Final Amount: ₹${gross.toFixed(2)}</div>
-      `;
+
+      const halfGst = gst / 2;
+      document.getElementById("netAmt").innerText = `₹${net.toFixed(2)}`;
+      document.getElementById("cgstAmt").innerText = `₹${halfGst.toFixed(2)} (${rate/2}%)`;
+      document.getElementById("sgstAmt").innerText = `₹${halfGst.toFixed(2)} (${rate/2}%)`;
+      document.getElementById("totGst").innerText = `₹${gst.toFixed(2)} (${rate}%)`;
+      document.getElementById("grossAmt").innerText = `₹${gross.toFixed(2)}`;
+      document.getElementById("resultBox").style.display = "block";
     }
-    calcGst();
-    
-</script>
-  <!-- AdSense & SEO Content Section Start -->
-<section class="container" style="margin-top: 24px; margin-bottom: 40px;">
-  <div class="card" style="line-height: 1.7; color: var(--text);">
-    <h2 style="color: var(--accent); margin-top: 0;">Online GST Calculator कैसे काम करता है?</h2>
-    <p style="color: var(--muted);">यह ऑनलाइन <strong>GST (Goods and Services Tax) Calculator</strong> भारत के सभी GST स्लैब (5%, 12%, 18%, और 28%) के अनुसार किसी भी राशि में टैक्स जोड़ने (Add GST) या कुल राशि में से मूल कीमत और टैक्स अलग करने (Remove GST) का सबसे आसान तरीका है।</p>
-
-    <h3 style="color: var(--text); margin-top: 20px;">GST कैलकुलेट करने का तरीका</h3>
-    <ol style="color: var(--muted); padding-left: 20px;">
-      <li><strong>मूल राशि (Amount) दर्ज करें:</strong> जिस रकम पर आपको GST निकालना है, उसे टाइप करें।</li>
-      <li><strong>GST स्लैब (%) चुनें:</strong> 5%, 12%, 18% या 28% में से सही टैक्स दर चुनें।</li>
-      <li><strong>प्रकार चुनें (Add या Remove GST):</strong> अगर कीमत में टैक्स जोड़ना है तो Add GST और अगर बिल में से टैक्स अलग करना है तो Remove GST चुनें।</li>
-      <li><strong>रिज़ल्ट देखें:</strong> तुरंत शुद्ध राशि, CGST, SGST और कुल बिल राशि स्क्रीन पर देखें।</li>
-    </ol>
-
-    <h3 style="color: var(--text); margin-top: 20px;">मुख्य फायदे</h3>
-    <ul style="color: var(--muted); padding-left: 20px;">
-      <li><strong>दोनों दिशाओं में गणना:</strong> GST Inclusive और GST Exclusive दोनों तरह की कीमतों के लिए उपयोगी।</li>
-      <li><strong>CGST और SGST का अलग विवरण:</strong> राज्य और केंद्र सरकार के टैक्स हिस्से की स्पष्ट जानकारी।</li>
-      <li><strong>तेज़ और मुफ़्त:</strong> व्यापारियों, एकाउंटेंट्स और ग्राहकों के लिए 100% मुफ़्त टूल।</li>
-    </ul>
-
-    <h3 style="color: var(--text); margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-    <p style="margin-bottom: 12px;"><strong>प्रश्न 1: Inclusive और Exclusive GST में क्या अंतर है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: Exclusive GST का अर्थ है कि मूल कीमत के ऊपर अलग से टैक्स जोड़ा जाएगा, जबकि Inclusive GST का मतलब है कि कुल कीमत में टैक्स पहले से शामिल है।</span></p>
-
-    <p style="margin-bottom: 0;"><strong>प्रश्न 2: भारत में मुख्य GST स्लैब कौन-कौन से हैं?</strong><br>
-    <span style="color: var(--muted);">उत्तर: भारत में मुख्य रूप से 0%, 5%, 12%, 18% और 28% के GST टैक्स स्लैब लागू हैं।</span></p>
-  </div>
-</section>
-<!-- AdSense & SEO Content Section End -->
-  
+  </script>
 </body>
 </html>
