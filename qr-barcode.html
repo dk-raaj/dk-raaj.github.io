@@ -1,457 +1,117 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QR & Barcode Generator - AllTypeSmartTool.com</title>
-<style>
-  :root {
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --success: #16a34a;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
-  header {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: #fff;
-    padding: 14px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-  }
-  header h1 { margin: 0; font-size: 1.05rem; font-weight: 700; }
-  .hdr-btns { display: flex; gap: 8px; }
-  .btn-sm {
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.35);
-    padding: 6px 11px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .container { max-width: 720px; margin: 18px auto; padding: 0 14px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
-    margin-bottom: 16px;
-  }
-  label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
-  input, select, textarea {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    margin-bottom: 14px;
-    background: #fff;
-  }
-  .btn {
-    width: 100%;
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin-bottom: 8px;
-  }
-  .btn:hover { background: var(--primary-dark); }
-  .btn-success { background: var(--success); }
-  .btn-outline { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  /* Paywall Overlay */
-  #paywallModal {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.88);
-    backdrop-filter: blur(5px); z-index: 999;
-    display: flex; align-items: center; justify-content: center; padding: 14px;
-    overflow-y: auto;
-  }
-  .pw-box {
-    background: #fff; border-radius: 16px; max-width: 430px; width: 100%;
-    padding: 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-  }
-  .plan-card {
-    border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 6px;
-    cursor: pointer; transition: 0.2s;
-  }
-  .plan-card.active { border-color: #2563eb; background: #eff6ff; }
-  .plan-price { font-size: 1.2rem; font-weight: 800; color: #1e3a8a; }
-  .plan-dur { font-size: 0.78rem; color: #475569; font-weight: 600; }
-  .qr-wrap {
-    background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px;
-    padding: 12px; margin: 12px 0;
-  }
-  #adminModal {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.85);
-    z-index: 1000; display: none; align-items: center; justify-content: center; padding: 14px;
-  }
-  .hidden { display: none !important; }
-  @media print {
-    header, .no-print, #paywallModal, #adminModal { display: none !important; }
-    body { background: #fff; padding: 0; }
-    .card { border: none; box-shadow: none; padding: 0; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free QR Code & Barcode Generator - AllTypeSmartTool.com</title>
+  <meta name="description" content="वेबसाइट लिंक (URL), टेक्स्ट, मोबाइल नंबर और प्रोडक्ट SKU के लिए तुरंत हाई-क्वालिटी QR कोड और बारकोड बनाने और डाउनलोड करने का मुफ़्त टूल।" />
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #22c55e; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; }
+    button { width: 100%; padding: 14px; margin-top: 16px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
+    .result-box { display: none; margin-top: 18px; text-align: center; padding: 20px; background: #ffffff; border-radius: 10px; }
+    .dl-btn { display: inline-block; margin-top: 14px; padding: 12px 24px; background: var(--success); color: #0f172a; font-weight: 700; border-radius: 8px; text-decoration: none; }
+  </style>
 </head>
 <body>
-<header>
-  <h1>📱 QR & Barcode Tool</h1>
-  <div class="hdr-btns">
-    <a href="index.html" class="btn-sm">🏠 Home</a>
-    <button class="btn-sm" data-action="openAdmin">⚙️ Admin</button>
-  </div>
-</header>
+  <div class="container">
+    <header>
+      <a href="index.html">← AllTypeSmartTool.com</a>
+      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
+    </header>
 
-<div class="container">
-  <div class="card">
-    <h2 style="margin-top:0;font-size:1.15rem;">📱 QR Code & Barcode Generator</h2>
-    <label>कोड का प्रकार चुनें:</label>
-    <select id="codeType">
-      <option value="qr">QR Code (Website, Text, UPI, WiFi)</option>
-      <option value="barcode">Barcode (Code-128 Product / SKU)</option>
-    </select>
+    <div class="card">
+      <h1>QR Code & Barcode Generator</h1>
+      <p class="sub">किसी भी लिंक, टेक्स्ट या प्रोडक्ट कोड के लिए सेकंडों में QR Code या Barcode बनाएं।</p>
 
-    <label>टेक्स्ट, लिंक या नंबर दर्ज करें:</label>
-    <input type="text" id="codeData" placeholder="उदाहरण: https://alltypesmarttool.com या SKU-1025" value="https://alltypesmarttool.com">
-
-    <div class="grid-2" id="qrColorRow">
-      <div>
-        <label>QR रंग (Foreground):</label>
-        <input type="color" id="qrFg" value="#0f172a" style="height:44px;padding:4px;">
-      </div>
-      <div>
-        <label>बैकग्राउंड रंग:</label>
-        <input type="color" id="qrBg" value="#ffffff" style="height:44px;padding:4px;">
-      </div>
-    </div>
-
-    <button class="btn" id="genCodeBtn">⚡ Generate Code</button>
-  </div>
-
-  <div class="card" id="codeResultCard" style="text-align:center;">
-    <div style="font-size:0.85rem;color:#64748b;margin-bottom:10px;">Live Preview</div>
-    <img id="generatedImg" src="" alt="Generated Code" style="max-width:100%;border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#fff;">
-    <div style="margin-top:14px;">
-      <button class="btn btn-success" id="downloadCodeBtn">⬇️ Download PNG Image</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  const typeEl = document.getElementById("codeType");
-  const dataEl = document.getElementById("codeData");
-  const fgEl = document.getElementById("qrFg");
-  const bgEl = document.getElementById("qrBg");
-  const imgEl = document.getElementById("generatedImg");
-  const colorRow = document.getElementById("qrColorRow");
-
-  function updateCode() {
-    const val = (dataEl.value || "").trim() || "https://alltypesmarttool.com";
-    const t = typeEl.value;
-    if (t === "qr") {
-      colorRow.style.display = "grid";
-      const fg = fgEl.value.replace("#", "");
-      const bg = bgEl.value.replace("#", "");
-      imgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&color=" + fg + "&bgcolor=" + bg + "&data=" + encodeURIComponent(val);
-    } else {
-      colorRow.style.display = "none";
-      imgEl.src = "https://bwipjs-api.metafloor.com/?bcid=code128&text=" + encodeURIComponent(val) + "&scale=3&includetext";
-    }
-  }
-
-  typeEl.addEventListener("change", updateCode);
-  document.getElementById("genCodeBtn").addEventListener("click", updateCode);
-
-  document.getElementById("downloadCodeBtn").addEventListener("click", async function() {
-    try {
-      const resp = await fetch(imgEl.src);
-      const blob = await resp.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = typeEl.value + "-" + Date.now() + ".png";
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      window.open(imgEl.src, "_blank");
-    }
-  });
-
-  updateCode();
-})();
-</script>
-
-<!-- PAYWALL MODAL (NO FREE TRIAL) -->
-<div id="paywallModal">
-  <div class="pw-box">
-    <div style="font-size:0.78rem;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:0.5px;">AllTypeSmartTool.com Premium</div>
-    <h2 style="margin:6px 0 4px;font-size:1.25rem;">QR & Barcode Generator अनलॉक करें</h2>
-    <p style="margin:0 0 12px;font-size:0.85rem;color:#64748b;">तुरंत उपयोग शुरू करने के लिए नीचे से एक प्लान चुनें और UPI से भुगतान करें:</p>
-
-    <div class="grid-3" style="margin-bottom:10px;">
-      <div class="plan-card active" data-action="selectPlan" data-amt="3" data-days="1" data-label="1 Day Access">
-        <div class="plan-price">₹3</div>
-        <div class="plan-dur">1 Day</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amt="80" data-days="30" data-label="1 Month Access">
-        <div class="plan-price">₹80</div>
-        <div class="plan-dur">1 Month</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amt="750" data-days="365" data-label="1 Year Access">
-        <div class="plan-price">₹750</div>
-        <div class="plan-dur">1 Year</div>
-      </div>
-    </div>
-
-    <div class="qr-wrap">
-      <div style="font-size:0.82rem;font-weight:700;color:#0f172a;margin-bottom:6px;">Pay to: <span id="pwPayeeName">Dk Raj</span> (<span id="pwUpiText">dkraj7146@okaxis</span>)</div>
-      <img id="pwQrImg" src="" alt="UPI QR Code" style="width:185px;height:185px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;padding:6px;">
-      <div style="font-size:0.85rem;font-weight:700;color:#16a34a;margin-top:6px;">Selected: <span id="pwPlanSummary">₹3 (1 Day Access)</span></div>
-      <a id="pwUpiLink" href="#" class="btn btn-success" style="display:inline-block;margin-top:8px;padding:9px 12px;font-size:0.88rem;text-decoration:none;">📲 Pay Directly via UPI App</a>
-    </div>
-
-    <div style="text-align:left;">
-      <label style="font-size:0.8rem;">12-Digit UPI UTR / Ref Number डालें:</label>
-      <input type="text" id="utrInput" maxlength="12" placeholder="उदाहरण: 432198765432" style="margin-bottom:8px;">
-      <button class="btn" data-action="verifyUtr">✅ Verify Payment & Unlock Tool</button>
-    </div>
-
-    <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#64748b;">
-      <span>Instant Activation</span>
-      <button data-action="openAdmin" style="background:none;border:none;color:#2563eb;font-weight:700;cursor:pointer;text-decoration:underline;">Admin Login</button>
-    </div>
-  </div>
-</div>
-
-<!-- MASTER ADMIN MODAL -->
-<div id="adminModal">
-  <div class="pw-box" style="text-align:left;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;font-size:1.1rem;">⚙️ Master Admin Panel</h3>
-      <button data-action="closeAdmin" style="background:#f1f5f9;border:none;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;">✕</button>
-    </div>
-
-    <div id="adminLoginBox">
-      <label>Admin Password डालें:</label>
-      <input type="password" id="adminPassInput" placeholder="Enter Master Password">
-      <button class="btn" data-action="loginAdmin">Unlock Admin Panel</button>
-    </div>
-
-    <div id="adminControlsBox" class="hidden">
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;padding:10px;border-radius:10px;margin-bottom:12px;">
-        <div style="font-size:0.82rem;font-weight:700;color:#1e3a8a;margin-bottom:6px;">Owner Quick Access (Free Preview)</div>
-        <div class="grid-2">
-          <button class="btn btn-success" style="margin:0;padding:8px;font-size:0.82rem;" data-action="adminUnlockSelf">🔓 Unlock Tool for Me</button>
-          <button class="btn btn-outline" style="margin:0;padding:8px;font-size:0.82rem;" data-action="adminLockSelf">🔒 Lock (Test Paywall)</button>
+      <div class="grid">
+        <div>
+          <label>कोड का प्रकार (Code Type)</label>
+          <select id="codeType">
+            <option value="qr">QR Code (लिंक / टेक्स्ट / UPI)</option>
+            <option value="barcode">Barcode (CODE128 - प्रोडक्ट SKU)</option>
+          </select>
+        </div>
+        <div>
+          <label>टेक्स्ट या लिंक दर्ज करें</label>
+          <input type="text" id="codeInput" placeholder="https://alltypesmarttool.com" value="https://alltypesmarttool.com" />
         </div>
       </div>
 
-      <label>Payee Name:</label>
-      <input type="text" id="cfgPayeeName" value="Dk Raj">
+      <button onclick="generateCode()">Generate Code</button>
 
-      <label>UPI ID:</label>
-      <input type="text" id="cfgUpiId" value="dkraj7146@okaxis">
-
-      <label>UTR Verification Mode:</label>
-      <select id="cfgApprovalMode">
-        <option value="auto">Auto Approve (12-Digit UTR Check)</option>
-        <option value="manual">Manual UTR Whitelist Only</option>
-      </select>
-
-      <label>Approved UTRs (comma separated):</label>
-      <input type="text" id="cfgApprovedUtrs" placeholder="432198765432, 987654321012">
-
-      <button class="btn" data-action="saveAdminConfig">💾 Save Admin Settings</button>
-      <div id="adminLogs" style="font-size:0.78rem;color:#475569;max-height:90px;overflow-y:auto;background:#f8fafc;padding:8px;border-radius:8px;"></div>
+      <div class="result-box" id="resultBox">
+        <canvas id="qrCanvas" style="display:none; margin:0 auto;"></canvas>
+        <svg id="barcodeSvg" style="display:none; margin:0 auto; max-width:100%;"></svg>
+        <div><a id="dlCode" class="dl-btn" download="code.png">Download PNG Image</a></div>
+      </div>
     </div>
+
+    <!-- AdSense & SEO Content Section Start -->
+    <div class="card" style="line-height: 1.7;">
+      <h2 style="color: var(--accent); margin-top: 0;">QR Code & Barcode Generator कैसे काम करता है?</h2>
+      <p style="color: var(--muted);">यह ऑनलाइन <strong>QR Code और Barcode Generator</strong> आपको किसी भी वेबसाइट लिंक (URL), टेक्स्ट, मोबाइल नंबर या उत्पाद कोड (Product SKU) के लिए तुरंत हाई-क्वालिटी QR कोड और बारकोड बनाने की सुविधा देता है।</p>
+
+      <h3 style="margin-top: 20px;">QR कोड और बारकोड बनाने के स्टेप्स</h3>
+      <ol style="color: var(--muted); padding-left: 20px;">
+        <li><strong>कोड का प्रकार चुनें:</strong> QR Code या Barcode विकल्प चुनें।</li>
+        <li><strong>जानकारी दर्ज करें:</strong> बॉक्स में अपना लिंक, टेक्स्ट या प्रोडक्ट नंबर लिखें।</li>
+        <li><strong>Generate पर क्लिक करें:</strong> तुरंत कोड तैयार हो जाएगा जिसे आप PNG इमेज के रूप में डाउनलोड कर सकते हैं।</li>
+      </ol>
+
+      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
+      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: क्या इस टूल से बने QR कोड की कोई समय सीमा होती है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: नहीं, यह स्टैटिक QR कोड जनरेट करता है जो आजीवन मुफ़्त और सक्रिय रहते हैं।</span></p>
+
+      <p style="margin-bottom: 0;"><strong>प्रश्न 2: बारकोड का उपयोग कहाँ किया जाता है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: दुकानों, सुपरमार्केट और गोदामों में उत्पादों की बिलिंग और इन्वेंट्री ट्रैकिंग के लिए बारकोड का उपयोग किया जाता है।</span></p>
+    </div>
+    <!-- AdSense & SEO Content Section End -->
   </div>
-</div>
 
-<script>
-(function() {
-  const TOOL_KEY = "qr_barcode";
-  const MASTER_PASS = "8650634257";
-  const DEFAULT_CFG = {
-    payeeName: "Dk Raj",
-    upiId: "dkraj7146@okaxis",
-    mode: "auto",
-    approvedUtrs: ""
-  };
+  <script>
+    function generateCode() {
+      const type = document.getElementById("codeType").value;
+      const val = document.getElementById("codeInput").value.trim();
+      if (!val) { alert("कृपया टेक्स्ट या लिंक दर्ज करें।"); return; }
 
-  let selectedPlan = { amt: 3, days: 1, label: "1 Day Access" };
+      const qrCanvas = document.getElementById("qrCanvas");
+      const barcodeSvg = document.getElementById("barcodeSvg");
+      const dl = document.getElementById("dlCode");
 
-  function getCfg() {
-    try {
-      return Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem("atst_admin_cfg") || "{}"));
-    } catch (e) {
-      return DEFAULT_CFG;
-    }
-  }
-
-  function saveCfg(cfg) {
-    localStorage.setItem("atst_admin_cfg", JSON.stringify(cfg));
-  }
-
-  function checkAccess() {
-    const exp = parseInt(localStorage.getItem("atst_unlock_" + TOOL_KEY) || "0", 10);
-    const modal = document.getElementById("paywallModal");
-    if (exp > Date.now()) {
-      modal.classList.add("hidden");
-    } else {
-      modal.classList.remove("hidden");
-      refreshQr();
-    }
-  }
-
-  function refreshQr() {
-    const cfg = getCfg();
-    document.getElementById("pwPayeeName").textContent = cfg.payeeName;
-    document.getElementById("pwUpiText").textContent = cfg.upiId;
-    document.getElementById("pwPlanSummary").textContent = "₹" + selectedPlan.amt + " (" + selectedPlan.label + ")";
-    const upiUri = "upi://pay?pa=" + encodeURIComponent(cfg.upiId) +
-                   "&pn=" + encodeURIComponent(cfg.payeeName) +
-                   "&am=" + encodeURIComponent(selectedPlan.amt) +
-                   "&cu=INR&tn=" + encodeURIComponent(TOOL_KEY + " " + selectedPlan.label);
-    document.getElementById("pwUpiLink").href = upiUri;
-    document.getElementById("pwQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upiUri);
-  }
-
-  function addLog(msg) {
-    const logs = JSON.parse(localStorage.getItem("atst_utr_logs") || "[]");
-    logs.unshift(new Date().toLocaleString() + " - " + msg);
-    localStorage.setItem("atst_utr_logs", JSON.stringify(logs.slice(0, 20)));
-  }
-
-  function renderLogs() {
-    const logs = JSON.parse(localStorage.getItem("atst_utr_logs") || "[]");
-    document.getElementById("adminLogs").innerHTML = logs.length ? logs.map(l => "<div>• " + l + "</div>").join("") : "No UTR logs yet.";
-  }
-
-  document.addEventListener("click", function(e) {
-    const target = e.target.closest("[data-action]");
-    if (!target) return;
-    const action = target.getAttribute("data-action");
-
-    if (action === "selectPlan") {
-      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("active"));
-      target.classList.add("active");
-      selectedPlan = {
-        amt: parseInt(target.getAttribute("data-amt"), 10),
-        days: parseInt(target.getAttribute("data-days"), 10),
-        label: target.getAttribute("data-label")
-      };
-      refreshQr();
-    } else if (action === "verifyUtr") {
-      const utr = (document.getElementById("utrInput").value || "").trim();
-      if (!/^\d{12}$/.test(utr)) {
-        alert("कृपया सही 12-अंकों का UPI UTR नंबर दर्ज करें।");
-        return;
-      }
-      const cfg = getCfg();
-      const allowed = cfg.approvedUtrs.split(",").map(s => s.trim()).filter(Boolean);
-      if (cfg.mode === "manual" && !allowed.includes(utr)) {
-        addLog("Pending Manual UTR: " + utr + " (₹" + selectedPlan.amt + ")");
-        alert("आपका UTR (" + utr + ") सबमिट हो गया है। एडमिन अप्रूवल के बाद टूल अनलॉक होगा।");
-        return;
-      }
-      const validUntil = Date.now() + selectedPlan.days * 24 * 60 * 60 * 1000;
-      localStorage.setItem("atst_unlock_" + TOOL_KEY, String(validUntil));
-      addLog("Activated UTR: " + utr + " | ₹" + selectedPlan.amt + " | " + TOOL_KEY);
-      alert("भुगतान सफल! टूल अनलॉक हो गया है।");
-      checkAccess();
-    } else if (action === "openAdmin") {
-      const cfg = getCfg();
-      document.getElementById("cfgPayeeName").value = cfg.payeeName;
-      document.getElementById("cfgUpiId").value = cfg.upiId;
-      document.getElementById("cfgApprovalMode").value = cfg.mode;
-      document.getElementById("cfgApprovedUtrs").value = cfg.approvedUtrs;
-      renderLogs();
-      document.getElementById("adminModal").style.display = "flex";
-    } else if (action === "closeAdmin") {
-      document.getElementById("adminModal").style.display = "none";
-    } else if (action === "loginAdmin") {
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass === MASTER_PASS) {
-        document.getElementById("adminLoginBox").classList.add("hidden");
-        document.getElementById("adminControlsBox").classList.remove("hidden");
-        renderLogs();
+      if (type === "qr") {
+        barcodeSvg.style.display = "none";
+        qrCanvas.style.display = "block";
+        QRCode.toCanvas(qrCanvas, val, { width: 220, margin: 2 }, function (err) {
+          if (!err) {
+            dl.href = qrCanvas.toDataURL("image/png");
+            dl.download = "qrcode.png";
+            document.getElementById("resultBox").style.display = "block";
+          }
+        });
       } else {
-        alert("गलत एडमिन पासवर्ड!");
+        qrCanvas.style.display = "none";
+        barcodeSvg.style.display = "block";
+        JsBarcode("#barcodeSvg", val, { format: "CODE128", width: 2, height: 80, displayValue: true });
+        const svgData = new XMLSerializer().serializeToString(barcodeSvg);
+        const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+        dl.href = URL.createObjectURL(svgBlob);
+        dl.download = "barcode.svg";
+        document.getElementById("resultBox").style.display = "block";
       }
-    } else if (action === "adminUnlockSelf") {
-      localStorage.setItem("atst_unlock_" + TOOL_KEY, String(Date.now() + 3650 * 24 * 60 * 60 * 1000));
-      document.getElementById("adminModal").style.display = "none";
-      checkAccess();
-    } else if (action === "adminLockSelf") {
-      localStorage.removeItem("atst_unlock_" + TOOL_KEY);
-      document.getElementById("adminModal").style.display = "none";
-      checkAccess();
-    } else if (action === "saveAdminConfig") {
-      const newCfg = {
-        payeeName: document.getElementById("cfgPayeeName").value.trim() || "Dk Raj",
-        upiId: document.getElementById("cfgUpiId").value.trim() || "dkraj7146@okaxis",
-        mode: document.getElementById("cfgApprovalMode").value,
-        approvedUtrs: document.getElementById("cfgApprovedUtrs").value
-      };
-      saveCfg(newCfg);
-      refreshQr();
-      alert("Admin Settings सेव हो गई हैं!");
     }
-  });
-
-  checkAccess();
-})();
-</script>
-  <!-- AdSense & SEO Content Section Start -->
-<section class="container" style="margin-top: 24px; margin-bottom: 40px;">
-  <div class="card" style="line-height: 1.7; color: var(--text);">
-    <h2 style="color: var(--accent); margin-top: 0;">QR Code & Barcode Generator कैसे काम करता है?</h2>
-    <p style="color: var(--muted);">यह ऑनलाइन <strong>QR Code और Barcode Generator</strong> आपको किसी भी वेबसाइट लिंक (URL), टेक्स्ट, मोबाइल नंबर, Wi-Fi पासवर्ड या उत्पाद कोड (Product SKU) के लिए तुरंत हाई-क्वालिटी QR कोड और बारकोड बनाने की सुविधा देता है।</p>
-
-    <h3 style="color: var(--text); margin-top: 20px;">QR कोड और बारकोड बनाने के स्टेप्स</h3>
-    <ol style="color: var(--muted); padding-left: 20px;">
-      <li><strong>कोड का प्रकार चुनें:</strong> अपनी ज़रूरत के अनुसार QR Code या Barcode विकल्प चुनें।</li>
-      <li><strong>जानकारी दर्ज करें:</strong> बॉक्स में अपना लिंक, टेक्स्ट या प्रोडक्ट नंबर लिखें।</li>
-      <li><strong>Generate पर क्लिक करें:</strong> स्क्रीन पर तुरंत आपका स्कैन करने योग्य कोड बन जाएगा।</li>
-      <li><strong>PNG इमेज डाउनलोड करें:</strong> तैयार कोड को डाउनलोड करके अपने विज़िटिंग कार्ड, पोस्टर या प्रोडक्ट पैकेजिंग पर लगाएं।</li>
-    </ol>
-
-    <h3 style="color: var(--text); margin-top: 20px;">मुख्य विशेषताएं</h3>
-    <ul style="color: var(--muted); padding-left: 20px;">
-      <li><strong>आजीवन वैध (Never Expires):</strong> यहाँ बनाए गए स्टैटिक QR कोड कभी एक्सपायर नहीं होते और हमेशा काम करते हैं।</li>
-      <li><strong>हाई-रेज़ोल्यूशन डाउनलोड:</strong> प्रिंटिंग और डिजिटल शेयरिंग के लिए साफ़-सुथरा फॉर्मेट।</li>
-      <li><strong>पूरी तरह मुफ़्त:</strong> बिना किसी साइन-अप या छिपे शुल्क के असीमित कोड बनाएं।</li>
-    </ul>
-
-    <h3 style="color: var(--text); margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-    <p style="margin-bottom: 12px;"><strong>प्रश्न 1: क्या इस टूल से बने QR कोड की कोई समय सीमा होती है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: नहीं, यह स्टैटिक QR कोड जनरेट करता है जो हमेशा के लिए मुफ़्त और सक्रिय रहते हैं।</span></p>
-
-    <p style="margin-bottom: 0;"><strong>प्रश्न 2: बारकोड का उपयोग कहाँ किया जाता है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: दुकानों, सुपरमार्केट और गोदामों में उत्पादों की बिलिंग और इन्वेंट्री ट्रैकिंग के लिए बारकोड का उपयोग किया जाता है।</span></p>
-  </div>
-</section>
-<!-- AdSense & SEO Content Section End -->
-  
+  </script>
 </body>
 </html>
