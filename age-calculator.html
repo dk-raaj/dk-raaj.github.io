@@ -1,506 +1,167 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Govt Exam Age Calculator - AllTypeSmartTool.com</title>
-  
-<style>
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card2: #0b1120;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent2: #818cf8;
-    --success: #22c55e;
-    --danger: #ef4444;
-    --border: #334155;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
-  header {
-    background: rgba(15, 23, 42, 0.95);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); text-decoration: none; }
-  .header-actions { display: flex; gap: 8px; align-items: center; }
-  .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 0.92rem;
-    transition: 0.2s;
-  }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0f172a; }
-  .btn-success { background: var(--success); color: #052e16; }
-  .btn-danger { background: var(--danger); color: #fff; }
-  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; font-size: 0.82rem; }
-  .container { max-width: 820px; margin: 24px auto; padding: 0 16px 60px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px;
-    margin-bottom: 18px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-  }
-  h1 { margin: 0 0 8px; font-size: 1.55rem; }
-  .subtitle { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
-  label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-  input, select, textarea {
-    width: 100%;
-    background: var(--card2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 10px;
-    padding: 11px 13px;
-    font-size: 0.96rem;
-    margin-bottom: 14px;
-  }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-  .result-box {
-    background: var(--card2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-top: 14px;
-  }
-  .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
-  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
-  /* Paywall Overlay */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.94);
-    backdrop-filter: blur(8px);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    overflow-y: auto;
-  }
-  .modal {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    max-width: 480px;
-    width: 100%;
-    padding: 24px;
-    text-align: center;
-  }
-  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
-  .plan-card {
-    background: var(--card2);
-    border: 2px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 8px;
-    cursor: pointer;
-  }
-  .plan-card.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
-  .plan-price { font-size: 1.35rem; font-weight: 800; color: var(--text); }
-  .plan-dur { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-  .qr-box {
-    background: #fff;
-    padding: 14px;
-    border-radius: 14px;
-    display: inline-block;
-    margin: 12px 0;
-  }
-  .hidden { display: none !important; }
-  .badge {
-    display: inline-block;
-    background: rgba(34, 197, 94, 0.15);
-    color: var(--success);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-</style>
-
+  <meta name="description" content="UPSC, SSC, Banking, Railway और Police भर्ती के लिए सटीक उम्र और कैटेगरी छूट (Age Relaxation) जांचने का मुफ़्त ऑनलाइन कैलकुलेटर।" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; }
+    button { width: 100%; padding: 14px; margin-top: 18px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    .result-box { display: none; margin-top: 20px; padding: 18px; background: var(--bg); border-radius: 10px; border: 1px solid var(--accent); }
+    .age-big { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .badge { display: inline-block; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 14px; margin-top: 8px; }
+    .eligible { background: rgba(34, 197, 94, 0.15); color: var(--success); border: 1px solid var(--success); }
+    .not-eligible { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+  </style>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="brand">⚡ AllTypeSmartTool</a>
-    <div class="header-actions">
-      <span id="accessBadge" class="badge hidden">PRO UNLOCKED</span>
-      <button class="btn btn-ghost" data-action="open-admin">Admin</button>
-    </div>
-  </header>
+  <div class="container">
+    <header>
+      <a href="index.html">← AllTypeSmartTool.com</a>
+      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
+    </header>
 
-  <main class="container">
     <div class="card">
       <h1>Govt Exam Age Calculator</h1>
-      <p class="subtitle">Calculate exact age on exam cutoff date with category relaxation check.</p>
-      
-    <div class="grid-2">
-      <div>
-        <label>Date of Birth (DOB)</label>
-        <input type="date" id="dobInput" value="1999-08-01" />
-      </div>
-      <div>
-        <label>Exam Cutoff Date</label>
-        <input type="date" id="cutoffInput" value="2026-08-01" />
-      </div>
-    </div>
-    <div class="grid-2">
-      <div>
-        <label>Exam Age Limit (Max Years)</label>
-        <input type="number" id="maxAgeInput" value="30" />
-      </div>
-      <div>
-        <label>Category Relaxation</label>
-        <select id="catRelax">
-          <option value="0">General / EWS (+0 Years)</option>
-          <option value="3">OBC (+3 Years)</option>
-          <option value="5">SC / ST (+5 Years)</option>
-          <option value="10">PwBD (+10 Years)</option>
-        </select>
-      </div>
-    </div>
-    <button class="btn btn-primary" style="width:100%;" id="calcAgeBtn">Calculate Exact Age</button>
-    <div id="ageResult" class="result-box hidden">
-      <div class="grid-3">
-        <div><div class="stat-val" id="resYears">0</div><div class="stat-lbl">Years</div></div>
-        <div><div class="stat-val" id="resMonths">0</div><div class="stat-lbl">Months</div></div>
-        <div><div class="stat-val" id="resDays">0</div><div class="stat-lbl">Days</div></div>
-      </div>
-      <p id="eligMsg" style="margin:14px 0 0;font-weight:700;"></p>
-    </div>
-    
-    </div>
-  </main>
+      <p class="sub">सरकारी परीक्षाओं (UPSC, SSC, Railway, Police, Banking) के लिए अपनी सटीक आयु और पात्रता जांचें।</p>
 
-  <!-- Direct Paywall Modal (No Free Trial) -->
-  <div id="paywallModal" class="overlay">
-    <div class="modal">
-      <span class="badge">PREMIUM SMART TOOL</span>
-      <h2 style="margin:10px 0 6px;">Unlock Govt Exam Age Calculator</h2>
-      <p style="color:var(--muted);font-size:0.9rem;margin:0;">Select a plan below to pay via UPI and unlock instant access.</p>
-
-      <div class="plan-grid">
-        <div class="plan-card active" data-action="select-plan" data-amount="3" data-days="1">
-          <div class="plan-price">₹3</div>
-          <div class="plan-dur">1 Day Pass</div>
-        </div>
-        <div class="plan-card" data-action="select-plan" data-amount="80" data-days="30">
-          <div class="plan-price">₹80</div>
-          <div class="plan-dur">1 Month</div>
-        </div>
-        <div class="plan-card" data-action="select-plan" data-amount="750" data-days="365">
-          <div class="plan-price">₹750</div>
-          <div class="plan-dur">1 Year Pro</div>
-        </div>
-      </div>
-
-      <div style="background:var(--card2);padding:14px;border-radius:14px;border:1px solid var(--border);">
-        <div style="font-weight:700;font-size:0.95rem;">Pay to: <span id="displayPayeeName" style="color:var(--accent);">Dk Raj</span></div>
-        <div style="font-size:0.84rem;color:var(--muted);">UPI ID: <strong id="displayUpiId" style="color:#fff;">dkraj7146@okaxis</strong></div>
-        <div class="qr-box">
-          <img id="upiQrImg" src="" alt="UPI QR Code" width="180" height="180" style="display:block;" />
+      <div class="grid">
+        <div>
+          <label>जन्म तिथि (Date of Birth)</label>
+          <input type="date" id="dob" />
         </div>
         <div>
-          <a id="upiDirectLink" href="#" class="btn btn-primary" style="display:inline-block;text-decoration:none;width:100%;">Pay ₹3 via UPI App</a>
+          <label>कट-ऑफ तारीख (Cut-off Date)</label>
+          <input type="date" id="cutoff" />
+        </div>
+        <div>
+          <label>अधिकतम आयु सीमा (वर्षों में)</label>
+          <input type="number" id="maxAge" value="28" min="15" max="65" />
+        </div>
+        <div>
+          <label>कैटेगरी छूट (Age Relaxation)</label>
+          <select id="relaxation">
+            <option value="0">General / EWS (0 वर्ष छूट)</option>
+            <option value="3">OBC (3 वर्ष छूट)</option>
+            <option value="5">SC / ST (5 वर्ष छूट)</option>
+            <option value="10">PwBD / Divyang (10 वर्ष छूट)</option>
+          </select>
         </div>
       </div>
 
-      <div style="margin-top:16px;text-align:left;">
-        <label for="utrInput">Enter 12-Digit UPI Reference / UTR Number</label>
-        <input type="text" id="utrInput" placeholder="e.g. 432198765432" maxlength="20" />
-        <button class="btn btn-success" style="width:100%;" data-action="verify-utr">Verify Payment & Unlock</button>
-      </div>
+      <button onclick="calculateAge()">Calculate Exact Age</button>
 
-      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
-        <a href="index.html" style="color:var(--muted);font-size:0.84rem;text-decoration:none;">← Back to Tools</a>
-        <button class="btn btn-ghost" data-action="open-admin">Admin Access</button>
+      <div class="result-box" id="resultBox">
+        <div class="age-big" id="exactAgeText"></div>
+        <div id="totalDaysText" style="color: var(--muted); font-size: 14px;"></div>
+        <div id="eligibilityBadge"></div>
       </div>
     </div>
-  </div>
 
-  <!-- Master Admin Modal -->
-  <div id="adminModal" class="overlay hidden">
-    <div class="modal" style="text-align:left;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h2 style="margin:0;font-size:1.25rem;">Master Admin Panel</h2>
-        <button class="btn btn-ghost" data-action="close-admin">✕</button>
-      </div>
+    <!-- AdSense & SEO Content Section Start -->
+    <div class="card" style="line-height: 1.7;">
+      <h2 style="color: var(--accent); margin-top: 0;">Govt Exam Age Calculator कैसे काम करता है?</h2>
+      <p style="color: var(--muted);">यह मुफ़्त ऑनलाइन <strong>Government Exam Age Calculator</strong> खास तौर पर UPSC, SSC, Banking, Railway, Police और अन्य सरकारी भर्तियों की तैयारी करने वाले उम्मीदवारों के लिए बनाया गया है। इसकी मदद से आप किसी भी भर्ती की कट-ऑफ तारीख (Cut-off Date) के अनुसार अपनी सटीक उम्र (साल, महीने और दिन) और श्रेणी के अनुसार मिलने वाली आयु छूट (Age Relaxation) की तुरंत जांच कर सकते हैं।</p>
 
-      <div id="adminLoginBox">
-        <label for="adminPassInput">Admin Password</label>
-        <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
-        <button class="btn btn-primary" style="width:100%;" data-action="admin-login">Login to Admin</button>
-      </div>
+      <h3 style="margin-top: 20px;">इस टूल का उपयोग कैसे करें?</h3>
+      <ol style="color: var(--muted); padding-left: 20px;">
+        <li><strong>जन्म तिथि (Date of Birth) चुनें:</strong> अपनी 10वीं की मार्कशीट के अनुसार अपनी सही जन्म तिथि दर्ज करें।</li>
+        <li><strong>कट-ऑफ तारीख (Cut-off Date) डालें:</strong> भर्ती नोटिफिकेशन में दी गई आयु गणना की अंतिम तिथि चुनें।</li>
+        <li><strong>अधिकतम आयु और छूट भरें:</strong> सामान्य वर्ग की अधिकतम आयु सीमा और अपनी कैटेगरी (OBC/SC/ST आदि) चुनें।</li>
+        <li><strong>Calculate पर क्लिक करें:</strong> बटन दबाते ही आपको अपनी सटीक उम्र और पात्रता (Eligibility) का परिणाम मिल जाएगा।</li>
+      </ol>
 
-      <div id="adminControlsBox" class="hidden">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-          <button class="btn btn-success" data-action="admin-unlock">Unlock Tool for Me</button>
-          <button class="btn btn-danger" data-action="admin-lock">Lock Tool (Test Paywall)</button>
-        </div>
+      <h3 style="margin-top: 20px;">मुख्य विशेषताएं</h3>
+      <ul style="color: var(--muted); padding-left: 20px;">
+        <li><strong>सटीक गणना:</strong> लीप ईयर (Leap Year) और महीनों के दिनों का ध्यान रखते हुए 100% सही परिणाम।</li>
+        <li><strong>Category Age Relaxation सपोर्ट:</strong> सरकारी नियमों के अनुसार आयु सीमा में छूट जोड़कर पात्रता जांचने की सुविधा।</li>
+        <li><strong>पूरी तरह सुरक्षित और मुफ़्त:</strong> आपकी जन्म तिथि या कोई भी जानकारी किसी सर्वर पर सेव नहीं होती।</li>
+      </ul>
 
-        <label for="cfgName">Payee Name</label>
-        <input type="text" id="cfgName" value="Dk Raj" />
+      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
+      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: सरकारी परीक्षाओं के लिए उम्र की गणना किस तारीख से की जाती है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: हर भर्ती बोर्ड अपने आधिकारिक नोटिफिकेशन में एक निश्चित तारीख (जैसे 1 जनवरी या 1 अगस्त) तय करता है, जिसे Cut-off Date कहा जाता है।</span></p>
 
-        <label for="cfgUpi">UPI ID</label>
-        <input type="text" id="cfgUpi" value="dkraj7146@okaxis" />
-
-        <label for="cfgApprovalMode">UTR Verification Mode</label>
-        <select id="cfgApprovalMode">
-          <option value="auto">Auto-Approve Valid 12-Digit UTR</option>
-          <option value="manual">Manual Admin Approval Only</option>
-        </select>
-
-        <button class="btn btn-primary" style="width:100%;margin-bottom:14px;" data-action="save-admin-cfg">Save Settings</button>
-
-        <div style="background:var(--card2);padding:12px;border-radius:10px;border:1px solid var(--border);font-size:0.84rem;">
-          <strong>Recent UTR Submissions:</strong>
-          <div id="utrLogList" style="margin-top:8px;color:var(--muted);">No submissions yet.</div>
-        </div>
-      </div>
+      <p style="margin-bottom: 0;"><strong>प्रश्न 2: क्या यह कैलकुलेटर सभी राज्यों की पुलिस और क्लर्क भर्तियों के लिए सही है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: जी हाँ, आप किसी भी केंद्र या राज्य सरकार की परीक्षा के लिए नोटिफिकेशन की तारीख और आयु सीमा डालकर अपनी पात्रता जांच सकते हैं।</span></p>
     </div>
+    <!-- AdSense & SEO Content Section End -->
   </div>
 
   <script>
-    (function() {
-      const TOOL_KEY = "atst_access_age-calculator";
-      const CFG_KEY = "atst_master_cfg_v2";
-      const UTR_KEY = "atst_utr_logs_v2";
-      const ADMIN_PASS = "8650634257";
+    document.getElementById("cutoff").valueAsDate = new Date();
 
-      let selectedAmount = 3;
-      let selectedDays = 1;
+    function calculateAge() {
+      const dobVal = document.getElementById("dob").value;
+      const cutoffVal = document.getElementById("cutoff").value;
+      const maxAge = parseInt(document.getElementById("maxAge").value) || 28;
+      const relax = parseInt(document.getElementById("relaxation").value) || 0;
 
-      function getConfig() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(CFG_KEY));
-          if (saved && saved.upi) return saved;
-        } catch (e) {}
-        return { name: "Dk Raj", upi: "dkraj7146@okaxis", mode: "auto" };
+      if (!dobVal || !cutoffVal) {
+        alert("कृपया जन्म तिथि और कट-ऑफ तारीख दोनों चुनें।");
+        return;
       }
 
-      function saveConfig(cfg) {
-        localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+      const dob = new Date(dobVal);
+      const cutoff = new Date(cutoffVal);
+
+      if (dob > cutoff) {
+        alert("जन्म तिथि कट-ऑफ तारीख से पहले की होनी चाहिए।");
+        return;
       }
 
-      function updatePaymentUI() {
-        const cfg = getConfig();
-        document.getElementById("displayPayeeName").textContent = cfg.name;
-        document.getElementById("displayUpiId").textContent = cfg.upi;
-        const upiUrl = `upi://pay?pa=${encodeURIComponent(cfg.upi)}&pn=${encodeURIComponent(cfg.name)}&am=${selectedAmount}&cu=INR`;
-        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
-        document.getElementById("upiQrImg").src = qrSrc;
-        const directBtn = document.getElementById("upiDirectLink");
-        directBtn.href = upiUrl;
-        directBtn.textContent = `Pay ₹${selectedAmount} via UPI App`;
+      let years = cutoff.getFullYear() - dob.getFullYear();
+      let months = cutoff.getMonth() - dob.getMonth();
+      let days = cutoff.getDate() - dob.getDate();
+
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(cutoff.getFullYear(), cutoff.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
       }
 
-      function checkAccess() {
-        const raw = localStorage.getItem(TOOL_KEY);
-        if (!raw) {
-          document.getElementById("paywallModal").classList.remove("hidden");
-          document.getElementById("accessBadge").classList.add("hidden");
-          return false;
-        }
-        try {
-          const data = JSON.parse(raw);
-          if (data.admin || (data.expires && Date.now() < data.expires)) {
-            document.getElementById("paywallModal").classList.add("hidden");
-            document.getElementById("accessBadge").classList.remove("hidden");
-            return true;
-          }
-        } catch (e) {}
-        localStorage.removeItem(TOOL_KEY);
-        document.getElementById("paywallModal").classList.remove("hidden");
-        document.getElementById("accessBadge").classList.add("hidden");
-        return false;
+      const diffTime = Math.abs(cutoff - dob);
+      const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      const allowedLimit = maxAge + relax;
+
+      document.getElementById("exactAgeText").innerText = `सटीक आयु: ${years} वर्ष, ${months} महीने, ${days} दिन`;
+      document.getElementById("totalDaysText").innerText = `कुल दिन: ${totalDays.toLocaleString()} दिन | आपकी अधिकतम आयु सीमा: ${allowedLimit} वर्ष`;
+
+      const badge = document.getElementById("eligibilityBadge");
+      if (years < allowedLimit || (years === allowedLimit && months === 0 && days === 0)) {
+        badge.innerHTML = `<span class="badge eligible">✔ आप इस भर्ती के लिए पात्र (Eligible) हैं</span>`;
+      } else {
+        badge.innerHTML = `<span class="badge not-eligible">✘ आपकी आयु अधिकतम सीमा (${allowedLimit} वर्ष) से अधिक है</span>`;
       }
 
-      function renderUtrLogs() {
-        const listEl = document.getElementById("utrLogList");
-        let logs = [];
-        try { logs = JSON.parse(localStorage.getItem(UTR_KEY)) || []; } catch (e) {}
-        if (!logs.length) {
-          listEl.innerHTML = "No submissions yet.";
-          return;
-        }
-        listEl.innerHTML = logs.slice(-5).reverse().map(item =>
-          `<div style="padding:6px 0;border-bottom:1px solid var(--border);">
-            UTR: <b>${item.utr}</b> • ₹${item.amount} (${item.tool}) - <span style="color:var(--success);">${item.status}</span>
-          </div>`
-        ).join("");
-      }
-
-      document.addEventListener("click", function(e) {
-        const target = e.target.closest("[data-action]");
-        if (!target) return;
-        const action = target.getAttribute("data-action");
-
-        if (action === "select-plan") {
-          document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("active"));
-          target.classList.add("active");
-          selectedAmount = parseInt(target.getAttribute("data-amount"), 10);
-          selectedDays = parseInt(target.getAttribute("data-days"), 10);
-          updatePaymentUI();
-        }
-
-        if (action === "verify-utr") {
-          const utr = document.getElementById("utrInput").value.trim();
-          if (!/^\d{12}$/.test(utr)) {
-            alert("Please enter a valid 12-digit numeric UTR / Reference number.");
-            return;
-          }
-          const cfg = getConfig();
-          let logs = [];
-          try { logs = JSON.parse(localStorage.getItem(UTR_KEY)) || []; } catch (err) {}
-          if (logs.some(x => x.utr === utr)) {
-            alert("This UTR has already been used.");
-            return;
-          }
-          const status = cfg.mode === "auto" ? "Approved" : "Pending Admin Approval";
-          logs.push({ utr, amount: selectedAmount, tool: "age-calculator.html", status, time: Date.now() });
-          localStorage.setItem(UTR_KEY, JSON.stringify(logs));
-
-          if (cfg.mode === "auto") {
-            const expires = Date.now() + selectedDays * 24 * 60 * 60 * 1000;
-            localStorage.setItem(TOOL_KEY, JSON.stringify({ expires, utr }));
-            alert("Payment Verified! Tool unlocked for " + selectedDays + " day(s).");
-            checkAccess();
-          } else {
-            alert("UTR submitted! Please wait for Admin verification.");
-          }
-        }
-
-        if (action === "open-admin") {
-          document.getElementById("adminModal").classList.remove("hidden");
-        }
-
-        if (action === "close-admin") {
-          document.getElementById("adminModal").classList.add("hidden");
-        }
-
-        if (action === "admin-login") {
-          const pass = document.getElementById("adminPassInput").value.trim();
-          if (pass === ADMIN_PASS) {
-            document.getElementById("adminLoginBox").classList.add("hidden");
-            document.getElementById("adminControlsBox").classList.remove("hidden");
-            const cfg = getConfig();
-            document.getElementById("cfgName").value = cfg.name;
-            document.getElementById("cfgUpi").value = cfg.upi;
-            document.getElementById("cfgApprovalMode").value = cfg.mode;
-            renderUtrLogs();
-          } else {
-            alert("Incorrect Admin Password!");
-          }
-        }
-
-        if (action === "admin-unlock") {
-          localStorage.setItem(TOOL_KEY, JSON.stringify({ admin: true }));
-          checkAccess();
-          document.getElementById("adminModal").classList.add("hidden");
-          alert("Tool Unlocked for Admin!");
-        }
-
-        if (action === "admin-lock") {
-          localStorage.removeItem(TOOL_KEY);
-          checkAccess();
-          document.getElementById("adminModal").classList.add("hidden");
-          alert("Tool Locked! Paywall is now active.");
-        }
-
-        if (action === "save-admin-cfg") {
-          const name = document.getElementById("cfgName").value.trim() || "Dk Raj";
-          const upi = document.getElementById("cfgUpi").value.trim() || "dkraj7146@okaxis";
-          const mode = document.getElementById("cfgApprovalMode").value;
-          saveConfig({ name, upi, mode });
-          updatePaymentUI();
-          alert("Admin Settings Saved!");
-        }
-      });
-
-      updatePaymentUI();
-      // checkAccess();
-    })();
+      document.getElementById("resultBox").style.display = "block";
+    }
   </script>
-  
-    <script>
-      document.getElementById("calcAgeBtn").addEventListener("click", function() {
-        const dob = new Date(document.getElementById("dobInput").value);
-        const cut = new Date(document.getElementById("cutoffInput").value);
-        if (isNaN(dob) || isNaN(cut) || dob > cut) {
-          alert("Please select valid DOB and Cutoff dates.");
-          return;
-        }
-        let years = cut.getFullYear() - dob.getFullYear();
-        let months = cut.getMonth() - dob.getMonth();
-        let days = cut.getDate() - dob.getDate();
-        if (days < 0) {
-          months--;
-          const prevMonth = new Date(cut.getFullYear(), cut.getMonth(), 0);
-          days += prevMonth.getDate();
-        }
-        if (months < 0) {
-          years--;
-          months += 12;
-        }
-        document.getElementById("resYears").textContent = years;
-        document.getElementById("resMonths").textContent = months;
-        document.getElementById("resDays").textContent = days;
-
-        const maxAge = parseInt(document.getElementById("maxAgeInput").value || "30", 10);
-        const relax = parseInt(document.getElementById("catRelax").value || "0", 10);
-        const allowed = maxAge + relax;
-        const elig = years < allowed || (years === allowed && months === 0 && days === 0);
-        const msgEl = document.getElementById("eligMsg");
-        msgEl.textContent = elig
-          ? `✅ Eligible! Allowed limit with relaxation: ${allowed} Years.`
-          : `❌ Over Age! Allowed limit with relaxation: ${allowed} Years.`;
-        msgEl.style.color = elig ? "var(--success)" : "var(--danger)";
-        document.getElementById("ageResult").classList.remove("hidden");
-      });
-    </script>
-    <!-- AdSense & SEO Content Section Start -->
-<section class="container" style="margin-top: 24px; margin-bottom: 40px;">
-  <div class="card" style="line-height: 1.7; color: var(--text);">
-    <h2 style="color: var(--accent); margin-top: 0;">Govt Exam Age Calculator कैसे काम करता है?</h2>
-    <p style="color: var(--muted);">यह ऑनलाइन <strong>Government Exam Age Calculator</strong> खास तौर पर UPSC, SSC, Banking, Railway, Police और अन्य सरकारी भर्तियों की तैयारी करने वाले उम्मीदवारों के लिए बनाया गया है। इसकी मदद से आप किसी भी भर्ती की कट-ऑफ तारीख (Cut-off Date) के अनुसार अपनी सटीक उम्र (साल, महीने और दिन) और श्रेणी के अनुसार मिलने वाली आयु छूट (Age Relaxation) की तुरंत जांच कर सकते हैं।</p>
-
-    <h3 style="color: var(--text); margin-top: 20px;">इस टूल का उपयोग कैसे करें?</h3>
-    <ol style="color: var(--muted); padding-left: 20px;">
-      <li><strong>जन्म तिथि (Date of Birth) चुनें:</strong> अपनी 10वीं की मार्कशीट के अनुसार अपनी सही जन्म तिथि दर्ज करें।</li>
-      <li><strong>कट-ऑफ तारीख (Cut-off Date) डालें:</strong> भर्ती नोटिफिकेशन में दी गई आयु गणना की अंतिम तिथि चुनें।</li>
-      <li><strong>अधिकतम आयु और छूट भरें:</strong> सामान्य वर्ग की अधिकतम आयु सीमा और अपनी कैटेगरी (OBC/SC/ST आदि) के अनुसार मिलने वाली छूट दर्ज करें।</li>
-      <li><strong>Calculate पर क्लिक करें:</strong> बटन दबाते ही आपको अपनी सटीक उम्र और पात्रता (Eligibility) का परिणाम मिल जाएगा।</li>
-    </ol>
-
-    <h3 style="color: var(--text); margin-top: 20px;">मुख्य विशेषताएं</h3>
-    <ul style="color: var(--muted); padding-left: 20px;">
-      <li><strong>सटीक गणना:</strong> लीप ईयर (Leap Year) और महीनों के दिनों का ध्यान रखते हुए 100% सही परिणाम।</li>
-      <li><strong>Category Age Relaxation सपोर्ट:</strong> सरकारी नियमों के अनुसार आयु सीमा में छूट जोड़कर पात्रता जांचने की सुविधा।</li>
-      <li><strong>पूरी तरह सुरक्षित:</strong> आपकी जन्म तिथि या कोई भी जानकारी किसी सर्वर पर सेव नहीं होती।</li>
-    </ul>
-
-    <h3 style="color: var(--text); margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-    <p style="margin-bottom: 12px;"><strong>प्रश्न 1: सरकारी परीक्षाओं के लिए उम्र की गणना किस तारीख से की जाती है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: हर भर्ती बोर्ड अपने आधिकारिक नोटिफिकेशन में एक निश्चित तारीख (जैसे 1 जनवरी या 1 अगस्त) तय करता है, जिसे Cut-off Date कहा जाता है।</span></p>
-
-    <p style="margin-bottom: 0;"><strong>प्रश्न 2: क्या यह कैलकुलेटर सभी राज्यों की पुलिस और क्लर्क भर्तियों के लिए सही है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: जी हाँ, आप किसी भी केंद्र या राज्य सरकार की परीक्षा के लिए नोटिफिकेशन की तारीख और आयु सीमा डालकर अपनी पात्रता जांच सकते हैं।</span></p>
-  </div>
-</section>
-<!-- AdSense & SEO Content Section End -->
-  
 </body>
 </html>
