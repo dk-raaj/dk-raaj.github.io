@@ -658,5 +658,16 @@
       });
     });
   </script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("a, .tool-card, .card").forEach(function (card) {
+      const text = card.innerText || "";
+      if (!text.includes("GST Billing") && !text.includes("Inventory")) {
+        card.innerHTML = card.innerHTML.replace(/₹3\/Day\s*•\s*₹80\/Mo/gi, "Free Tool");
+      }
+    });
+  });
+  </script>
+  
 </body>
 </html>
