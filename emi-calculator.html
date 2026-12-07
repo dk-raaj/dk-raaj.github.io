@@ -1,397 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loan EMI & SIP Calculator - AllTypeSmartTool</title>
-<style>
-  :root {
-    --primary: #4f46e5;
-    --primary-dark: #4338ca;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --success: #16a34a;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); }
-  header {
-    background: var(--card); border-bottom: 1px solid var(--border);
-    padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
-    position: sticky; top: 0; z-index: 50;
-  }
-  .brand { font-weight: 800; font-size: 18px; color: var(--primary); text-decoration: none; }
-  .hdr-actions { display: flex; gap: 8px; align-items: center; }
-  .btn {
-    border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600;
-    cursor: pointer; font-size: 14px; transition: 0.2s;
-  }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-dark); }
-  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-  .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
-  .container { max-width: 780px; margin: 24px auto; padding: 0 16px; }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 20px;
-  }
-  h1 { font-size: 22px; margin: 6px 0; }
-  .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-  .badge {
-    display: inline-block; background: #eef2ff; color: var(--primary);
-    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  }
-  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
-  input, select, textarea {
-    width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
-    font-size: 15px; background: #fff;
-  }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-  .result-box {
-    background: #f1f5f9; border-radius: 12px; padding: 16px; margin-top: 16px;
-    border-left: 4px solid var(--primary);
-  }
-  /* Paywall Overlay */
-  .overlay {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.82); backdrop-filter: blur(6px);
-    display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px;
-  }
-  .modal {
-    background: #fff; border-radius: 20px; max-width: 440px; width: 100%;
-    padding: 24px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-  }
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-  .plan-card {
-    border: 2px solid var(--border); border-radius: 12px; padding: 12px 8px;
-    text-align: center; cursor: pointer;
-  }
-  .plan-card.active { border-color: var(--primary); background: #eef2ff; }
-  .plan-price { font-size: 18px; font-weight: 800; color: var(--primary); }
-  .plan-dur { font-size: 12px; color: var(--muted); }
-  .qr-box {
-    text-align: center; background: #f8fafc; border: 1px dashed #cbd5e1;
-    border-radius: 14px; padding: 14px; margin: 12px 0;
-  }
-  .qr-box img { width: 190px; height: 190px; border-radius: 10px; background: #fff; padding: 6px; }
-  .hidden { display: none !important; }
-  .status-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan EMI Calculator - AllTypeSmartTool.com</title>
+  <meta name="description" content="Home Loan, Car Loan और Personal Loan की मासिक किस्त (Monthly EMI) और कुल ब्याज निकालने का मुफ़्त ऑनलाइन कैलकुलेटर।" />
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #22c55e; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; }
+    button { width: 100%; padding: 14px; margin-top: 16px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
+    .result-box { display: none; margin-top: 18px; padding: 16px; background: var(--bg); border-radius: 10px; border: 1px solid var(--accent); }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+    .stat { background: var(--card); padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+  </style>
 </head>
 <body>
-<header>
-  <a href="index.html" class="brand">AllTypeSmartTool</a>
-  <div class="hdr-actions">
-    <span id="subStatus" class="status-pill hidden">Active</span>
-    <button class="btn btn-outline btn-sm" data-action="openAdmin">Admin</button>
-    <a href="index.html" class="btn btn-outline btn-sm">Home</a>
+  <div class="container">
+    <header>
+      <a href="index.html">← AllTypeSmartTool.com</a>
+      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
+    </header>
+
+    <div class="card">
+      <h1>Online Loan EMI Calculator</h1>
+      <p class="sub">होम लोन, कार लोन या पर्सनल लोन की मासिक EMI, कुल ब्याज और कुल भुगतान की तुरंत गणना करें।</p>
+
+      <div class="grid">
+        <div>
+          <label>लोन की राशि (Loan Amount ₹)</label>
+          <input type="number" id="amount" placeholder="उदा. 500000" value="500000" />
+        </div>
+        <div>
+          <label>ब्याज दर (% प्रति वर्ष)</label>
+          <input type="number" id="rate" step="0.1" placeholder="उदा. 8.5" value="8.5" />
+        </div>
+        <div>
+          <label>लोन की अवधि (Tenure)</label>
+          <input type="number" id="tenure" placeholder="उदा. 5" value="5" />
+        </div>
+        <div>
+          <label>अवधि का प्रकार</label>
+          <select id="tenureType">
+            <option value="years">साल (Years)</option>
+            <option value="months">महीने (Months)</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="calculateEMI()">Calculate Monthly EMI</button>
+
+      <div class="result-box" id="resultBox">
+        <div style="font-size: 22px; font-weight: 700; color: var(--accent);" id="emiText"></div>
+        <div class="stat-grid">
+          <div class="stat"><div style="font-size:12px;color:var(--muted);">मूलधन (Principal)</div><div id="prinText" style="font-weight:700;margin-top:4px;"></div></div>
+          <div class="stat"><div style="font-size:12px;color:var(--muted);">कुल ब्याज (Total Interest)</div><div id="intText" style="font-weight:700;color:#fbbf24;margin-top:4px;"></div></div>
+          <div class="stat"><div style="font-size:12px;color:var(--muted);">कुल भुगतान (Total Payable)</div><div id="totText" style="font-weight:700;color:var(--success);margin-top:4px;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AdSense & SEO Content Section Start -->
+    <div class="card" style="line-height: 1.7;">
+      <h2 style="color: var(--accent); margin-top: 0;">Online Loan EMI Calculator कैसे काम करता है?</h2>
+      <p style="color: var(--muted);">यह <strong>Loan EMI Calculator</strong> आपको होम लोन (Home Loan), कार लोन (Car Loan), या पर्सनल लोन (Personal Loan) लेने से पहले अपनी मासिक किस्त (Monthly EMI) और कुल ब्याज (Total Interest) का सही अनुमान लगाने में मदद करता है।</p>
+
+      <h3 style="margin-top: 20px;">EMI कैलकुलेट करने के स्टेप्स</h3>
+      <ol style="color: var(--muted); padding-left: 20px;">
+        <li><strong>लोन की राशि भरें:</strong> आप बैंक से जितना लोन लेना चाहते हैं, वह राशि दर्ज करें।</li>
+        <li><strong>ब्याज दर (%):</strong> बैंक द्वारा दी जा रही वार्षिक ब्याज दर लिखें।</li>
+        <li><strong>लोन की अवधि:</strong> जितने सालों या महीनों के लिए लोन लेना है, वह समय चुनें।</li>
+        <li><strong>रिज़ल्ट देखें:</strong> तुरंत अपनी मासिक EMI, कुल देय ब्याज और कुल भुगतान राशि देखें।</li>
+      </ol>
+
+      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
+      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: EMI का पूरा नाम क्या है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: EMI का पूरा नाम Equated Monthly Installment (समान मासिक किस्त) है।</span></p>
+
+      <p style="margin-bottom: 0;"><strong>प्रश्न 2: लोन की अवधि बढ़ाने से EMI पर क्या असर पड़ता है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: लोन की अवधि बढ़ाने से मासिक EMI कम हो जाती है, लेकिन कुल मिलाकर ज़्यादा ब्याज चुकाना पड़ता है।</span></p>
+    </div>
+    <!-- AdSense & SEO Content Section End -->
   </div>
-</header>
 
-<div class="container">
-  <div class="card">
-    <span class="badge">Finance & Loans</span>
-    <h1>Loan EMI & SIP Calculator</h1>
-    <p class="sub">Calculate monthly loan EMI, total interest, and SIP investment returns.</p>
-    
-    <div class="grid-2">
-      <div>
-        <label>Loan Amount (₹)</label>
-        <input type="number" id="loanAmt" value="500000" />
-      </div>
-      <div>
-        <label>Annual Interest Rate (%)</label>
-        <input type="number" id="loanRate" step="0.1" value="8.5" />
-      </div>
-    </div>
-    <label>Tenure (Years)</label>
-    <input type="number" id="loanYears" value="5" />
-    <button class="btn btn-primary" style="margin-top:14px;width:100%;" onclick="calcEmi()">Calculate EMI</button>
-    <div id="emiRes" class="result-box"></div>
-    
-  </div>
-</div>
+  <script>
+    function calculateEMI() {
+      const P = parseFloat(document.getElementById("amount").value);
+      const annualRate = parseFloat(document.getElementById("rate").value);
+      let N = parseFloat(document.getElementById("tenure").value);
+      const type = document.getElementById("tenureType").value;
 
-<!-- DIRECT PAYWALL (NO FREE TRIAL) -->
-<div id="paywallModal" class="overlay">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span class="badge">Premium Tool Access</span>
-      <button class="btn btn-outline btn-sm" data-action="openAdmin">Admin</button>
-    </div>
-    <h2 style="margin:10px 0 4px;font-size:20px;">Unlock Loan EMI & SIP Calculator</h2>
-    <p style="margin:0;color:var(--muted);font-size:13px;">Select a plan & pay via UPI to unlock immediately.</p>
-
-    <div class="plans">
-      <div class="plan-card active" data-action="selectPlan" data-amount="3" data-days="1" data-label="1 Day">
-        <div class="plan-price">₹3</div>
-        <div class="plan-dur">1 Day</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amount="80" data-days="30" data-label="1 Month">
-        <div class="plan-price">₹80</div>
-        <div class="plan-dur">1 Month</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amount="750" data-days="365" data-label="1 Year">
-        <div class="plan-price">₹750</div>
-        <div class="plan-dur">1 Year</div>
-      </div>
-    </div>
-
-    <div class="qr-box">
-      <div style="font-weight:700;font-size:14px;margin-bottom:4px;" id="payeeDisplay">Dk Raj</div>
-      <img id="upiQrImg" alt="UPI QR Code" />
-      <div style="font-size:12px;color:var(--muted);margin-top:6px;">UPI ID: <strong id="upiIdDisplay">dkraj7146@okaxis</strong></div>
-      <div style="font-size:13px;font-weight:700;color:var(--primary);margin-top:4px;" id="payAmountText">Pay ₹3 for 1 Day</div>
-      <a id="upiDeepLink" href="#" class="btn btn-primary btn-sm" style="display:inline-block;margin-top:8px;text-decoration:none;">Pay via UPI App</a>
-    </div>
-
-    <label>Enter 12-Digit UPI UTR / Reference Number</label>
-    <input type="text" id="utrInput" maxlength="16" placeholder="e.g. 432987654321" />
-    <button class="btn btn-primary" style="width:100%;margin-top:10px;" data-action="submitUtr">Verify Payment & Unlock</button>
-    <p id="payMsg" style="font-size:13px;margin:8px 0 0;font-weight:600;"></p>
-  </div>
-</div>
-
-<!-- MASTER ADMIN MODAL -->
-<div id="adminModal" class="overlay hidden">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;">Master Admin Panel</h3>
-      <button class="btn btn-outline btn-sm" data-action="closeAdmin">Close</button>
-    </div>
-
-    <div id="adminLoginBox">
-      <label>Admin Password</label>
-      <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
-      <button class="btn btn-primary" style="width:100%;margin-top:10px;" data-action="loginAdmin">Login</button>
-      <p id="adminLoginMsg" style="color:#dc2626;font-size:13px;margin-top:6px;"></p>
-    </div>
-
-    <div id="adminControlsBox" class="hidden">
-      <label>Payee Name</label>
-      <input type="text" id="admPayee" />
-      <label>UPI ID</label>
-      <input type="text" id="admUpi" />
-      <label>UTR Approval Mode</label>
-      <select id="admMode">
-        <option value="auto">Auto Approve (12-digit UTR)</option>
-        <option value="manual">Manual Pending Queue</option>
-      </select>
-      <div class="grid-2" style="margin-top:12px;">
-        <button class="btn btn-primary btn-sm" data-action="saveAdmin">Save Settings</button>
-        <button class="btn btn-outline btn-sm" data-action="adminUnlock">Unlock Self (1 Yr)</button>
-      </div>
-      <button class="btn btn-outline btn-sm" style="width:100%;margin-top:8px;color:#dc2626;" data-action="adminLock">Lock Tool (Test Paywall)</button>
-      <div id="pendingList" style="margin-top:12px;font-size:13px;"></div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  const TOOL_KEY = "atst_sub_emi-calculator";
-  const CFG_KEY = "atst_global_admin_cfg";
-  const ADMIN_PASS = "8650634257";
-
-  const defaultCfg = {
-    payee: "Dk Raj",
-    upi: "dkraj7146@okaxis",
-    mode: "auto",
-    pending: []
-  };
-
-  function getCfg() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(CFG_KEY));
-      return Object.assign({}, defaultCfg, saved || {});
-    } catch(e) {
-      return Object.assign({}, defaultCfg);
-    }
-  }
-
-  function saveCfg(cfg) {
-    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-  }
-
-  let selectedPlan = { amount: 3, days: 1, label: "1 Day" };
-
-  function updateQr() {
-    const cfg = getCfg();
-    document.getElementById("payeeDisplay").textContent = cfg.payee;
-    document.getElementById("upiIdDisplay").textContent = cfg.upi;
-    document.getElementById("payAmountText").textContent = `Pay ₹${selectedPlan.amount} for ${selectedPlan.label}`;
-    const upiUrl = `upi://pay?pa=${encodeURIComponent(cfg.upi)}&pn=${encodeURIComponent(cfg.payee)}&am=${selectedPlan.amount}&cu=INR&tn=${encodeURIComponent("AllTypeSmartTool " + selectedPlan.label)}`;
-    document.getElementById("upiDeepLink").href = upiUrl;
-    document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
-  }
-
-  function checkSub() {
-    const raw = localStorage.getItem(TOOL_KEY);
-    if (!raw) return false;
-    try {
-      const data = JSON.parse(raw);
-      if (data.expiry && Date.now() < data.expiry) {
-        document.getElementById("paywallModal").classList.add("hidden");
-        const st = document.getElementById("subStatus");
-        st.classList.remove("hidden");
-        st.textContent = "Active (" + data.label + ")";
-        return true;
-      }
-    } catch(e) {}
-    return false;
-  }
-
-  function renderPending() {
-    const cfg = getCfg();
-    const box = document.getElementById("pendingList");
-    if (!cfg.pending || !cfg.pending.length) {
-      box.innerHTML = "<div style='color:#64748b;'>No pending UTRs.</div>";
-      return;
-    }
-    box.innerHTML = "<strong>Pending UTRs:</strong>" + cfg.pending.map((p, idx) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #e2e8f0;">
-        <span>${p.utr} (₹${p.amount})</span>
-        <button class="btn btn-primary btn-sm" data-action="approvePending" data-idx="${idx}">Approve</button>
-      </div>
-    `).join("");
-  }
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("[data-action]");
-    if (!btn) return;
-    const act = btn.getAttribute("data-action");
-
-    if (act === "selectPlan") {
-      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      selectedPlan = {
-        amount: Number(btn.getAttribute("data-amount")),
-        days: Number(btn.getAttribute("data-days")),
-        label: btn.getAttribute("data-label")
-      };
-      updateQr();
-    } else if (act === "submitUtr") {
-      const utr = document.getElementById("utrInput").value.trim();
-      const msg = document.getElementById("payMsg");
-      if (!/^\d{12}$/.test(utr)) {
-        msg.style.color = "#dc2626";
-        msg.textContent = "Please enter a valid 12-digit UTR number.";
+      if (isNaN(P) || isNaN(annualRate) || isNaN(N) || P <= 0 || N <= 0) {
+        alert("कृपया सही लोन राशि, ब्याज दर और अवधि दर्ज करें।");
         return;
       }
-      const cfg = getCfg();
-      if (cfg.mode === "auto") {
-        const expiry = Date.now() + selectedPlan.days * 86400000;
-        localStorage.setItem(TOOL_KEY, JSON.stringify({ expiry, label: selectedPlan.label, utr }));
-        msg.style.color = "#16a34a";
-        msg.textContent = "Payment verified! Unlocking tool...";
-        setTimeout(() => checkSub(), 500);
-      } else {
-        cfg.pending.push({ utr, amount: selectedPlan.amount, days: selectedPlan.days, label: selectedPlan.label });
-        saveCfg(cfg);
-        msg.style.color = "#d97706";
-        msg.textContent = "UTR submitted for Admin approval.";
-      }
-    } else if (act === "openAdmin") {
-      document.getElementById("adminModal").classList.remove("hidden");
-    } else if (act === "closeAdmin") {
-      document.getElementById("adminModal").classList.add("hidden");
-    } else if (act === "loginAdmin") {
-      const val = document.getElementById("adminPassInput").value.trim();
-      if (val === ADMIN_PASS) {
-        document.getElementById("adminLoginBox").classList.add("hidden");
-        document.getElementById("adminControlsBox").classList.remove("hidden");
-        const cfg = getCfg();
-        document.getElementById("admPayee").value = cfg.payee;
-        document.getElementById("admUpi").value = cfg.upi;
-        document.getElementById("admMode").value = cfg.mode;
-        renderPending();
-      } else {
-        document.getElementById("adminLoginMsg").textContent = "Wrong password!";
-      }
-    } else if (act === "saveAdmin") {
-      const cfg = getCfg();
-      cfg.payee = document.getElementById("admPayee").value.trim() || "Dk Raj";
-      cfg.upi = document.getElementById("admUpi").value.trim() || "dkraj7146@okaxis";
-      cfg.mode = document.getElementById("admMode").value;
-      saveCfg(cfg);
-      updateQr();
-      alert("Settings saved!");
-    } else if (act === "adminUnlock") {
-      localStorage.setItem(TOOL_KEY, JSON.stringify({ expiry: Date.now() + 365 * 86400000, label: "Admin VIP", utr: "ADMIN" }));
-      checkSub();
-      document.getElementById("adminModal").classList.add("hidden");
-    } else if (act === "adminLock") {
-      localStorage.removeItem(TOOL_KEY);
-      location.reload();
-    } else if (act === "approvePending") {
-      const idx = Number(btn.getAttribute("data-idx"));
-      const cfg = getCfg();
-      const item = cfg.pending[idx];
-      if (item) {
-        localStorage.setItem(TOOL_KEY, JSON.stringify({ expiry: Date.now() + item.days * 86400000, label: item.label, utr: item.utr }));
-        cfg.pending.splice(idx, 1);
-        saveCfg(cfg);
-        renderPending();
-        checkSub();
-      }
+
+      if (type === "years") N = N * 12;
+      const r = annualRate / 12 / 100;
+      const emi = (r === 0) ? (P / N) : (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
+      const totalPayable = emi * N;
+      const totalInterest = totalPayable - P;
+
+      document.getElementById("emiText").innerText = `मासिक EMI: ₹${emi.toFixed(2)} / माह`;
+      document.getElementById("prinText").innerText = `₹${P.toLocaleString('en-IN')}`;
+      document.getElementById("intText").innerText = `₹${totalInterest.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
+      document.getElementById("totText").innerText = `₹${totalPayable.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
+      document.getElementById("resultBox").style.display = "block";
     }
-  });
-
-  updateQr();
-  if (!checkSub()) {
-    document.getElementById("paywallModal").classList.remove("hidden");
-  }
-})();
-
-    function calcEmi() {
-      const P = parseFloat(document.getElementById('loanAmt').value) || 0;
-      const r = (parseFloat(document.getElementById('loanRate').value) || 0) / 12 / 100;
-      const n = (parseFloat(document.getElementById('loanYears').value) || 0) * 12;
-      if (P <= 0 || n <= 0) return;
-      const emi = r === 0 ? (P / n) : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-      const total = emi * n;
-      const interest = total - P;
-      document.getElementById('emiRes').innerHTML = `
-        <div style="font-size:18px;font-weight:800;color:#4f46e5;">Monthly EMI: ₹${emi.toFixed(2)}</div>
-        <div style="margin-top:6px;font-size:14px;">Principal: ₹${P.toFixed(2)} | Total Interest: ₹${interest.toFixed(2)}</div>
-        <div style="margin-top:4px;font-size:14px;font-weight:700;">Total Payable: ₹${total.toFixed(2)}</div>
-      `;
-    }
-    calcEmi();
-    
-</script>
-  <!-- AdSense & SEO Content Section Start -->
-<section class="container" style="margin-top: 24px; margin-bottom: 40px;">
-  <div class="card" style="line-height: 1.7; color: var(--text);">
-    <h2 style="color: var(--accent); margin-top: 0;">Online Loan EMI Calculator कैसे काम करता है?</h2>
-    <p style="color: var(--muted);">यह <strong>Loan EMI Calculator</strong> आपको होम लोन (Home Loan), कार लोन (Car Loan), या पर्सनल लोन (Personal Loan) लेने से पहले अपनी मासिक किस्त (Monthly EMI) और कुल ब्याज (Total Interest) का सही अनुमान लगाने में मदद करता है।</p>
-
-    <h3 style="color: var(--text); margin-top: 20px;">EMI कैलकुलेट करने के स्टेप्स</h3>
-    <ol style="color: var(--muted); padding-left: 20px;">
-      <li><strong>लोन की राशि (Loan Amount) भरें:</strong> आप बैंक से जितना लोन लेना चाहते हैं, वह राशि दर्ज करें।</li>
-      <li><strong>ब्याज दर (Interest Rate %) डालें:</strong> बैंक द्वारा दी जा रही वार्षिक ब्याज दर लिखें।</li>
-      <li><strong>लोन की अवधि (Tenure) चुनें:</strong> जितने सालों या महीनों के लिए लोन लेना है, वह समय दर्ज करें।</li>
-      <li><strong>रिज़ल्ट देखें:</strong> तुरंत अपनी मासिक EMI, कुल देय ब्याज और कुल भुगतान राशि की जानकारी प्राप्त करें।</li>
-    </ol>
-
-    <h3 style="color: var(--text); margin-top: 20px;">मुख्य विशेषताएं</h3>
-    <ul style="color: var(--muted); padding-left: 20px;">
-      <li><strong>बेहतर फाइनेंशियल प्लानिंग:</strong> लोन लेने से पहले अपने मासिक बजट के अनुसार सही किस्त और अवधि चुनने में सहायक।</li>
-      <li><strong>ब्याज और मूलधन का अलग विवरण:</strong> साफ तौर पर देखें कि आप बैंक को कितना अतिरिक्त ब्याज दे रहे हैं।</li>
-      <li><strong>100% सुरक्षित:</strong> आपकी वित्तीय जानकारी पूरी तरह आपके ब्राउज़र तक ही सीमित रहती है।</li>
-    </ul>
-
-    <h3 style="color: var(--text); margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-    <p style="margin-bottom: 12px;"><strong>प्रश्न 1: EMI का पूरा नाम क्या है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: EMI का पूरा नाम Equated Monthly Installment (समान मासिक किस्त) है, जो हर महीने एक निश्चित तारीख को लोन चुकाने के लिए दी जाती है।</span></p>
-
-    <p style="margin-bottom: 0;"><strong>प्रश्न 2: लोन की अवधि बढ़ाने से EMI पर क्या असर पड़ता है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: लोन की अवधि बढ़ाने से आपकी मासिक EMI कम हो जाती है, लेकिन कुल मिलाकर आपको ज़्यादा ब्याज चुकाना पड़ता है।</span></p>
-  </div>
-</section>
-<!-- AdSense & SEO Content Section End -->
-  
+  </script>
 </body>
 </html>
