@@ -1,490 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CGPA & Percentage Converter - AllTypeSmartTool.com</title>
-  
-<style>
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card2: #0b1120;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent2: #818cf8;
-    --success: #22c55e;
-    --danger: #ef4444;
-    --border: #334155;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
-  header {
-    background: rgba(15, 23, 42, 0.95);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); text-decoration: none; }
-  .header-actions { display: flex; gap: 8px; align-items: center; }
-  .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 0.92rem;
-    transition: 0.2s;
-  }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0f172a; }
-  .btn-success { background: var(--success); color: #052e16; }
-  .btn-danger { background: var(--danger); color: #fff; }
-  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; font-size: 0.82rem; }
-  .container { max-width: 820px; margin: 24px auto; padding: 0 16px 60px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px;
-    margin-bottom: 18px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-  }
-  h1 { margin: 0 0 8px; font-size: 1.55rem; }
-  .subtitle { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
-  label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-  input, select, textarea {
-    width: 100%;
-    background: var(--card2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 10px;
-    padding: 11px 13px;
-    font-size: 0.96rem;
-    margin-bottom: 14px;
-  }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-  .result-box {
-    background: var(--card2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-top: 14px;
-  }
-  .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
-  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
-  /* Paywall Overlay */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.94);
-    backdrop-filter: blur(8px);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    overflow-y: auto;
-  }
-  .modal {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    max-width: 480px;
-    width: 100%;
-    padding: 24px;
-    text-align: center;
-  }
-  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
-  .plan-card {
-    background: var(--card2);
-    border: 2px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 8px;
-    cursor: pointer;
-  }
-  .plan-card.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
-  .plan-price { font-size: 1.35rem; font-weight: 800; color: var(--text); }
-  .plan-dur { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-  .qr-box {
-    background: #fff;
-    padding: 14px;
-    border-radius: 14px;
-    display: inline-block;
-    margin: 12px 0;
-  }
-  .hidden { display: none !important; }
-  .badge {
-    display: inline-block;
-    background: rgba(34, 197, 94, 0.15);
-    color: var(--success);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-</style>
-
+  <title>GPA & CGPA Calculator - AllTypeSmartTool.com</title>
+  <meta name="description" content="स्कूल, कॉलेज और यूनिवर्सिटी के छात्रों के लिए ऑनलाइन GPA और CGPA निकालने और प्रतिशत (Percentage) में बदलने का मुफ़्त टूल।" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 10px; align-items: center; }
+    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
+    .btn { padding: 12px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn-add { background: #334155; color: var(--text); margin-top: 6px; }
+    .btn-calc { background: var(--accent); color: #0f172a; width: 100%; margin-top: 14px; font-size: 16px; }
+    .btn-del { background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 10px 12px; }
+    .result-box { display: none; margin-top: 18px; padding: 16px; background: var(--bg); border-radius: 10px; border: 1px solid var(--accent); }
+  </style>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="brand">⚡ AllTypeSmartTool</a>
-    <div class="header-actions">
-      <span id="accessBadge" class="badge hidden">PRO UNLOCKED</span>
-      <button class="btn btn-ghost" data-action="open-admin">Admin</button>
-    </div>
-  </header>
+  <div class="container">
+    <header>
+      <a href="index.html">← AllTypeSmartTool.com</a>
+      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
+    </header>
 
-  <main class="container">
     <div class="card">
-      <h1>CGPA & Percentage Converter</h1>
-      <p class="subtitle">Convert 10-point CGPA to Percentage, Percentage to CGPA, or calculate Marks %.</p>
-      
-    <label>Conversion Mode</label>
-    <select id="cgpaMode">
-      <option value="cgpa2pct">CGPA to Percentage (CGPA × 9.5)</option>
-      <option value="pct2cgpa">Percentage to CGPA (Percentage ÷ 9.5)</option>
-      <option value="marks2pct">Obtained Marks to Percentage</option>
-    </select>
-    <div id="singleInputWrap">
-      <label id="singleLbl">Enter CGPA (Out of 10)</label>
-      <input type="number" step="0.01" id="valInput" placeholder="e.g. 8.4" />
-    </div>
-    <div id="marksInputWrap" class="grid-2 hidden">
-      <div>
-        <label>Marks Obtained</label>
-        <input type="number" id="obtMarks" placeholder="e.g. 425" />
-      </div>
-      <div>
-        <label>Total Maximum Marks</label>
-        <input type="number" id="totMarks" placeholder="e.g. 500" />
+      <h1>Online GPA & CGPA Calculator</h1>
+      <p class="sub">अपने सभी विषयों के क्रेडिट और ग्रेड पॉइंट्स डालकर तुरंत अपना GPA और प्रतिशत निकालें।</p>
+
+      <div id="subjectsList"></div>
+
+      <button class="btn btn-add" onclick="addRow()">+ नया विषय जोड़ें (Add Subject)</button>
+      <button class="btn btn-calc" onclick="calculateGPA()">Calculate GPA & Percentage</button>
+
+      <div class="result-box" id="resultBox">
+        <div style="font-size: 22px; font-weight: 700; color: var(--accent);" id="gpaOutput"></div>
+        <div style="color: var(--muted); font-size: 14px; margin-top: 6px;" id="percentOutput"></div>
       </div>
     </div>
-    <button class="btn btn-primary" style="width:100%;" id="calcCgpaBtn">Convert Now</button>
-    <div id="cgpaResBox" class="result-box hidden">
-      <div class="stat-lbl" id="cgpaResTitle">Result</div>
-      <div class="stat-val" id="cgpaResVal">0%</div>
+
+    <!-- AdSense & SEO Content Section Start -->
+    <div class="card" style="line-height: 1.7;">
+      <h2 style="color: var(--accent); margin-top: 0;">Online GPA & CGPA Calculator कैसे काम करता है?</h2>
+      <p style="color: var(--muted);">यह ऑनलाइन <strong>GPA (Grade Point Average) और CGPA Calculator</strong> स्कूल, कॉलेज और यूनिवर्सिटी के छात्रों के लिए बनाया गया है। इसकी मदद से आप अपने सभी विषयों के क्रेडिट (Credits) और ग्रेड (Grades) दर्ज करके कुछ ही सेकंड में अपना सेमेस्टर या कुल GPA और अनुमानित प्रतिशत (Percentage) आसानी से निकाल सकते हैं।</p>
+
+      <h3 style="margin-top: 20px;">GPA कैलकुलेट करने का तरीका (Step-by-Step)</h3>
+      <ol style="color: var(--muted); padding-left: 20px;">
+        <li><strong>विषय का नाम दर्ज करें:</strong> अपने कोर्स या विषय का नाम लिखें।</li>
+        <li><strong>क्रेडिट (Credits) डालें:</strong> हर विषय के लिए निर्धारित क्रेडिट या घंटे (Credit Hours) चुनें।</li>
+        <li><strong>ग्रेड (Grade) चुनें:</strong> उस विषय में प्राप्त अपना ग्रेड (O, A+, A, B+, B, C आदि) चुनें।</li>
+        <li><strong>Calculate पर क्लिक करें:</strong> सभी विषय जोड़ने के बाद Calculate बटन दबाएं और अपना सटीक GPA देखें।</li>
+      </ol>
+
+      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
+      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: GPA और CGPA में क्या अंतर है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: GPA आमतौर पर एक सेमेस्टर के प्रदर्शन को दर्शाता है, जबकि CGPA पूरे कोर्स के सभी सेमेस्टर का औसत होता है।</span></p>
+
+      <p style="margin-bottom: 0;"><strong>प्रश्न 2: CGPA को प्रतिशत (Percentage) में कैसे बदला जाता है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: भारतीय विश्वविद्यालयों (CBSE और अधिकांश इंजीनियरिंग/डिग्री कॉलेजों) में सामान्यतः CGPA को 9.5 से गुणा करके अनुमानित प्रतिशत निकाला जाता है।</span></p>
     </div>
-    
-    </div>
-  </main>
-
-  <!-- Direct Paywall Modal (No Free Trial) -->
-  <div id="paywallModal" class="overlay">
-    <div class="modal">
-      <span class="badge">PREMIUM SMART TOOL</span>
-      <h2 style="margin:10px 0 6px;">Unlock CGPA & Percentage Converter</h2>
-      <p style="color:var(--muted);font-size:0.9rem;margin:0;">Select a plan below to pay via UPI and unlock instant access.</p>
-
-      <div class="plan-grid">
-        <div class="plan-card active" data-action="select-plan" data-amount="3" data-days="1">
-          <div class="plan-price">₹3</div>
-          <div class="plan-dur">1 Day Pass</div>
-        </div>
-        <div class="plan-card" data-action="select-plan" data-amount="80" data-days="30">
-          <div class="plan-price">₹80</div>
-          <div class="plan-dur">1 Month</div>
-        </div>
-        <div class="plan-card" data-action="select-plan" data-amount="750" data-days="365">
-          <div class="plan-price">₹750</div>
-          <div class="plan-dur">1 Year Pro</div>
-        </div>
-      </div>
-
-      <div style="background:var(--card2);padding:14px;border-radius:14px;border:1px solid var(--border);">
-        <div style="font-weight:700;font-size:0.95rem;">Pay to: <span id="displayPayeeName" style="color:var(--accent);">Dk Raj</span></div>
-        <div style="font-size:0.84rem;color:var(--muted);">UPI ID: <strong id="displayUpiId" style="color:#fff;">dkraj7146@okaxis</strong></div>
-        <div class="qr-box">
-          <img id="upiQrImg" src="" alt="UPI QR Code" width="180" height="180" style="display:block;" />
-        </div>
-        <div>
-          <a id="upiDirectLink" href="#" class="btn btn-primary" style="display:inline-block;text-decoration:none;width:100%;">Pay ₹3 via UPI App</a>
-        </div>
-      </div>
-
-      <div style="margin-top:16px;text-align:left;">
-        <label for="utrInput">Enter 12-Digit UPI Reference / UTR Number</label>
-        <input type="text" id="utrInput" placeholder="e.g. 432198765432" maxlength="20" />
-        <button class="btn btn-success" style="width:100%;" data-action="verify-utr">Verify Payment & Unlock</button>
-      </div>
-
-      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
-        <a href="index.html" style="color:var(--muted);font-size:0.84rem;text-decoration:none;">← Back to Tools</a>
-        <button class="btn btn-ghost" data-action="open-admin">Admin Access</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Master Admin Modal -->
-  <div id="adminModal" class="overlay hidden">
-    <div class="modal" style="text-align:left;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h2 style="margin:0;font-size:1.25rem;">Master Admin Panel</h2>
-        <button class="btn btn-ghost" data-action="close-admin">✕</button>
-      </div>
-
-      <div id="adminLoginBox">
-        <label for="adminPassInput">Admin Password</label>
-        <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
-        <button class="btn btn-primary" style="width:100%;" data-action="admin-login">Login to Admin</button>
-      </div>
-
-      <div id="adminControlsBox" class="hidden">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-          <button class="btn btn-success" data-action="admin-unlock">Unlock Tool for Me</button>
-          <button class="btn btn-danger" data-action="admin-lock">Lock Tool (Test Paywall)</button>
-        </div>
-
-        <label for="cfgName">Payee Name</label>
-        <input type="text" id="cfgName" value="Dk Raj" />
-
-        <label for="cfgUpi">UPI ID</label>
-        <input type="text" id="cfgUpi" value="dkraj7146@okaxis" />
-
-        <label for="cfgApprovalMode">UTR Verification Mode</label>
-        <select id="cfgApprovalMode">
-          <option value="auto">Auto-Approve Valid 12-Digit UTR</option>
-          <option value="manual">Manual Admin Approval Only</option>
-        </select>
-
-        <button class="btn btn-primary" style="width:100%;margin-bottom:14px;" data-action="save-admin-cfg">Save Settings</button>
-
-        <div style="background:var(--card2);padding:12px;border-radius:10px;border:1px solid var(--border);font-size:0.84rem;">
-          <strong>Recent UTR Submissions:</strong>
-          <div id="utrLogList" style="margin-top:8px;color:var(--muted);">No submissions yet.</div>
-        </div>
-      </div>
-    </div>
+    <!-- AdSense & SEO Content Section End -->
   </div>
 
   <script>
-    (function() {
-      const TOOL_KEY = "atst_access_cgpa-calculator";
-      const CFG_KEY = "atst_master_cfg_v2";
-      const UTR_KEY = "atst_utr_logs_v2";
-      const ADMIN_PASS = "8650634257";
+    const list = document.getElementById("subjectsList");
 
-      let selectedAmount = 3;
-      let selectedDays = 1;
+    function addRow(name = "", credit = 4, grade = 9) {
+      const div = document.createElement("div");
+      div.className = "row";
+      div.innerHTML = `
+        <input type="text" placeholder="विषय (उदा. Maths)" value="${name}" />
+        <input type="number" class="cred" placeholder="Credits" value="${credit}" min="1" max="10" />
+        <select class="grd">
+          <option value="10" ${grade==10?'selected':''}>O / A+ (10)</option>
+          <option value="9" ${grade==9?'selected':''}>A (9)</option>
+          <option value="8" ${grade==8?'selected':''}>B+ (8)</option>
+          <option value="7" ${grade==7?'selected':''}>B (7)</option>
+          <option value="6" ${grade==6?'selected':''}>C (6)</option>
+          <option value="5" ${grade==5?'selected':''}>D (5)</option>
+          <option value="0" ${grade==0?'selected':''}>F (0)</option>
+        </select>
+        <button class="btn btn-del" onclick="this.parentElement.remove()">✕</button>
+      `;
+      list.appendChild(div);
+    }
 
-      function getConfig() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(CFG_KEY));
-          if (saved && saved.upi) return saved;
-        } catch (e) {}
-        return { name: "Dk Raj", upi: "dkraj7146@okaxis", mode: "auto" };
+    addRow("Subject 1", 4, 9);
+    addRow("Subject 2", 4, 8);
+    addRow("Subject 3", 3, 9);
+
+    function calculateGPA() {
+      const creds = document.querySelectorAll(".cred");
+      const grds = document.querySelectorAll(".grd");
+      let totalCred = 0, totalPoints = 0;
+
+      for (let i = 0; i < creds.length; i++) {
+        const c = parseFloat(creds[i].value) || 0;
+        const g = parseFloat(grds[i].value) || 0;
+        totalCred += c;
+        totalPoints += c * g;
       }
 
-      function saveConfig(cfg) {
-        localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+      if (totalCred === 0) {
+        alert("कृपया कम से कम एक विषय का क्रेडिट दर्ज करें।");
+        return;
       }
 
-      function updatePaymentUI() {
-        const cfg = getConfig();
-        document.getElementById("displayPayeeName").textContent = cfg.name;
-        document.getElementById("displayUpiId").textContent = cfg.upi;
-        const upiUrl = `upi://pay?pa=${encodeURIComponent(cfg.upi)}&pn=${encodeURIComponent(cfg.name)}&am=${selectedAmount}&cu=INR`;
-        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
-        document.getElementById("upiQrImg").src = qrSrc;
-        const directBtn = document.getElementById("upiDirectLink");
-        directBtn.href = upiUrl;
-        directBtn.textContent = `Pay ₹${selectedAmount} via UPI App`;
-      }
+      const gpa = (totalPoints / totalCred).toFixed(2);
+      const perc = (gpa * 9.5).toFixed(2);
 
-      function checkAccess() {
-        const raw = localStorage.getItem(TOOL_KEY);
-        if (!raw) {
-          document.getElementById("paywallModal").classList.remove("hidden");
-          document.getElementById("accessBadge").classList.add("hidden");
-          return false;
-        }
-        try {
-          const data = JSON.parse(raw);
-          if (data.admin || (data.expires && Date.now() < data.expires)) {
-            document.getElementById("paywallModal").classList.add("hidden");
-            document.getElementById("accessBadge").classList.remove("hidden");
-            return true;
-          }
-        } catch (e) {}
-        localStorage.removeItem(TOOL_KEY);
-        document.getElementById("paywallModal").classList.remove("hidden");
-        document.getElementById("accessBadge").classList.add("hidden");
-        return false;
-      }
-
-      function renderUtrLogs() {
-        const listEl = document.getElementById("utrLogList");
-        let logs = [];
-        try { logs = JSON.parse(localStorage.getItem(UTR_KEY)) || []; } catch (e) {}
-        if (!logs.length) {
-          listEl.innerHTML = "No submissions yet.";
-          return;
-        }
-        listEl.innerHTML = logs.slice(-5).reverse().map(item =>
-          `<div style="padding:6px 0;border-bottom:1px solid var(--border);">
-            UTR: <b>${item.utr}</b> • ₹${item.amount} (${item.tool}) - <span style="color:var(--success);">${item.status}</span>
-          </div>`
-        ).join("");
-      }
-
-      document.addEventListener("click", function(e) {
-        const target = e.target.closest("[data-action]");
-        if (!target) return;
-        const action = target.getAttribute("data-action");
-
-        if (action === "select-plan") {
-          document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("active"));
-          target.classList.add("active");
-          selectedAmount = parseInt(target.getAttribute("data-amount"), 10);
-          selectedDays = parseInt(target.getAttribute("data-days"), 10);
-          updatePaymentUI();
-        }
-
-        if (action === "verify-utr") {
-          const utr = document.getElementById("utrInput").value.trim();
-          if (!/^\d{12}$/.test(utr)) {
-            alert("Please enter a valid 12-digit numeric UTR / Reference number.");
-            return;
-          }
-          const cfg = getConfig();
-          let logs = [];
-          try { logs = JSON.parse(localStorage.getItem(UTR_KEY)) || []; } catch (err) {}
-          if (logs.some(x => x.utr === utr)) {
-            alert("This UTR has already been used.");
-            return;
-          }
-          const status = cfg.mode === "auto" ? "Approved" : "Pending Admin Approval";
-          logs.push({ utr, amount: selectedAmount, tool: "cgpa-calculator.html", status, time: Date.now() });
-          localStorage.setItem(UTR_KEY, JSON.stringify(logs));
-
-          if (cfg.mode === "auto") {
-            const expires = Date.now() + selectedDays * 24 * 60 * 60 * 1000;
-            localStorage.setItem(TOOL_KEY, JSON.stringify({ expires, utr }));
-            alert("Payment Verified! Tool unlocked for " + selectedDays + " day(s).");
-            checkAccess();
-          } else {
-            alert("UTR submitted! Please wait for Admin verification.");
-          }
-        }
-
-        if (action === "open-admin") {
-          document.getElementById("adminModal").classList.remove("hidden");
-        }
-
-        if (action === "close-admin") {
-          document.getElementById("adminModal").classList.add("hidden");
-        }
-
-        if (action === "admin-login") {
-          const pass = document.getElementById("adminPassInput").value.trim();
-          if (pass === ADMIN_PASS) {
-            document.getElementById("adminLoginBox").classList.add("hidden");
-            document.getElementById("adminControlsBox").classList.remove("hidden");
-            const cfg = getConfig();
-            document.getElementById("cfgName").value = cfg.name;
-            document.getElementById("cfgUpi").value = cfg.upi;
-            document.getElementById("cfgApprovalMode").value = cfg.mode;
-            renderUtrLogs();
-          } else {
-            alert("Incorrect Admin Password!");
-          }
-        }
-
-        if (action === "admin-unlock") {
-          localStorage.setItem(TOOL_KEY, JSON.stringify({ admin: true }));
-          checkAccess();
-          document.getElementById("adminModal").classList.add("hidden");
-          alert("Tool Unlocked for Admin!");
-        }
-
-        if (action === "admin-lock") {
-          localStorage.removeItem(TOOL_KEY);
-          checkAccess();
-          document.getElementById("adminModal").classList.add("hidden");
-          alert("Tool Locked! Paywall is now active.");
-        }
-
-        if (action === "save-admin-cfg") {
-          const name = document.getElementById("cfgName").value.trim() || "Dk Raj";
-          const upi = document.getElementById("cfgUpi").value.trim() || "dkraj7146@okaxis";
-          const mode = document.getElementById("cfgApprovalMode").value;
-          saveConfig({ name, upi, mode });
-          updatePaymentUI();
-          alert("Admin Settings Saved!");
-        }
-      });
-
-      updatePaymentUI();
-      checkAccess();
-    })();
+      document.getElementById("gpaOutput").innerText = `आपका GPA / CGPA: ${gpa} / 10`;
+      document.getElementById("percentOutput").innerText = `कुल क्रेडिट: ${totalCred} | अनुमानित प्रतिशत (× 9.5): ${perc}%`;
+      document.getElementById("resultBox").style.display = "block";
+    }
   </script>
-  
-    <script>
-      const modeEl = document.getElementById("cgpaMode");
-      modeEl.addEventListener("change", function() {
-        const m = modeEl.value;
-        document.getElementById("marksInputWrap").classList.toggle("hidden", m !== "marks2pct");
-        document.getElementById("singleInputWrap").classList.toggle("hidden", m === "marks2pct");
-        document.getElementById("singleLbl").textContent = m === "cgpa2pct" ? "Enter CGPA (Out of 10)" : "Enter Percentage (%)";
-      });
-      document.getElementById("calcCgpaBtn").addEventListener("click", function() {
-        const m = modeEl.value;
-        let out = "";
-        if (m === "cgpa2pct") {
-          const v = parseFloat(document.getElementById("valInput").value);
-          if (isNaN(v) || v < 0 || v > 10) return alert("Enter valid CGPA (0 - 10)");
-          out = (v * 9.5).toFixed(2) + "%";
-        } else if (m === "pct2cgpa") {
-          const v = parseFloat(document.getElementById("valInput").value);
-          if (isNaN(v) || v < 0 || v > 100) return alert("Enter valid Percentage (0 - 100)");
-          out = (v / 9.5).toFixed(2) + " CGPA";
-        } else {
-          const obt = parseFloat(document.getElementById("obtMarks").value);
-          const tot = parseFloat(document.getElementById("totMarks").value);
-          if (isNaN(obt) || isNaN(tot) || tot <= 0) return alert("Enter valid marks");
-          out = ((obt / tot) * 100).toFixed(2) + "%";
-        }
-        document.getElementById("cgpaResVal").textContent = out;
-        document.getElementById("cgpaResBox").classList.remove("hidden");
-      });
-    </script>
- <!-- AdSense & SEO Content Section Start -->
-<section class="container" style="margin-top: 24px; margin-bottom: 40px;">
-  <div class="card" style="line-height: 1.7; color: var(--text);">
-    <h2 style="color: var(--accent); margin-top: 0;">Online GPA Calculator कैसे काम करता है?</h2>
-    <p style="color: var(--muted);">यह ऑनलाइन <strong>GPA (Grade Point Average) Calculator</strong> स्कूल, कॉलेज और यूनिवर्सिटी के छात्रों के लिए बनाया गया है। इसकी मदद से आप अपने सभी विषयों के क्रेडिट (Credits) और ग्रेड (Grades) दर्ज करके कुछ ही सेकंड में अपना सेमेस्टर या कुल GPA आसानी से निकाल सकते हैं।</p>
-
-    <h3 style="color: var(--text); margin-top: 20px;">GPA कैलकुलेट करने का तरीका (Step-by-Step)</h3>
-    <ol style="color: var(--muted); padding-left: 20px;">
-      <li><strong>विषय का नाम दर्ज करें:</strong> अपने कोर्स या विषय का नाम लिखें (वैकल्पिक)।</li>
-      <li><strong>क्रेडिट (Credits) डालें:</strong> हर विषय के लिए निर्धारित क्रेडिट या घंटे (Credit Hours) चुनें।</li>
-      <li><strong>ग्रेड (Grade) चुनें:</strong> उस विषय में प्राप्त अपना ग्रेड (जैसे A, B+, C या ग्रेड पॉइंट) चुनें।</li>
-      <li><strong>Calculate पर क्लिक करें:</strong> सभी विषय जोड़ने के बाद Calculate बटन दबाएं और अपना सटीक GPA देखें।</li>
-    </ol>
-
-    <h3 style="color: var(--text); margin-top: 20px;">इस टूल के मुख्य फायदे</h3>
-    <ul style="color: var(--muted); padding-left: 20px;">
-      <li><strong>बिना किसी गलती के तेज़ गणना:</strong> जटिल वेटेड औसत (Weighted Average) फॉर्मूला अपने आप हल करता है।</li>
-      <li><strong>अनलिमिटेड विषय जोड़ें:</strong> आप अपने सेमेस्टर के अनुसार जितने चाहें उतने विषय जोड़ या हटा सकते हैं।</li>
-      <li><strong>100% प्राइवेसी और मुफ़्त:</strong> आपके मार्क्स या अकादमिक रिकॉर्ड कहीं भी स्टोर नहीं होते।</li>
-    </ul>
-
-    <h3 style="color: var(--text); margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-    <p style="margin-bottom: 12px;"><strong>प्रश्न 1: GPA और CGPA में क्या अंतर है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: GPA (Grade Point Average) आमतौर पर एक सेमेस्टर या साल के प्रदर्शन को दर्शाता है, जबकि CGPA (Cumulative GPA) पूरे कोर्स के सभी सेमेस्टर का औसत होता है।</span></p>
-
-    <p style="margin-bottom: 0;"><strong>प्रश्न 2: क्या यह कैलकुलेटर 4.0 और 10.0 दोनों ग्रेडिंग सिस्टम के लिए उपयोगी है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: जी हाँ, आप अपने कॉलेज या यूनिवर्सिटी के ग्रेड पॉइंट्स और क्रेडिट्स डालकर किसी भी सेमेस्टर का सटीक औसत निकाल सकते हैं।</span></p>
-  </div>
-</section>
-<!-- AdSense & SEO Content Section End -->
-  
 </body>
 </html>
