@@ -1,505 +1,139 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ID Card Front Back Merge - AllTypeSmartTool.com</title>
-<style>
-  :root {
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --success: #16a34a;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
-  header {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: #fff;
-    padding: 14px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-  }
-  header h1 { margin: 0; font-size: 1.05rem; font-weight: 700; }
-  .hdr-btns { display: flex; gap: 8px; }
-  .btn-sm {
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.35);
-    padding: 6px 11px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .container { max-width: 720px; margin: 18px auto; padding: 0 14px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
-    margin-bottom: 16px;
-  }
-  label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
-  input, select, textarea {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    margin-bottom: 14px;
-    background: #fff;
-  }
-  .btn {
-    width: 100%;
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin-bottom: 8px;
-  }
-  .btn:hover { background: var(--primary-dark); }
-  .btn-success { background: var(--success); }
-  .btn-outline { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  /* Paywall Overlay */
-  #paywallModal {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.88);
-    backdrop-filter: blur(5px); z-index: 999;
-    display: flex; align-items: center; justify-content: center; padding: 14px;
-    overflow-y: auto;
-  }
-  .pw-box {
-    background: #fff; border-radius: 16px; max-width: 430px; width: 100%;
-    padding: 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-  }
-  .plan-card {
-    border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 6px;
-    cursor: pointer; transition: 0.2s;
-  }
-  .plan-card.active { border-color: #2563eb; background: #eff6ff; }
-  .plan-price { font-size: 1.2rem; font-weight: 800; color: #1e3a8a; }
-  .plan-dur { font-size: 0.78rem; color: #475569; font-weight: 600; }
-  .qr-wrap {
-    background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px;
-    padding: 12px; margin: 12px 0;
-  }
-  #adminModal {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.85);
-    z-index: 1000; display: none; align-items: center; justify-content: center; padding: 14px;
-  }
-  .hidden { display: none !important; }
-  @media print {
-    header, .no-print, #paywallModal, #adminModal { display: none !important; }
-    body { background: #fff; padding: 0; }
-    .card { border: none; box-shadow: none; padding: 0; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Card Front & Back Merger - AllTypeSmartTool.com</title>
+  <meta name="description" content="आधार कार्ड, पैन कार्ड या वोटर आईडी के आगे (Front) और पीछे (Back) की फोटो को एक ही पेज पर जोड़ने और डाउनलोड करने का मुफ़्त टूल।" />
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #22c55e; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
+    button { width: 100%; padding: 14px; margin-top: 16px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
+    .result-box { display: none; margin-top: 18px; text-align: center; padding: 16px; background: var(--bg); border-radius: 10px; border: 1px solid var(--accent); }
+    .result-box img { max-width: 100%; max-height: 360px; border-radius: 8px; margin-bottom: 12px; background: #fff; padding: 6px; }
+    .dl-btn { display: inline-block; padding: 12px 24px; background: var(--success); color: #0f172a; font-weight: 700; border-radius: 8px; text-decoration: none; }
+  </style>
 </head>
 <body>
-<header>
-  <h1>🪪 ID Card Front & Back Joiner</h1>
-  <div class="hdr-btns">
-    <a href="index.html" class="btn-sm">🏠 Home</a>
-    <button class="btn-sm" data-action="openAdmin">⚙️ Admin</button>
-  </div>
-</header>
+  <div class="container">
+    <header>
+      <a href="index.html">← AllTypeSmartTool.com</a>
+      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
+    </header>
 
-<div class="container">
-  <div class="card no-print">
-    <h2 style="margin-top:0;font-size:1.15rem;">🪪 Front & Back ID Card Joiner</h2>
-    <p style="font-size:0.86rem;color:#64748b;margin-top:0;">आधार कार्ड, वोटर ID या ड्राइविंग लाइसेंस की दोनों साइड को एक ही A4 शीट पर जोड़ें और डाउनलोड/प्रिंट करें।</p>
+    <div class="card">
+      <h1>ID Card Front & Back Merger</h1>
+      <p class="sub">आधार कार्ड, पैन कार्ड या ड्राइविंग लाइसेंस के आगे और पीछे की फोटो को एक ही शीट पर जोड़ें।</p>
 
-    <div class="grid-2">
-      <div>
-        <label>1. Front Side फोटो चुनें:</label>
-        <input type="file" id="frontInput" accept="image/*">
-      </div>
-      <div>
-        <label>2. Back Side फोटो चुनें:</label>
-        <input type="file" id="backInput" accept="image/*">
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <label>लेआउट स्टाइल:</label>
-        <select id="layoutMode">
-          <option value="side">Side-by-Side (आमने-सामने)</option>
-          <option value="stack">Top-Bottom (ऊपर-नीचे)</option>
-        </select>
-      </div>
-      <div>
-        <label>बॉर्डर लाइन:</label>
-        <select id="borderMode">
-          <option value="yes">हल्का बॉर्डर दिखाएं</option>
-          <option value="no">बिना बॉर्डर</option>
-        </select>
-      </div>
-    </div>
-
-    <button class="btn" id="mergeBtn">🔄 Merge ID Card</button>
-  </div>
-
-  <div class="card" style="text-align:center;">
-    <canvas id="idCanvas" style="max-width:100%;border:1px solid #cbd5e1;border-radius:10px;background:#fff;"></canvas>
-    <div class="grid-2 no-print" style="margin-top:12px;">
-      <button class="btn btn-success" id="dlIdBtn">⬇️ Download JPG</button>
-      <button class="btn btn-outline" id="printIdBtn">🖨️ Print A4 Sheet</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  let frontImg = null, backImg = null;
-  const canvas = document.getElementById("idCanvas");
-  const ctx = canvas.getContext("2d");
-
-  function loadImage(file, cb) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(ev) {
-      const img = new Image();
-      img.onload = function() { cb(img); };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function renderMerged() {
-    const mode = document.getElementById("layoutMode").value;
-    const hasBorder = document.getElementById("borderMode").value === "yes";
-    const cardW = 520, cardH = 330, gap = 36, pad = 40;
-
-    if (mode === "side") {
-      canvas.width = pad * 2 + cardW * 2 + gap;
-      canvas.height = pad * 2 + cardH;
-    } else {
-      canvas.width = pad * 2 + cardW;
-      canvas.height = pad * 2 + cardH * 2 + gap;
-    }
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    const pos1 = { x: pad, y: pad };
-    const pos2 = mode === "side" ? { x: pad + cardW + gap, y: pad } : { x: pad, y: pad + cardH + gap };
-
-    function drawSlot(img, pos, placeholder) {
-      if (img) {
-        ctx.drawImage(img, pos.x, pos.y, cardW, cardH);
-      } else {
-        ctx.fillStyle = "#f1f5f9";
-        ctx.fillRect(pos.x, pos.y, cardW, cardH);
-        ctx.fillStyle = "#64748b";
-        ctx.font = "bold 20px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(placeholder, pos.x + cardW / 2, pos.y + cardH / 2);
-      }
-      if (hasBorder) {
-        ctx.strokeStyle = "#334155";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(pos.x, pos.y, cardW, cardH);
-      }
-    }
-
-    drawSlot(frontImg, pos1, "FRONT SIDE PREVIEW");
-    drawSlot(backImg, pos2, "BACK SIDE PREVIEW");
-  }
-
-  document.getElementById("frontInput").addEventListener("change", function(e) {
-    loadImage(e.target.files[0], function(img) { frontImg = img; renderMerged(); });
-  });
-  document.getElementById("backInput").addEventListener("change", function(e) {
-    loadImage(e.target.files[0], function(img) { backImg = img; renderMerged(); });
-  });
-  document.getElementById("mergeBtn").addEventListener("click", renderMerged);
-  document.getElementById("layoutMode").addEventListener("change", renderMerged);
-  document.getElementById("borderMode").addEventListener("change", renderMerged);
-
-  document.getElementById("dlIdBtn").addEventListener("click", function() {
-    const a = document.createElement("a");
-    a.href = canvas.toDataURL("image/jpeg", 0.95);
-    a.download = "merged-id-card-" + Date.now() + ".jpg";
-    a.click();
-  });
-
-  document.getElementById("printIdBtn").addEventListener("click", function() {
-    window.print();
-  });
-
-  renderMerged();
-})();
-</script>
-
-<!-- PAYWALL MODAL (NO FREE TRIAL) -->
-<div id="paywallModal">
-  <div class="pw-box">
-    <div style="font-size:0.78rem;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:0.5px;">AllTypeSmartTool.com Premium</div>
-    <h2 style="margin:6px 0 4px;font-size:1.25rem;">ID Card Front & Back Joiner अनलॉक करें</h2>
-    <p style="margin:0 0 12px;font-size:0.85rem;color:#64748b;">तुरंत उपयोग शुरू करने के लिए नीचे से एक प्लान चुनें और UPI से भुगतान करें:</p>
-
-    <div class="grid-3" style="margin-bottom:10px;">
-      <div class="plan-card active" data-action="selectPlan" data-amt="3" data-days="1" data-label="1 Day Access">
-        <div class="plan-price">₹3</div>
-        <div class="plan-dur">1 Day</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amt="80" data-days="30" data-label="1 Month Access">
-        <div class="plan-price">₹80</div>
-        <div class="plan-dur">1 Month</div>
-      </div>
-      <div class="plan-card" data-action="selectPlan" data-amt="750" data-days="365" data-label="1 Year Access">
-        <div class="plan-price">₹750</div>
-        <div class="plan-dur">1 Year</div>
-      </div>
-    </div>
-
-    <div class="qr-wrap">
-      <div style="font-size:0.82rem;font-weight:700;color:#0f172a;margin-bottom:6px;">Pay to: <span id="pwPayeeName">Dk Raj</span> (<span id="pwUpiText">dkraj7146@okaxis</span>)</div>
-      <img id="pwQrImg" src="" alt="UPI QR Code" style="width:185px;height:185px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;padding:6px;">
-      <div style="font-size:0.85rem;font-weight:700;color:#16a34a;margin-top:6px;">Selected: <span id="pwPlanSummary">₹3 (1 Day Access)</span></div>
-      <a id="pwUpiLink" href="#" class="btn btn-success" style="display:inline-block;margin-top:8px;padding:9px 12px;font-size:0.88rem;text-decoration:none;">📲 Pay Directly via UPI App</a>
-    </div>
-
-    <div style="text-align:left;">
-      <label style="font-size:0.8rem;">12-Digit UPI UTR / Ref Number डालें:</label>
-      <input type="text" id="utrInput" maxlength="12" placeholder="उदाहरण: 432198765432" style="margin-bottom:8px;">
-      <button class="btn" data-action="verifyUtr">✅ Verify Payment & Unlock Tool</button>
-    </div>
-
-    <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#64748b;">
-      <span>Instant Activation</span>
-      <button data-action="openAdmin" style="background:none;border:none;color:#2563eb;font-weight:700;cursor:pointer;text-decoration:underline;">Admin Login</button>
-    </div>
-  </div>
-</div>
-
-<!-- MASTER ADMIN MODAL -->
-<div id="adminModal">
-  <div class="pw-box" style="text-align:left;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;font-size:1.1rem;">⚙️ Master Admin Panel</h3>
-      <button data-action="closeAdmin" style="background:#f1f5f9;border:none;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;">✕</button>
-    </div>
-
-    <div id="adminLoginBox">
-      <label>Admin Password डालें:</label>
-      <input type="password" id="adminPassInput" placeholder="Enter Master Password">
-      <button class="btn" data-action="loginAdmin">Unlock Admin Panel</button>
-    </div>
-
-    <div id="adminControlsBox" class="hidden">
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;padding:10px;border-radius:10px;margin-bottom:12px;">
-        <div style="font-size:0.82rem;font-weight:700;color:#1e3a8a;margin-bottom:6px;">Owner Quick Access (Free Preview)</div>
-        <div class="grid-2">
-          <button class="btn btn-success" style="margin:0;padding:8px;font-size:0.82rem;" data-action="adminUnlockSelf">🔓 Unlock Tool for Me</button>
-          <button class="btn btn-outline" style="margin:0;padding:8px;font-size:0.82rem;" data-action="adminLockSelf">🔒 Lock (Test Paywall)</button>
+      <div class="grid">
+        <div>
+          <label>1. आगे की फोटो (Front Side)</label>
+          <input type="file" id="frontImg" accept="image/*" />
+        </div>
+        <div>
+          <label>2. पीछे की फोटो (Back Side)</label>
+          <input type="file" id="backImg" accept="image/*" />
+        </div>
+        <div>
+          <label>3. लेआउट (Layout)</label>
+          <select id="layoutMode">
+            <option value="vertical">ऊपर - नीचे (Top & Bottom)</option>
+            <option value="horizontal">अगल - बगल (Side by Side)</option>
+          </select>
         </div>
       </div>
 
-      <label>Payee Name:</label>
-      <input type="text" id="cfgPayeeName" value="Dk Raj">
+      <button onclick="mergeCards()">Merge Front & Back</button>
 
-      <label>UPI ID:</label>
-      <input type="text" id="cfgUpiId" value="dkraj7146@okaxis">
-
-      <label>UTR Verification Mode:</label>
-      <select id="cfgApprovalMode">
-        <option value="auto">Auto Approve (12-Digit UTR Check)</option>
-        <option value="manual">Manual UTR Whitelist Only</option>
-      </select>
-
-      <label>Approved UTRs (comma separated):</label>
-      <input type="text" id="cfgApprovedUtrs" placeholder="432198765432, 987654321012">
-
-      <button class="btn" data-action="saveAdminConfig">💾 Save Admin Settings</button>
-      <div id="adminLogs" style="font-size:0.78rem;color:#475569;max-height:90px;overflow-y:auto;background:#f8fafc;padding:8px;border-radius:8px;"></div>
+      <div class="result-box" id="resultBox">
+        <img id="mergedPreview" alt="Merged ID Card" />
+        <div><a id="downloadMerged" class="dl-btn" download="merged-id-card.jpg">Download Merged ID Card</a></div>
+      </div>
     </div>
+
+    <!-- AdSense & SEO Content Section Start -->
+    <div class="card" style="line-height: 1.7;">
+      <h2 style="color: var(--accent); margin-top: 0;">ID Card Front & Back Merger कैसे काम करता है?</h2>
+      <p style="color: var(--muted);">यह ऑनलाइन <strong>ID Card Merge Tool</strong> आधार कार्ड, पैन कार्ड, वोटर आईडी या ड्राइविंग लाइसेंस के आगे (Front) और पीछे (Back) की फोटो को एक ही पेज पर ऊपर-नीचे या अगल-बगल जोड़ने के लिए बनाया गया है, जिससे आप एक ही क्लिक में साफ़ प्रिंट निकाल सकें।</p>
+
+      <h3 style="margin-top: 20px;">ID कार्ड मर्ज करने के स्टेप्स</h3>
+      <ol style="color: var(--muted); padding-left: 20px;">
+        <li><strong>आगे की फोटो चुनें:</strong> अपने आईडी कार्ड के फ्रंट हिस्से की फोटो अपलोड करें।</li>
+        <li><strong>पीछे की फोटो चुनें:</strong> अब कार्ड के पिछले हिस्से की फोटो चुनें।</li>
+        <li><strong>लेआउट सेट करें:</strong> ऊपर-नीचे या अगल-बगल का विकल्प चुनें और Merge दबाएं।</li>
+      </ol>
+
+      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
+      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: क्या इस टूल पर आधार या पैन कार्ड मर्ज करना सुरक्षित है?</strong><br>
+      <span style="color: var(--muted);">उत्तर: जी हाँ, यह पूरी तरह क्लाइंट-साइड टूल है। आपकी कोई भी फ़ाइल किसी सर्वर पर सेव या शेयर नहीं होती।</span></p>
+
+      <p style="margin-bottom: 0;"><strong>प्रश्न 2: क्या मैं इससे CSC या ई-मित्र दुकान के लिए कार्ड प्रिंट कर सकता हूँ?</strong><br>
+      <span style="color: var(--muted);">उत्तर: बिल्कुल, यह साइबर कैफे, CSC केंद्रों और व्यक्तिगत प्रिंटिंग के लिए बहुत तेज़ और उपयोगी है।</span></p>
+    </div>
+    <!-- AdSense & SEO Content Section End -->
   </div>
-</div>
 
-<script>
-(function() {
-  const TOOL_KEY = "id_card_merge";
-  const MASTER_PASS = "8650634257";
-  const DEFAULT_CFG = {
-    payeeName: "Dk Raj",
-    upiId: "dkraj7146@okaxis",
-    mode: "auto",
-    approvedUtrs: ""
-  };
-
-  let selectedPlan = { amt: 3, days: 1, label: "1 Day Access" };
-
-  function getCfg() {
-    try {
-      return Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem("atst_admin_cfg") || "{}"));
-    } catch (e) {
-      return DEFAULT_CFG;
+  <script>
+    function loadImg(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
-  }
 
-  function saveCfg(cfg) {
-    localStorage.setItem("atst_admin_cfg", JSON.stringify(cfg));
-  }
+    async function mergeCards() {
+      const f1 = document.getElementById("frontImg").files[0];
+      const f2 = document.getElementById("backImg").files[0];
+      const layout = document.getElementById("layoutMode").value;
 
-  function checkAccess() {
-    const exp = parseInt(localStorage.getItem("atst_unlock_" + TOOL_KEY) || "0", 10);
-    const modal = document.getElementById("paywallModal");
-    if (exp > Date.now()) {
-      modal.classList.add("hidden");
-    } else {
-      modal.classList.remove("hidden");
-      refreshQr();
-    }
-  }
+      if (!f1 || !f2) { alert("कृपया आगे (Front) और पीछे (Back) दोनों फोटो चुनें।"); return; }
 
-  function refreshQr() {
-    const cfg = getCfg();
-    document.getElementById("pwPayeeName").textContent = cfg.payeeName;
-    document.getElementById("pwUpiText").textContent = cfg.upiId;
-    document.getElementById("pwPlanSummary").textContent = "₹" + selectedPlan.amt + " (" + selectedPlan.label + ")";
-    const upiUri = "upi://pay?pa=" + encodeURIComponent(cfg.upiId) +
-                   "&pn=" + encodeURIComponent(cfg.payeeName) +
-                   "&am=" + encodeURIComponent(selectedPlan.amt) +
-                   "&cu=INR&tn=" + encodeURIComponent(TOOL_KEY + " " + selectedPlan.label);
-    document.getElementById("pwUpiLink").href = upiUri;
-    document.getElementById("pwQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upiUri);
-  }
+      const [img1, img2] = await Promise.all([loadImg(f1), loadImg(f2)]);
+      const cardW = 600;
+      const cardH = 380;
+      const gap = 30;
+      const pad = 40;
 
-  function addLog(msg) {
-    const logs = JSON.parse(localStorage.getItem("atst_utr_logs") || "[]");
-    logs.unshift(new Date().toLocaleString() + " - " + msg);
-    localStorage.setItem("atst_utr_logs", JSON.stringify(logs.slice(0, 20)));
-  }
-
-  function renderLogs() {
-    const logs = JSON.parse(localStorage.getItem("atst_utr_logs") || "[]");
-    document.getElementById("adminLogs").innerHTML = logs.length ? logs.map(l => "<div>• " + l + "</div>").join("") : "No UTR logs yet.";
-  }
-
-  document.addEventListener("click", function(e) {
-    const target = e.target.closest("[data-action]");
-    if (!target) return;
-    const action = target.getAttribute("data-action");
-
-    if (action === "selectPlan") {
-      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("active"));
-      target.classList.add("active");
-      selectedPlan = {
-        amt: parseInt(target.getAttribute("data-amt"), 10),
-        days: parseInt(target.getAttribute("data-days"), 10),
-        label: target.getAttribute("data-label")
-      };
-      refreshQr();
-    } else if (action === "verifyUtr") {
-      const utr = (document.getElementById("utrInput").value || "").trim();
-      if (!/^\d{12}$/.test(utr)) {
-        alert("कृपया सही 12-अंकों का UPI UTR नंबर दर्ज करें।");
-        return;
-      }
-      const cfg = getCfg();
-      const allowed = cfg.approvedUtrs.split(",").map(s => s.trim()).filter(Boolean);
-      if (cfg.mode === "manual" && !allowed.includes(utr)) {
-        addLog("Pending Manual UTR: " + utr + " (₹" + selectedPlan.amt + ")");
-        alert("आपका UTR (" + utr + ") सबमिट हो गया है। एडमिन अप्रूवल के बाद टूल अनलॉक होगा।");
-        return;
-      }
-      const validUntil = Date.now() + selectedPlan.days * 24 * 60 * 60 * 1000;
-      localStorage.setItem("atst_unlock_" + TOOL_KEY, String(validUntil));
-      addLog("Activated UTR: " + utr + " | ₹" + selectedPlan.amt + " | " + TOOL_KEY);
-      alert("भुगतान सफल! टूल अनलॉक हो गया है।");
-      checkAccess();
-    } else if (action === "openAdmin") {
-      const cfg = getCfg();
-      document.getElementById("cfgPayeeName").value = cfg.payeeName;
-      document.getElementById("cfgUpiId").value = cfg.upiId;
-      document.getElementById("cfgApprovalMode").value = cfg.mode;
-      document.getElementById("cfgApprovedUtrs").value = cfg.approvedUtrs;
-      renderLogs();
-      document.getElementById("adminModal").style.display = "flex";
-    } else if (action === "closeAdmin") {
-      document.getElementById("adminModal").style.display = "none";
-    } else if (action === "loginAdmin") {
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass === MASTER_PASS) {
-        document.getElementById("adminLoginBox").classList.add("hidden");
-        document.getElementById("adminControlsBox").classList.remove("hidden");
-        renderLogs();
+      const canvas = document.createElement("canvas");
+      if (layout === "vertical") {
+        canvas.width = cardW + pad * 2;
+        canvas.height = cardH * 2 + gap + pad * 2;
       } else {
-        alert("गलत एडमिन पासवर्ड!");
+        canvas.width = cardW * 2 + gap + pad * 2;
+        canvas.height = cardH + pad * 2;
       }
-    } else if (action === "adminUnlockSelf") {
-      localStorage.setItem("atst_unlock_" + TOOL_KEY, String(Date.now() + 3650 * 24 * 60 * 60 * 1000));
-      document.getElementById("adminModal").style.display = "none";
-      checkAccess();
-    } else if (action === "adminLockSelf") {
-      localStorage.removeItem("atst_unlock_" + TOOL_KEY);
-      document.getElementById("adminModal").style.display = "none";
-      checkAccess();
-    } else if (action === "saveAdminConfig") {
-      const newCfg = {
-        payeeName: document.getElementById("cfgPayeeName").value.trim() || "Dk Raj",
-        upiId: document.getElementById("cfgUpiId").value.trim() || "dkraj7146@okaxis",
-        mode: document.getElementById("cfgApprovalMode").value,
-        approvedUtrs: document.getElementById("cfgApprovedUtrs").value
-      };
-      saveCfg(newCfg);
-      refreshQr();
-      alert("Admin Settings सेव हो गई हैं!");
+
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.drawImage(img1, pad, pad, cardW, cardH);
+      if (layout === "vertical") {
+        ctx.drawImage(img2, pad, pad + cardH + gap, cardW, cardH);
+      } else {
+        ctx.drawImage(img2, pad + cardW + gap, pad, cardW, cardH);
+      }
+
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      document.getElementById("mergedPreview").src = dataUrl;
+      document.getElementById("downloadMerged").href = dataUrl;
+      document.getElementById("resultBox").style.display = "block";
     }
-  });
-
-  checkAccess();
-})();
-</script>
-  <!-- AdSense & SEO Content Section Start -->
-<section class="container" style="margin-top: 24px; margin-bottom: 40px;">
-  <div class="card" style="line-height: 1.7; color: var(--text);">
-    <h2 style="color: var(--accent); margin-top: 0;">ID Card Front & Back Merger कैसे काम करता है?</h2>
-    <p style="color: var(--muted);">यह ऑनलाइन <strong>ID Card Merge Tool</strong> आधार कार्ड, पैन कार्ड, वोटर आईडी या ड्राइविंग लाइसेंस के आगे (Front) और पीछे (Back) की फोटो को एक ही A4 पेज पर ऊपर-नीचे या अगल-बगल जोड़ने के लिए बनाया गया है, जिससे आप एक ही क्लिक में साफ़ प्रिंट या PDF बना सकें।</p>
-
-    <h3 style="color: var(--text); margin-top: 20px;">ID कार्ड मर्ज करने के स्टेप्स</h3>
-    <ol style="color: var(--muted); padding-left: 20px;">
-      <li><strong>आगे की फोटो (Front Side) चुनें:</strong> अपने आईडी कार्ड के फ्रंट हिस्से की फोटो अपलोड करें।</li>
-      <li><strong>पीछे की फोटो (Back Side) चुनें:</strong> अब कार्ड के पिछले हिस्से की फोटो चुनें।</li>
-      <li><strong>लेआउट सेट करें:</strong> अपनी ज़रूरत के अनुसार दोनों फोटो को एक साथ सेट करें।</li>
-      <li><strong>डाउनलोड / प्रिंट करें:</strong> तैयार हुई संयुक्त इमेज या PDF को डाउनलोड करें और सीधे प्रिंट निकालें।</li>
-    </ol>
-
-    <h3 style="color: var(--text); margin-top: 20px;">मुख्य विशेषताएं</h3>
-    <ul style="color: var(--muted); padding-left: 20px;">
-      <li><strong>100% प्राइवेसी और सुरक्षा:</strong> आपके आधार या पहचान पत्र की फोटो किसी सर्वर पर अपलोड नहीं होती, सारा काम आपके फोन के ब्राउज़र में होता है।</li>
-      <li><strong>समय और कागज़ की बचत:</strong> दो अलग-अलग पन्नों की जगह एक ही शीट पर परफ़ेक्ट साइज़ में प्रिंट।</li>
-      <li><strong>बिना Photoshop के आसान काम:</strong> किसी भारी सॉफ्टवेयर या एडिटिंग ज्ञान की ज़रूरत नहीं।</li>
-    </ul>
-
-    <h3 style="color: var(--text); margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-    <p style="margin-bottom: 12px;"><strong>प्रश्न 1: क्या इस टूल पर आधार कार्ड या पैन कार्ड मर्ज करना सुरक्षित है?</strong><br>
-    <span style="color: var(--muted);">उत्तर: जी हाँ, यह पूरी तरह क्लाइंट-साइड टूल है। आपकी कोई भी फ़ाइल इंटरनेट पर सेव या शेयर नहीं होती।</span></p>
-
-    <p style="margin-bottom: 0;"><strong>प्रश्न 2: क्या मैं इससे CSC या ई-मित्र दुकान के लिए कार्ड प्रिंट कर सकता हूँ?</strong><br>
-    <span style="color: var(--muted);">उत्तर: बिल्कुल, यह टूल साइबर कैफे, CSC केंद्रों और व्यक्तिगत प्रिंटिंग के लिए बहुत तेज़ और उपयोगी है।</span></p>
-  </div>
-</section>
-<!-- AdSense & SEO Content Section End -->
-  
+  </script>
 </body>
 </html>
