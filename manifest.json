@@ -1,25 +1,21 @@
 {
-  "name": "AllTypeSmartTool - GST & Business Suite",
-  "short_name": "SmartTool",
-  "description": "Free Online GST Billing, Inventory Management, and Smart Business Tools.",
-  "start_url": "/index.html",
-  "scope": "/",
+  "name": "All Type Smart Tool",
+  "short_name": "Smart Tool",
+  "description": "All Type Smart Tool - Free Online Web Tools",
+  "start_url": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#1e40af",
+  "theme_color": "#2563eb",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/1055/1055646.png",
+      "src": "https://flaticon.com",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/1055/1055646.png",
+      "src": "https://flaticon.com",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
