@@ -1,159 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- Primary SEO Meta Tags -->
-  <title>Free QR Code Generator Online - Create Custom QR Codes | All Type Smart Tool</title>
-  <meta name="description" content="Generate free custom QR codes online instantly for website URLs, text, business cards, and social media. Customize colors, sizes, and download high-quality PNG QR codes." />
-  <meta name="keywords" content="free qr code generator, online qr code maker, custom qr code generator, download qr code png, static qr code, alltypesmarttool" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://alltypesmarttool.com" />
-
-  <!-- Open Graph / Social Media SEO Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://alltypesmarttool.com" />
-  <meta property="og:title" content="Free QR Code Generator Online - All Type Smart Tool" />
-  <meta property="og:description" content="Create and download high-resolution custom QR codes for free in seconds. No sign-up required." />
-  <meta property="og:site_name" content="All Type Smart Tool" />
-
-  <!-- Twitter Card SEO Tags -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Free QR Code Generator Online - All Type Smart Tool" />
-  <meta name="twitter:description" content="Generate free custom QR codes instantly and download as PNG." />
-
-  <!-- Schema.org JSON-LD for Google Rich Results -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Free QR Code Generator",
-    "url": "https://alltypesmarttool.com",
-    "description": "A fast, free online tool to create and download custom PNG QR codes for URLs, links, and text.",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
-
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f4f7f6; color: #222; line-height: 1.7; padding: 20px; }
-    .wrapper { max-width: 720px; margin: 0 auto; }
-    .tool-box { background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); text-align: center; margin-bottom: 24px; }
-    h1 { font-size: 1.75rem; margin-bottom: 8px; color: #111; }
-    p.sub { font-size: 0.95rem; color: #555; margin-bottom: 20px; }
-    label.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-    input[type="text"] { width: 100%; padding: 12px 14px; border: 1.5px solid #ddd; border-radius: 10px; font-size: 1rem; outline: none; transition: 0.2s; }
-    input[type="text"]:focus { border-color: #2563eb; }
-    .options { display: flex; gap: 10px; margin: 14px 0; justify-content: space-between; }
-    select, input[type="color"] { padding: 8px; border: 1.5px solid #ddd; border-radius: 8px; background: #fff; cursor: pointer; flex: 1; height: 42px; }
-    button { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 8px; }
-    .btn-gen { background: #2563eb; color: #fff; }
-    .btn-gen:hover { background: #1d4ed8; }
-    #qr-box { margin: 22px auto 12px; display: flex; justify-content: center; align-items: center; min-height: 200px; background: #fafafa; border-radius: 12px; border: 1px dashed #ddd; padding: 15px; }
-    .btn-dl { background: #10b981; color: #fff; display: none; }
-    .btn-dl:hover { background: #059669; }
-    .back-link { display: inline-block; margin-top: 18px; font-size: 0.9rem; color: #2563eb; text-decoration: none; font-weight: 500; }
-    
-    /* Detailed SEO Article Section */
-    .seo-content { background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
-    .seo-content h2 { font-size: 1.35rem; color: #111; margin: 24px 0 10px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-    .seo-content h2:first-child { margin-top: 0; }
-    .seo-content h3 { font-size: 1.05rem; color: #222; margin: 14px 0 4px; }
-    .seo-content p, .seo-content li { font-size: 0.96rem; color: #444; margin-bottom: 12px; }
-    .seo-content ul, .seo-content ol { padding-left: 22px; margin-bottom: 16px; }
-    footer { text-align: center; margin-top: 24px; font-size: 0.85rem; color: #666; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free QR Code Generator - AllTypeSmartTool</title>
+    <script src="https://cloudflare.com"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 90%; max-width: 400px; text-align: center; }
+        h2 { color: #333; margin-bottom: 15px; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        #qrcode { margin-top: 20px; display: flex; justify-content: center; }
+        #downloadBtn { display: none; margin-top: 15px; background: #28a745; }
+        #downloadBtn:hover { background: #218838; }
+    </style>
 </head>
 <body>
 
-  <main class="wrapper">
-    <!-- Main QR Generator Tool -->
-    <section class="tool-box">
-      <h1>Free QR Code Generator</h1>
-      <p class="sub">Create and download high-quality custom QR codes for URLs, links, and text instantly.</p>
+<div class="container">
+    <h2>QR Code Generator</h2>
+    <input type="text" id="qrText" placeholder="Yahan URL ya text likhein..." />
+    <button onclick="generateQR()">Generate QR Code</button>
+    <div id="qrcode"></div>
+    <button id="downloadBtn" onclick="downloadQR()">Download QR Code</button>
+</div>
 
-      <label for="qr-text" class="sr-only">Enter Website URL or Text</label>
-      <input type="text" id="qr-text" placeholder="Enter URL or text (e.g. https://alltypesmarttool.com)" value="https://alltypesmarttool.com" />
-
-      <div class="options">
-        <select id="qr-size" aria-label="Select QR Code Size">
-          <option value="200">200 x 200 px (Small)</option>
-          <option value="300" selected>300 x 300 px (Medium)</option>
-          <option value="400">400 x 400 px (Large)</option>
-        </select>
-        <input type="color" id="qr-color" value="#000000" aria-label="Choose QR Code Color" title="Choose QR Color" />
-      </div>
-
-      <button class="btn-gen" onclick="generateQR()">Generate QR Code</button>
-
-      <div id="qr-box" role="img" aria-label="Generated QR Code Preview"></div>
-
-      <button class="btn-dl" id="dl-btn" onclick="downloadQR()">Download PNG Image</button>
-
-      <nav>
-        <a href="/" class="back-link">← Back to All Type Smart Tool Home</a>
-      </nav>
-    </section>
-
-    <!-- Detailed SEO Article & Guide -->
-    <article class="seo-content">
-      <h2>What is an Online QR Code Generator?</h2>
-      <p>A <strong>QR (Quick Response) Code Generator</strong> is a free web tool that converts any website link, plain text, contact information, or message into a scannable two-dimensional barcode. When someone scans the QR code using a smartphone camera or QR scanner app, they are instantly directed to your link or shown your text without typing anything manually.</p>
-
-      <h2>How to Create a Free QR Code Step-by-Step</h2>
-      <ol>
-        <li><strong>Enter Your Content:</strong> Type or paste your website URL, YouTube link, social media profile, or custom text into the input field above.</li>
-        <li><strong>Customize Size &amp; Color:</strong> Select your preferred resolution (from 200×200 px up to 400×400 px) and choose a foreground color that matches your brand or design.</li>
-        <li><strong>Generate Instantly:</strong> Click the <strong>Generate QR Code</strong> button to preview your scannable QR image right away.</li>
-        <li><strong>Download as PNG:</strong> Click <strong>Download PNG Image</strong> to save the high-resolution file directly to your mobile or computer.</li>
-      </ol>
-
-      <h2>Key Features of Our QR Code Maker</h2>
-      <ul>
-        <li><strong>100% Free &amp; Unlimited:</strong> Generate as many QR codes as you need with zero hidden fees or subscriptions.</li>
-        <li><strong>No Expiration Date:</strong> All QR codes created here are <em>static QR codes</em>, meaning your data is embedded directly inside the pattern and works forever.</li>
-        <li><strong>High Error Correction:</strong> Built with Level-H error correction so your QR code scans reliably even when printed on flyers, posters, or product packaging.</li>
-        <li><strong>Privacy Friendly:</strong> Your links and text are processed directly inside your browser—we never store or track your data on any server.</li>
-        <li><strong>No Watermarks:</strong> Download clean, professional PNG images ready for commercial or personal printing.</li>
-      </ul>
-
-      <h2>Where Can You Use Custom QR Codes?</h2>
-      <ul>
-        <li><strong>Business Cards &amp; Resumes:</strong> Link directly to your portfolio, LinkedIn profile, or company website.</li>
-        <li><strong>Restaurants &amp; Cafes:</strong> Share digital menus, feedback forms, or online ordering links on table tents.</li>
-        <li><strong>Posters, Flyers &amp; Banners:</strong> Drive offline customers straight to your landing page or event registration form.</li>
-        <li><strong>Product Packaging:</strong> Provide quick access to user manuals, warranty registration, or customer support.</li>
-      </ul>
-
-      <h2>Frequently Asked Questions (FAQs)</h2>
-      
-      <h3>1. Is this QR Code Generator completely free to use?</h3>
-      <p>Yes, this tool is 100% free. You do not need to create an account or sign up to generate and download high-quality QR codes.</p>
-
-      <h3>2. Do the generated QR codes ever expire?</h3>
-      <p>No. Because this tool generates static QR codes directly in your browser, they never expire and have no scan limits.</p>
-
-      <h3>3. Can I use colored QR codes for printing?</h3>
-      <p>Yes, you can pick any dark color using the color picker. For best scanning results, always keep a strong contrast between your dark QR pattern and a light background.</p>
-
-      <h3>4. What image format do I get after downloading?</h3>
-      <p>You get a crisp, high-resolution <strong>PNG image</strong> that works seamlessly across websites, social media, and print materials.</p>
-    </article>
-
-    <footer>
-      <p>&copy; 2026 All Type Smart Tool. All rights reserved.</p>
-    </footer>
-  </main>
-
-  <!-- Fast Cloudflare CDN for QRCode.js -->
-  <script src="https://cloudflare.com" defer></script>
-  <script>
+<script>
     function generateQR() {
-      const text = document.getElementById("qr-text").value.trim();
+        var text = document.getElementById("qrText").value.trim();
+        var qrContainer = document.getElementById("qrcode");
+        var downloadBtn = document.getElementById("downloadBtn");
+
+        if (!text) {
+            alert("Kripya pehle koi text ya link enter karein!");
+            return;
+        }
+
+        qrContainer.innerHTML = "";
+        new QRCode(qrContainer, {
+            text: text,
+            width: 200,
+            height: 200,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        setTimeout(function() {
+            downloadBtn.style.display = "block";
+        }, 300);
+    }
+
+    function downloadQR() {
+        var img = document.querySelector("#qrcode img");
+        var canvas = document.querySelector("#qrcode canvas");
+        var link = document.createElement("a");
+        link.download = "qrcode.png";
+        
+        if (img && img.src) {
+            link.href = img.src;
+        } else if (canvas) {
+            link.href = canvas.toDataURL("image/png");
+        }
+        link.click();
+    }
+</script>
+
+</body>
+</html>
