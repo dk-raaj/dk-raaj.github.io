@@ -623,12 +623,7 @@
         <strong>Are my uploaded photos and ID cards stored on your server?</strong>
         <p>No. All image resizing, ID card merging, QR generation, and PDF creation happen locally inside your own browser. Your files never leave your device.</p>
       </div>
-      <div class="faq-item">
-        <strong>How do the subscription plans work?</strong>
-        <p>Standard utility tools offer flexible micro-plans starting at ₹3/Day, ₹80/Month, or ₹750/Year, while full business software suites (GST Billing Pro and Inventory Pro) are available at ₹299/Month or ₹2,691/Year via UPI.</p>
-      </div>
-      <div class="faq-item">
-        <strong>How fast is account activation after UPI payment?</strong>
+      
         <p>Once you complete the UPI payment and enter your 12-digit UTR reference number, activation is processed immediately or verified by support within a few minutes.</p>
       </div>
       <div class="faq-item">
@@ -679,14 +674,12 @@
   </script>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("a, .tool-card, .card").forEach(function (card) {
-      const text = card.innerText || "";
-      if (!text.includes("GST Billing") && !text.includes("Inventory")) {
-        card.innerHTML = card.innerHTML.replace(/₹3\/Day\s*•\s*₹80\/Mo/gi, "Free Tool");
-      }
+    document.querySelectorAll(".price-pill").forEach(function (pill) {
+      pill.textContent = "Free Tool";
     });
   });
   </script>
+  
   <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js');
