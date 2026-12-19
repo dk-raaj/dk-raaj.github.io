@@ -549,7 +549,7 @@
             <input type="tel" id="regMobile" placeholder="10-digit mobile number" />
           </div>
         </div>
-        <button class="btn-primary" onclick="registerUser()">Register & Start <span id="trialLabelBtn">3</span>-Day Free Trial</button>
+    <button class="btn-primary" onclick="registerUser()">Register & Start Free</button>
       </div>
 
       <div id="loginBox" class="hidden">
@@ -572,23 +572,15 @@
         <div>
           <strong id="welcomeUserText">Welcome, User</strong>
           <div style="font-size:13px; margin-top:3px;">
-            Status: <span id="subStatusBadge" class="badge badge-trial">3-Day Free Trial</span>
+            Status: <span id="subStatusBadge" class="badge badge-trial">Free Plan</span>
             <span id="subDaysText" style="margin-left:6px; font-weight:600;"></span>
           </div>
         </div>
         <div>
-          <button class="btn-warning" onclick="openUpgradeModal()">⭐ Upgrade / Renew Plan</button>
+          
         </div>
       </div>
 
-      <div id="expiredLockBox" class="card hidden" style="text-align:center; padding:40px 20px;">
-        <div style="font-size:42px; margin-bottom:10px;">🔒</div>
-        <h2 style="color:var(--danger); margin-bottom:8px;">Your Trial / Subscription Has Expired</h2>
-        <p style="color:var(--muted); max-width:500px; margin:0 auto 18px;">
-          Please upgrade your subscription plan to continue generating unlimited GST Tax Invoices, Proforma Invoices, and Quotations.
-        </p>
-        <button class="btn-primary" onclick="openUpgradeModal()">Upgrade Plan Now (Starts at ₹<span id="lockStartPrice">299</span>)</button>
-      </div>
 
       <div id="invoiceWorkspace">
         <div class="doc-tabs no-print">
@@ -846,50 +838,7 @@
 
   </div>
 
-  <div id="upgradeModal" class="modal-backdrop hidden">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 style="font-size:18px; color:var(--secondary);">Upgrade Subscription Plan</h3>
-        <button class="btn-outline" style="padding:4px 10px;" onclick="closeUpgradeModal()">✕</button>
-      </div>
-      <p style="font-size:13px; color:var(--muted);">
-        Select a plan and pay directly via UPI to activate unlimited GST Invoices, Proforma & Quotations:
-      </p>
 
-      <div class="plan-grid">
-        <div class="plan-card selected" id="planCard1" onclick="selectPlan(1)">
-          <div class="p-name">1 Month</div>
-          <div class="p-price">₹<span id="modalPrice1">299</span></div>
-          <div class="p-days">30 Days</div>
-        </div>
-        <div class="plan-card" id="planCard3" onclick="selectPlan(3)">
-          <div class="p-name">3 Months</div>
-          <div class="p-price">₹<span id="modalPrice3">852</span></div>
-          <div class="p-days">90 Days</div>
-        </div>
-        <div class="plan-card" id="planCard12" onclick="selectPlan(12)">
-          <div class="p-name">1 Year</div>
-          <div class="p-price">₹<span id="modalPrice12">2691</span></div>
-          <div class="p-days">365 Days</div>
-        </div>
-      </div>
-
-      <div class="qr-box">
-        <div style="font-size:13px; font-weight:700; color:var(--secondary);">Scan & Pay via Any UPI App</div>
-        <img id="upiQrImage" src="" alt="UPI QR Code" />
-        <div style="font-size:14px; font-weight:700; color:var(--primary);">
-          Pay ₹<span id="selectedAmountText">299</span> to UPI ID: <span id="displayUpiId">dkraj7146@okaxis</span>
-        </div>
-      </div>
-
-      <div class="form-group" style="margin-bottom:14px;">
-        <label>Enter 12-Digit UPI Transaction / UTR Number *</label>
-        <input type="text" id="utrInput" maxlength="12" placeholder="e.g. 412345678901" />
-      </div>
-
-      <button class="btn-success" style="width:100%; padding:11px;" onclick="submitUtrPayment()">Submit Payment for Approval</button>
-    </div>
-  </div>
 
   <footer>
     Support By: <strong id="footerSupportPhone">9315181932</strong> | Powered by <strong>Rajput Dushyant</strong>
