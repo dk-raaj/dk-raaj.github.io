@@ -89,8 +89,9 @@
         alert("कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।");
         return;
       }
-      const url = `https://wa.me{code}${phone}${msg ? '?text=' + msg : ''}`;
-      window.open(url, "_blank");
+      const base = ["https:", "", "wa.me", code + phone].join("/");
+const url = base + (msg ? "?text=" + msg : "");
+window.open(url, "_blank");
     }
   </script>
 </body>
