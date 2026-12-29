@@ -1,146 +1,232 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Govt Exam Photo & Signature Resizer (KB Size) - AllTypeSmartTool.com</title>
-  <meta name="description" content="SSC, UPSC, Railway, Banking और Police फॉर्म के लिए पासपोर्ट फोटो और सिग्नेचर को 20KB, 50KB और निर्धारित साइज में बदलने का मुफ़्त टूल।" />
+  <title>Govt Exam Age Calculator (SSC, UPSC, Railway, Police) - AllTypeSmartTool.com</title>
+  <meta name="description" content="Calculate your exact age in years, months, and days on official government exam cutoff dates with OBC, SC, ST, and PwBD age relaxation check." />
+  <meta name="google-adsense-account" content="ca-pub-9799991454659161" />
+  <link rel="canonical" href="https://alltypesmarttool.com" />
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #22c55e; }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 800px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    input, select { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
-    button { width: 100%; padding: 14px; margin-top: 16px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
-    .result-box { display: none; margin-top: 18px; text-align: center; padding: 16px; background: var(--bg); border-radius: 10px; border: 1px solid var(--accent); }
-    .result-box img { max-width: 240px; border-radius: 6px; border: 1px solid var(--border); margin-bottom: 10px; }
-    .dl-btn { display: inline-block; padding: 12px 24px; background: var(--success); color: #0f172a; font-weight: 700; border-radius: 8px; text-decoration: none; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header, footer {
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      text-align: center;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+      margin-top: 40px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    nav a, footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 850px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      background: var(--primary);
+      color: #0b1120;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      background: #0f172a;
+      border: 1px solid var(--success);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .age-big {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--success);
+      margin-bottom: 8px;
+    }
+    .guide-section h2, .guide-section h3 { color: var(--primary); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="index.html">← AllTypeSmartTool.com</a>
-      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
-    </header>
 
-    <div class="card">
-      <h1>Exam Photo & Signature Resizer</h1>
-      <p class="sub">सरकारी परीक्षा फॉर्म (SSC, UPSC, Railway, Police) के लिए फोटो और हस्ताक्षर का KB साइज और पिक्सल सेट करें।</p>
+<header>
+  <h2 style="margin:0 0 8px;">⚡ AllTypeSmartTool.com</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 
-      <div class="grid">
-        <div>
-          <label>1. फोटो / सिग्नेचर चुनें</label>
-          <input type="file" id="photoInput" accept="image/*" />
-        </div>
-        <div>
-          <label>2. प्रीसेट चुनें (Preset)</label>
-          <select id="presetSelect" onchange="applyPreset()">
-            <option value="photo">Passport Photo (200×230 px, ~35KB)</option>
-            <option value="sign">Signature (140×60 px, ~15KB)</option>
-            <option value="custom">Custom Size</option>
-          </select>
-        </div>
-        <div>
-          <label>चौड़ाई (Width px)</label>
-          <input type="number" id="imgW" value="200" />
-        </div>
-        <div>
-          <label>ऊंचाई (Height px)</label>
-          <input type="number" id="imgH" value="230" />
-        </div>
-        <div>
-          <label>क्वालिटी (Quality 10-100%)</label>
-          <input type="number" id="imgQual" value="80" min="10" max="100" />
-        </div>
+<div class="container">
+  <div class="card">
+    <h1 style="margin-top:0; color:#38bdf8; font-size:24px;">🎂 Govt Exam Age Calculator</h1>
+    <p style="color:var(--muted); margin-top:-6px;">Calculate your exact age on official exam cutoff dates for SSC, UPSC, Railway, IBPS, and State Police recruitment.</p>
+
+    <div class="grid">
+      <div>
+        <label>Date of Birth (DOB)</label>
+        <input type="date" id="dob" />
       </div>
-
-      <button onclick="resizeExamPhoto()">Resize & Compress Image</button>
-
-      <div class="result-box" id="resultBox">
-        <img id="resImg" alt="Resized Photo" />
-        <div id="sizeInfo" style="color: var(--accent); font-weight: 700; margin-bottom: 12px;"></div>
-        <a id="dlPhoto" class="dl-btn" download="exam-photo.jpg">Download Resized JPG</a>
+      <div>
+        <label>Age as on (Notification Cutoff Date)</label>
+        <input type="date" id="cutoffDate" />
+      </div>
+      <div>
+        <label>Category (For Relaxation Info)</label>
+        <select id="category">
+          <option value="0">General / UR (No Relaxation)</option>
+          <option value="3">OBC Non-Creamy Layer (+3 Years)</option>
+          <option value="5">SC / ST (+5 Years)</option>
+          <option value="10">PwBD General (+10 Years)</option>
+          <option value="13">PwBD OBC (+13 Years)</option>
+          <option value="15">PwBD SC/ST (+15 Years)</option>
+        </select>
       </div>
     </div>
 
-    <!-- AdSense & SEO Content Section Start -->
-    <div class="card" style="line-height: 1.7;">
-      <h2 style="color: var(--accent); margin-top: 0;">Exam Photo & Signature Resizer कैसे काम करता है?</h2>
-      <p style="color: var(--muted);">सरकारी नौकरी के ऑनलाइन फॉर्म (जैसे SSC, UPSC, Railway, IBPS, और State Police) भरते समय पासपोर्ट साइज फोटो और सिग्नेचर को निर्धारित KB साइज और पिक्सल (Width x Height) में अपलोड करना अनिवार्य होता है। यह टूल आपकी फोटो और हस्ताक्षर को बिना क्वालिटी खराब किए सही आकार में बदल देता है।</p>
+    <button class="btn" onclick="calculateExactAge()">Calculate Exact Age</button>
 
-      <h3 style="margin-top: 20px;">फोटो और सिग्नेचर रिसाइज करने के स्टेप्स</h3>
-      <ol style="color: var(--muted); padding-left: 20px;">
-        <li><strong>फोटो या सिग्नेचर चुनें:</strong> अपने मोबाइल या कंप्यूटर से इमेज अपलोड करें।</li>
-        <li><strong>प्रीसेट या पिक्सल चुनें:</strong> फोटो (200×230) या सिग्नेचर (140×60) या कस्टम साइज़ भरें।</li>
-        <li><strong>Resize पर क्लिक करें:</strong> टूल तुरंत नया KB साइज दिखाएगा जिसे आप एक क्लिक में डाउनलोड कर सकते हैं।</li>
-      </ol>
-
-      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: क्या मेरी निजी फोटो इंटरनेट पर सेव होती है?</strong><br>
-      <span style="color: var(--muted);">उत्तर: बिल्कुल नहीं। सारा काम आपके फोन के ब्राउज़र में ही होता है, आपकी फोटो किसी सर्वर पर नहीं जाती।</span></p>
-
-      <p style="margin-bottom: 0;"><strong>प्रश्न 2: सरकारी फॉर्म में फोटो का सामान्य साइज क्या होता है?</strong><br>
-      <span style="color: var(--muted);">उत्तर: अधिकांश सरकारी परीक्षाओं में फोटो का साइज 20KB से 50KB और सिग्नेचर का साइज 10KB से 20KB के बीच मांगा जाता है।</span></p>
+    <div class="result-box" id="resultBox">
+      <div class="age-big" id="exactAgeText"></div>
+      <div id="extraStats" style="color:var(--muted); font-size:14px;"></div>
     </div>
-    <!-- AdSense & SEO Content Section End -->
   </div>
 
-  <script>
-    function applyPreset() {
-      const p = document.getElementById("presetSelect").value;
-      if (p === "photo") {
-        document.getElementById("imgW").value = 200;
-        document.getElementById("imgH").value = 230;
-        document.getElementById("imgQual").value = 80;
-      } else if (p === "sign") {
-        document.getElementById("imgW").value = 140;
-        document.getElementById("imgH").value = 60;
-        document.getElementById("imgQual").value = 75;
-      }
+  <div class="card guide-section">
+    <h2>How to Use the Govt Exam Age Calculator</h2>
+    <p>Every competitive recruitment notification—including <strong>SSC CGL, CHSL, GD Constable, UPSC Civil Services, RRB NTPC, IBPS PO/Clerk, and State Police exams</strong>—specifies a strict age cutoff date (such as 1st January or 1st August). Calculating exact age manually in years, months, and days can easily lead to mistakes while filling online forms.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+    <ol>
+      <li><strong>Select Date of Birth:</strong> Enter your exact birth date as printed on your Class 10th (Matriculation) certificate.</li>
+      <li><strong>Enter Cutoff Date:</strong> Choose the reference date mentioned in the official recruitment notification (by default, today's date is selected).</li>
+      <li><strong>Choose Category:</strong> Select your reservation category to view standard central government upper-age relaxation rules.</li>
+      <li><strong>Click Calculate:</strong> Instantly view your exact age in Years, Months, and Days along with total days lived.</li>
+    </ol>
+
+    <h3>Frequently Asked Questions (FAQs)</h3>
+    <p><strong>1. Which document is valid for Date of Birth in government exams?</strong><br>Your Class 10th (High School / Matriculation) board certificate is universally accepted as the official proof of Date of Birth.</p>
+    <p><strong>2. Is my personal birth date saved on any server?</strong><br>No. All calculations happen locally inside your web browser and no data is stored or transmitted anywhere.</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 AllTypeSmartTool.com — Managed and built by Rajput Dushyant</p>
+  <p>
+    <a href="index.html">Home</a> |
+    <a href="about.html">About Us</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="terms.html">Terms &amp; Conditions</a> |
+    <a href="contact.html">Contact Us</a>
+  </p>
+</footer>
+
+<script>
+  document.getElementById('cutoffDate').valueAsDate = new Date();
+
+  function calculateExactAge() {
+    const dobVal = document.getElementById('dob').value;
+    const cutVal = document.getElementById('cutoffDate').value;
+    const relax = parseInt(document.getElementById('category').value) || 0;
+
+    if (!dobVal || !cutVal) {
+      alert('Please select both Date of Birth and Cutoff Date.');
+      return;
     }
 
-    function resizeExamPhoto() {
-      const file = document.getElementById("photoInput").files[0];
-      if (!file) { alert("कृपया पहले फोटो या सिग्नेचर चुनें।"); return; }
+    const dob = new Date(dobVal);
+    const cut = new Date(cutVal);
 
-      const w = parseInt(document.getElementById("imgW").value) || 200;
-      const h = parseInt(document.getElementById("imgH").value) || 230;
-      const q = (parseInt(document.getElementById("imgQual").value) || 80) / 100;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-
-          const dataUrl = canvas.toDataURL("image/jpeg", q);
-          const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
-
-          document.getElementById("resImg").src = dataUrl;
-          document.getElementById("sizeInfo").innerText = `नया साइज़: ${kb} KB (${w} × ${h} px)`;
-          const dl = document.getElementById("dlPhoto");
-          dl.href = dataUrl;
-          dl.download = `exam-${w}x${h}-${kb}kb.jpg`;
-          document.getElementById("resultBox").style.display = "block";
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+    if (dob > cut) {
+      alert('Date of Birth cannot be after the Cutoff Date.');
+      return;
     }
-  </script>
+
+    let years = cut.getFullYear() - dob.getFullYear();
+    let months = cut.getMonth() - dob.getMonth();
+    let days = cut.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months--;
+      const prevMonthDays = new Date(cut.getFullYear(), cut.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    const totalDays = Math.floor((cut - dob) / (1000 * 60 * 60 * 24));
+    const relaxText = relax > 0 ? `Standard Upper Age Relaxation: +${relax} Years` : 'Category: General / Unreserved';
+
+    document.getElementById('exactAgeText').innerText = `${years} Years, ${months} Months, ${days} Days`;
+    document.getElementById('extraStats').innerText = `Total Days: ${totalDays.toLocaleString()} days | ${relaxText}`;
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
 </body>
 </html>
