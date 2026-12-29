@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Website to App Converter (PWA Manifest Generator) - AllTypeSmartTool.com</title>
-  <meta name="description" content="बिना कोडिंग के अपनी वेबसाइट को मोबाइल ऐप (PWA / WebView) में बदलने के लिए manifest.json और ऐप कॉन्फ़िगरेशन तैयार करने का मुफ़्त टूल।" />
+  <meta name="description" content="बिना कोडिंग के अपनी वेबसाइट को मोबाइल ऐप (PWA / WebView) में बदलने के लिए manifest.json और ऐप कोड तैयार करें।" />
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #22c55e; }
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #4ade80; }
     * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
     .container { max-width: 800px; margin: 0 auto; }
@@ -18,78 +18,104 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
-    button { width: 100%; padding: 14px; margin-top: 16px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
-    pre { display: none; background: var(--bg); padding: 14px; border-radius: 8px; border: 1px solid var(--accent); color: var(--success); overflow-x: auto; font-size: 13px; margin-top: 16px; }
+    button { width: 100%; padding: 14px; margin-top: 16px; background: var(--accent); color: #0f172a; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; }
+    pre { background: var(--bg); padding: 14px; border-radius: 8px; border: 1px solid var(--accent); color: var(--success); overflow-x: auto; font-size: 13px; margin: 0; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="index.html">← AllTypeSmartTool.com</a>
-      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
-    </header>
+<div class="container">
+  <header>
+    <a href="index.html">← AllTypeSmartTool.com</a>
+    <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
+  </header>
 
-    <div class="card">
-      <h1>Website to App Converter (PWA Builder)</h1>
-      <p class="sub">अपनी वेबसाइट को मोबाइल ऐप (Installable Web App) बनाने के लिए आवश्यक Manifest कोड तैयार करें।</p>
+  <div class="card">
+    <h1>Website to App Converter (PWA Builder)</h1>
+    <p class="sub">अपनी वेबसाइट को मोबाइल ऐप (Installable Web App) बनाने के लिए आवश्यक Manifest कोड तैयार करें।</p>
 
-      <div class="grid">
-        <div><label>ऐप का नाम (App Name)</label><input type="text" id="appName" placeholder="AllType Smart Tool" /></div>
-        <div><label>छोटा नाम (Short Name)</label><input type="text" id="shortName" placeholder="SmartTool" /></div>
-        <div><label>वेबसाइट URL</label><input type="url" id="siteUrl" placeholder="https://alltypesmarttool.com" /></div>
-        <div><label>थीम कलर (Theme Color)</label><input type="color" id="themeCol" value="#0f172a" style="height:44px;padding:4px;" /></div>
-      </div>
+    <div class="grid">
+      <div><label>ऐप का नाम (App Name)</label><input type="text" id="appName" placeholder="AllType Smart Tool" /></div>
+      <div><label>छोटा नाम (Short Name)</label><input type="text" id="shortName" placeholder="SmartTool" /></div>
+      <div><label>वेबसाइट URL</label><input type="url" id="siteUrl" placeholder="https://alltypesmarttool.com" /></div>
+      <div><label>थीम कलर (Theme Color)</label><input type="color" id="themeColor" value="#0f172a" style="height:44px; padding:4px;" /></div>
+    </div>
 
-      <button onclick="generateAppConfig()">Generate App Manifest & Guide</button>
+    <button onclick="generateAppConfig()">Generate App Manifest & Guide</button>
+
+    <div id="resultBox" style="display:none; margin-top:18px;">
+      <p style="font-size:13px; color:#4ade80; margin:0 0 6px 0;">
+        1. इसे अपनी वेबसाइट के रूट फोल्डर में <b>manifest.json</b> नाम से सेव करें:
+      </p>
+      <button type="button" onclick="copyText('manifestOut', this)" style="margin-top:0; margin-bottom:8px; padding:8px; font-size:13px;">Copy manifest.json</button>
       <pre id="manifestOut"></pre>
+
+      <p style="font-size:13px; color:#4ade80; margin:16px 0 6px 0;">
+        2. इस कोड को अपनी वेबसाइट के <b>&lt;head&gt;</b> टैग के अंदर पेस्ट करें:
+      </p>
+      <button type="button" onclick="copyText('htmlTagOut', this)" style="margin-top:0; margin-bottom:8px; padding:8px; font-size:13px;">Copy HTML Tag</button>
+      <pre id="htmlTagOut"></pre>
     </div>
-
-    <!-- AdSense & SEO Content Section Start -->
-    <div class="card" style="line-height: 1.7;">
-      <h2 style="color: var(--accent); margin-top: 0;">Website to App Converter कैसे काम करता है?</h2>
-      <p style="color: var(--muted);">यह ऑनलाइन <strong>Website to App Tool</strong> ब्लॉगर्स, वेबसाइट मालिकों और डेवलपर्स को अपनी रिस्पॉन्सिव वेबसाइट को एक इंस्टॉल करने योग्य मोबाइल ऐप (PWA / WebView) के रूप में तैयार करने में मदद करता है, जिससे यूज़र सीधे अपने फोन की होम स्क्रीन से आपकी साइट का उपयोग कर सकें।</p>
-
-      <h3 style="margin-top: 20px;">वेबसाइट को ऐप में बदलने के स्टेप्स</h3>
-      <ol style="color: var(--muted); padding-left: 20px;">
-        <li><strong>ऐप का नाम और URL डालें:</strong> अपनी लाइव वेबसाइट का पूरा लिंक और ऐप का नाम दर्ज करें।</li>
-        <li><strong>Manifest जनरेट करें:</strong> तैयार कोड को कॉपी करके अपनी वेबसाइट में <code>manifest.json</code> के रूप में सेव करें।</li>
-        <li><strong>मोबाइल पर इंस्टॉल करें:</strong> Chrome में "Add to Home Screen" पर क्लिक करते ही आपकी वेबसाइट एक असली ऐप की तरह खुलने लगेगी।</li>
-      </ol>
-
-      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: क्या वेबसाइट में बदलाव करने पर ऐप अपने आप अपडेट हो जाता है?</strong><br>
-      <span style="color: var(--muted);">उत्तर: जी हाँ, क्योंकि यह आपकी लाइव वेबसाइट से जुड़ा होता है, इसलिए वेबसाइट पर किया गया हर नया अपडेट ऐप में तुरंत दिखने लगता है।</span></p>
-
-      <p style="margin-bottom: 0;"><strong>प्रश्न 2: इसके लिए किस तरह की वेबसाइट सबसे अच्छी रहती है?</strong><br>
-      <span style="color: var(--muted);">उत्तर: एक मोबाइल-फ्रेंडली (Responsive) और HTTPS सुरक्षित वेबसाइट सबसे बेहतरीन ऐप अनुभव देती है।</span></p>
-    </div>
-    <!-- AdSense & SEO Content Section End -->
   </div>
 
-  <script>
-    function generateAppConfig() {
-      const name = document.getElementById("appName").value.trim() || "My Smart App";
-      const shortName = document.getElementById("shortName").value.trim() || "SmartApp";
-      const url = document.getElementById("siteUrl").value.trim() || "https://alltypesmarttool.com";
-      const color = document.getElementById("themeCol").value;
+  <!-- AdSense & SEO Content Section Start -->
+  <div class="card" style="line-height: 1.7;">
+    <h2 style="color: var(--accent); margin-top: 0;">Website to App Converter कैसे काम करता है?</h2>
+    <p style="color: var(--muted);">यह ऑनलाइन <strong>Website to App Tool</strong> ब्लॉगर्स, वेबसाइट मालिकों और डेवलपर्स को अपनी वेबसाइट को <strong>Progressive Web App (PWA)</strong> में बदलने की सुविधा देता है। इसके लिए आपको किसी महंगे सॉफ्टवेयर या कोडिंग की ज़रूरत नहीं है।</p>
 
-      const manifest = {
-        name: name,
-        short_name: shortName,
-        start_url: url,
-        display: "standalone",
-        background_color: color,
-        theme_color: color,
-        icons: [
-          { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/icon-512.png", sizes: "512x512", type: "image/png" }
-        ]
-      };
+    <h3 style="margin-top: 20px;">वेबसाइट को ऐप में बदलने के स्टेप्स:</h3>
+    <ol style="color: var(--muted); padding-left: 20px;">
+      <li><strong>ऐप का नाम और URL डालें:</strong> सबसे पहले अपनी वेबसाइट का पूरा लिंक और ऐप का नाम दर्ज करें।</li>
+      <li><strong>Manifest फ़ाइल सेव करें:</strong> तैयार कोड को कॉपी करके अपनी वेबसाइट में <code>manifest.json</code> के रूप में सेव करें।</li>
+      <li><strong>मोबाइल पर इंस्टॉल करें:</strong> Chrome में "Add to Home Screen" पर क्लिक करते ही आपकी वेबसाइट एक असली ऐप की तरह खुलने लगेगी।</li>
+    </ol>
 
-      const out = document.getElementById("manifestOut");
-      out.innerText = "// इसे अपनी वेबसाइट के रूट फोल्डर में manifest.json नाम से सेव करें:\n\n" + JSON.stringify(manifest, null, 2);
-      out.style.display = "block";
-    }
-  </script>
+    <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
+    <p style="margin-bottom: 12px;"><strong>Q1: क्या वेबसाइट में बदलाव करने पर ऐप अपने आप अपडेट हो जाता है?</strong><br>
+    <span style="color: var(--muted);"><strong>उत्तर:</strong> जी हाँ, चूंकि यह आपकी लाइव वेबसाइट से जुड़ा होता है, इसलिए वेबसाइट पर किया गया हर नया अपडेट ऐप में तुरंत दिखने लगता है।</span></p>
+
+    <p style="margin-bottom: 0;"><strong>Q2: इसके लिए किस तरह की वेबसाइट सबसे अच्छी रहती है?</strong><br>
+    <span style="color: var(--muted);"><strong>उत्तर:</strong> एक मोबाइल-फ्रेंडली (Responsive) और HTTPS सुरक्षित वेबसाइट सबसे बेहतरीन ऐप अनुभव देती है।</span></p>
+  </div>
+  <!-- AdSense & SEO Content Section End -->
+</div>
+
+<script>
+function generateAppConfig() {
+  const name = document.getElementById("appName").value.trim() || "My Smart App";
+  const shortName = document.getElementById("shortName").value.trim() || "SmartApp";
+  let url = document.getElementById("siteUrl").value.trim() || "https://alltypesmarttool.com";
+  const color = document.getElementById("themeColor").value;
+
+  if (!url.startsWith("http://") && !url.startsWith("https://")) {
+    url = "https://" + url;
+  }
+
+  const manifest = {
+    name: name,
+    short_name: shortName,
+    start_url: url,
+    display: "standalone",
+    background_color: color,
+    theme_color: color,
+    icons: [
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png" }
+    ]
+  };
+
+  document.getElementById("manifestOut").innerText = JSON.stringify(manifest, null, 2);
+  document.getElementById("htmlTagOut").innerText = `<link rel="manifest" href="/manifest.json">\n<meta name="theme-color" content="${color}">`;
+  document.getElementById("resultBox").style.display = "block";
+}
+
+function copyText(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.innerText;
+    btn.innerText = "Copied! ✅";
+    setTimeout(() => btn.innerText = old, 2000);
+  });
+}
+</script>
 </body>
 </html>
