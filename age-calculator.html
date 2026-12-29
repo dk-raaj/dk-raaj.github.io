@@ -1,177 +1,149 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Govt Exam Age Calculator - AllTypeSmartTool.com</title>
-  <meta name="description" content="UPSC, SSC, Banking, Railway और Police भर्ती के लिए सटीक उम्र और कैटेगरी छूट (Age Relaxation) जांचने का मुफ़्त ऑनलाइन कैलकुलेटर।" />
+  <title>Govt Exam Age Calculator (SSC, UPSC, Railway, Police) - AllTypeSmartTool.com</title>
+  <meta name="description" content="Calculate your exact age in years, months, and days on official government exam cutoff dates with OBC, SC, ST, and PwBD age relaxation check." />
+  <meta name="google-adsense-account" content="ca-pub-9799991454659161" />
+  <link rel="canonical" href="https://alltypesmarttool.com" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
-      --success: #22c55e;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 800px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    h1 { font-size: 22px; margin: 0 0 8px 0; color: var(--accent); }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; }
-    button { width: 100%; padding: 14px; margin-top: 18px; background: var(--accent); color: #0f172a; font-weight: 700; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
-    button:hover { opacity: 0.9; }
-    .result-box { display: none; margin-top: 20px; padding: 18px; background: var(--bg); border-radius: 10px; border: 1px solid var(--accent); }
-    .age-big { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
-    .badge { display: inline-block; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 14px; margin-top: 8px; }
-    .eligible { background: rgba(34, 197, 94, 0.15); color: var(--success); border: 1px solid var(--success); }
-    .not-eligible { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --primary: #38bdf8; --success: #10b981; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header, footer { background: #0b1120; border-bottom: 1px solid var(--border); padding: 14px 20px; text-align: center; }
+    footer { border-top: 1px solid var(--border); border-bottom: none; margin-top: 40px; font-size: 14px; color: var(--muted); }
+    nav a, footer a { color: var(--primary); text-decoration: none; margin: 0 10px; font-weight: 600; }
+    .container { max-width: 850px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, select { width: 100%; padding: 10px 12px; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 15px; }
+    .btn { width: 100%; margin-top: 18px; padding: 12px; background: var(--primary); color: #0b1120; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .result-box { display: none; margin-top: 20px; padding: 18px; background: #0f172a; border: 1px solid var(--success); border-radius: 10px; text-align: center; }
+    .age-big { font-size: 24px; font-weight: 800; color: var(--success); margin-bottom: 8px; }
+    .guide-section h2, .guide-section h3 { color: var(--primary); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="index.html">← AllTypeSmartTool.com</a>
-      <span style="color: var(--success); font-size: 13px; font-weight: 600;">● 100% Free Tool</span>
-    </header>
 
-    <div class="card">
-      <h1>Govt Exam Age Calculator</h1>
-      <p class="sub">सरकारी परीक्षाओं (UPSC, SSC, Railway, Police, Banking) के लिए अपनी सटीक आयु और पात्रता जांचें।</p>
+<header>
+  <h2 style="margin:0 0 8px;">⚡ AllTypeSmartTool.com</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 
-      <div class="grid">
-        <div>
-          <label>जन्म तिथि (Date of Birth)</label>
-          <input type="date" id="dob" />
-        </div>
-        <div>
-          <label>कट-ऑफ तारीख (Cut-off Date)</label>
-          <input type="date" id="cutoff" />
-        </div>
-        <div>
-          <label>अधिकतम आयु सीमा (वर्षों में)</label>
-          <input type="number" id="maxAge" value="28" min="15" max="65" />
-        </div>
-        <div>
-          <label>कैटेगरी छूट (Age Relaxation)</label>
-          <select id="relaxation">
-            <option value="0">General / EWS (0 वर्ष छूट)</option>
-            <option value="3">OBC (3 वर्ष छूट)</option>
-            <option value="5">SC / ST (5 वर्ष छूट)</option>
-            <option value="10">PwBD / Divyang (10 वर्ष छूट)</option>
-          </select>
-        </div>
+<div class="container">
+  <div class="card">
+    <h1 style="margin-top:0; color:#38bdf8; font-size:24px;">🎂 Govt Exam Age Calculator</h1>
+    <p style="color:var(--muted); margin-top:-6px;">Calculate your exact age on official exam cutoff dates for SSC, UPSC, Railway, IBPS, and State Police recruitment.</p>
+
+    <div class="grid">
+      <div>
+        <label>Date of Birth (DOB)</label>
+        <input type="date" id="dob" />
       </div>
-
-      <button onclick="calculateAge()">Calculate Exact Age</button>
-
-      <div class="result-box" id="resultBox">
-        <div class="age-big" id="exactAgeText"></div>
-        <div id="totalDaysText" style="color: var(--muted); font-size: 14px;"></div>
-        <div id="eligibilityBadge"></div>
+      <div>
+        <label>Age as on (Notification Cutoff Date)</label>
+        <input type="date" id="cutoffDate" />
+      </div>
+      <div>
+        <label>Category (For Relaxation Info)</label>
+        <select id="category">
+          <option value="0">General / UR (No Relaxation)</option>
+          <option value="3">OBC Non-Creamy Layer (+3 Years)</option>
+          <option value="5">SC / ST (+5 Years)</option>
+          <option value="10">PwBD General (+10 Years)</option>
+          <option value="13">PwBD OBC (+13 Years)</option>
+          <option value="15">PwBD SC/ST (+15 Years)</option>
+        </select>
       </div>
     </div>
 
-    <!-- AdSense & SEO Content Section Start -->
-    <div class="card" style="line-height: 1.7;">
-      <h2 style="color: var(--accent); margin-top: 0;">Govt Exam Age Calculator कैसे काम करता है?</h2>
-      <p style="color: var(--muted);">यह मुफ़्त ऑनलाइन <strong>Government Exam Age Calculator</strong> खास तौर पर UPSC, SSC, Banking, Railway, Police और अन्य सरकारी भर्तियों की तैयारी करने वाले उम्मीदवारों के लिए बनाया गया है। इसकी मदद से आप किसी भी भर्ती की कट-ऑफ तारीख (Cut-off Date) के अनुसार अपनी सटीक उम्र (साल, महीने और दिन) और श्रेणी के अनुसार मिलने वाली आयु छूट (Age Relaxation) की तुरंत जांच कर सकते हैं।</p>
+    <button class="btn" onclick="calculateExactAge()">Calculate Exact Age</button>
 
-      <h3 style="margin-top: 20px;">इस टूल का उपयोग कैसे करें?</h3>
-      <ol style="color: var(--muted); padding-left: 20px;">
-        <li><strong>जन्म तिथि (Date of Birth) चुनें:</strong> अपनी 10वीं की मार्कशीट के अनुसार अपनी सही जन्म तिथि दर्ज करें।</li>
-        <li><strong>कट-ऑफ तारीख (Cut-off Date) डालें:</strong> भर्ती नोटिफिकेशन में दी गई आयु गणना की अंतिम तिथि चुनें।</li>
-        <li><strong>अधिकतम आयु और छूट भरें:</strong> सामान्य वर्ग की अधिकतम आयु सीमा और अपनी कैटेगरी (OBC/SC/ST आदि) चुनें।</li>
-        <li><strong>Calculate पर क्लिक करें:</strong> बटन दबाते ही आपको अपनी सटीक उम्र और पात्रता (Eligibility) का परिणाम मिल जाएगा।</li>
-      </ol>
-
-      <h3 style="margin-top: 20px;">मुख्य विशेषताएं</h3>
-      <ul style="color: var(--muted); padding-left: 20px;">
-        <li><strong>सटीक गणना:</strong> लीप ईयर (Leap Year) और महीनों के दिनों का ध्यान रखते हुए 100% सही परिणाम।</li>
-        <li><strong>Category Age Relaxation सपोर्ट:</strong> सरकारी नियमों के अनुसार आयु सीमा में छूट जोड़कर पात्रता जांचने की सुविधा।</li>
-        <li><strong>पूरी तरह सुरक्षित और मुफ़्त:</strong> आपकी जन्म तिथि या कोई भी जानकारी किसी सर्वर पर सेव नहीं होती।</li>
-      </ul>
-
-      <h3 style="margin-top: 20px;">अक्सर पूछे जाने वाले सवाल (FAQs)</h3>
-      <p style="margin-bottom: 12px;"><strong>प्रश्न 1: सरकारी परीक्षाओं के लिए उम्र की गणना किस तारीख से की जाती है?</strong><br>
-      <span style="color: var(--muted);">उत्तर: हर भर्ती बोर्ड अपने आधिकारिक नोटिफिकेशन में एक निश्चित तारीख (जैसे 1 जनवरी या 1 अगस्त) तय करता है, जिसे Cut-off Date कहा जाता है।</span></p>
-
-      <p style="margin-bottom: 0;"><strong>प्रश्न 2: क्या यह कैलकुलेटर सभी राज्यों की पुलिस और क्लर्क भर्तियों के लिए सही है?</strong><br>
-      <span style="color: var(--muted);">उत्तर: जी हाँ, आप किसी भी केंद्र या राज्य सरकार की परीक्षा के लिए नोटिफिकेशन की तारीख और आयु सीमा डालकर अपनी पात्रता जांच सकते हैं।</span></p>
+    <div class="result-box" id="resultBox">
+      <div class="age-big" id="exactAgeText"></div>
+      <div id="extraStats" style="color:var(--muted); font-size:14px;"></div>
     </div>
-    <!-- AdSense & SEO Content Section End -->
   </div>
-  <footer style="text-align:center; padding:24px 12px; color:#94a3b8; font-size:0.88rem; border-top:1px solid #1e293b; margin-top:30px;">
-    <p>&copy; 2026 AllTypeSmartTool.com - Managed and built by Rajput Dushyant</p>
-    <p style="margin-top:8px;">
-      <a href="index.html" style="color:#38bdf8; text-decoration:none; margin:0 8px;">Home</a> |
-      <a href="about.html" style="color:#38bdf8; text-decoration:none; margin:0 8px;">About Us</a> |
-      <a href="privacy.html" style="color:#38bdf8; text-decoration:none; margin:0 8px;">Privacy Policy</a> |
-      <a href="terms.html" style="color:#38bdf8; text-decoration:none; margin:0 8px;">Terms &amp; Conditions</a> |
-      <a href="contact.html" style="color:#38bdf8; text-decoration:none; margin:0 8px;">Contact Us</a>
-    </p>
-  </footer>
-  
-  <script>
-    document.getElementById("cutoff").valueAsDate = new Date();
 
-    function calculateAge() {
-      const dobVal = document.getElementById("dob").value;
-      const cutoffVal = document.getElementById("cutoff").value;
-      const maxAge = parseInt(document.getElementById("maxAge").value) || 28;
-      const relax = parseInt(document.getElementById("relaxation").value) || 0;
+  <div class="card guide-section">
+    <h2>How to Use the Govt Exam Age Calculator</h2>
+    <p>Every competitive recruitment notification—including <strong>SSC CGL, CHSL, GD Constable, UPSC Civil Services, RRB NTPC, IBPS PO/Clerk, and State Police exams</strong>—specifies a strict age cutoff date (such as 1st January or 1st August). Calculating exact age manually in years, months, and days can easily lead to mistakes while filling online forms.</p>
 
-      if (!dobVal || !cutoffVal) {
-        alert("कृपया जन्म तिथि और कट-ऑफ तारीख दोनों चुनें।");
-        return;
-      }
+    <h3>Step-by-Step Instructions</h3>
+    <ol>
+      <li><strong>Select Date of Birth:</strong> Enter your exact birth date as printed on your Class 10th (Matriculation) certificate.</li>
+      <li><strong>Enter Cutoff Date:</strong> Choose the reference date mentioned in the official recruitment notification (by default, today's date is selected).</li>
+      <li><strong>Choose Category:</strong> Select your reservation category to view standard central government upper-age relaxation rules.</li>
+      <li><strong>Click Calculate:</strong> Instantly view your exact age in Years, Months, and Days along with total days lived.</li>
+    </ol>
 
-      const dob = new Date(dobVal);
-      const cutoff = new Date(cutoffVal);
+    <h3>Frequently Asked Questions (FAQs)</h3>
+    <p><strong>1. Which document is valid for Date of Birth in government exams?</strong><br>Your Class 10th (High School / Matriculation) board certificate is universally accepted as the official proof of Date of Birth.</p>
+    <p><strong>2. Is my personal birth date saved on any server?</strong><br>No. All calculations happen locally inside your web browser and no data is stored or transmitted anywhere.</p>
+  </div>
+</div>
 
-      if (dob > cutoff) {
-        alert("जन्म तिथि कट-ऑफ तारीख से पहले की होनी चाहिए।");
-        return;
-      }
+<footer>
+  <p>© 2026 AllTypeSmartTool.com — Managed and built by Rajput Dushyant</p>
+  <p>
+    <a href="index.html">Home</a> |
+    <a href="about.html">About Us</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="terms.html">Terms &amp; Conditions</a> |
+    <a href="contact.html">Contact Us</a>
+  </p>
+</footer>
 
-      let years = cutoff.getFullYear() - dob.getFullYear();
-      let months = cutoff.getMonth() - dob.getMonth();
-      let days = cutoff.getDate() - dob.getDate();
+<script>
+  document.getElementById('cutoffDate').valueAsDate = new Date();
 
-      if (days < 0) {
-        months--;
-        const prevMonth = new Date(cutoff.getFullYear(), cutoff.getMonth(), 0);
-        days += prevMonth.getDate();
-      }
-      if (months < 0) {
-        years--;
-        months += 12;
-      }
+  function calculateExactAge() {
+    const dobVal = document.getElementById('dob').value;
+    const cutVal = document.getElementById('cutoffDate').value;
+    const relax = parseInt(document.getElementById('category').value) || 0;
 
-      const diffTime = Math.abs(cutoff - dob);
-      const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-      const allowedLimit = maxAge + relax;
-
-      document.getElementById("exactAgeText").innerText = `सटीक आयु: ${years} वर्ष, ${months} महीने, ${days} दिन`;
-      document.getElementById("totalDaysText").innerText = `कुल दिन: ${totalDays.toLocaleString()} दिन | आपकी अधिकतम आयु सीमा: ${allowedLimit} वर्ष`;
-
-      const badge = document.getElementById("eligibilityBadge");
-      if (years < allowedLimit || (years === allowedLimit && months === 0 && days === 0)) {
-        badge.innerHTML = `<span class="badge eligible">✔ आप इस भर्ती के लिए पात्र (Eligible) हैं</span>`;
-      } else {
-        badge.innerHTML = `<span class="badge not-eligible">✘ आपकी आयु अधिकतम सीमा (${allowedLimit} वर्ष) से अधिक है</span>`;
-      }
-
-      document.getElementById("resultBox").style.display = "block";
+    if (!dobVal || !cutVal) {
+      alert('Please select both Date of Birth and Cutoff Date.');
+      return;
     }
-  </script>
+
+    const dob = new Date(dobVal);
+    const cut = new Date(cutVal);
+
+    if (dob > cut) {
+      alert('Date of Birth cannot be after the Cutoff Date.');
+      return;
+    }
+
+    let years = cut.getFullYear() - dob.getFullYear();
+    let months = cut.getMonth() - dob.getMonth();
+    let days = cut.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months--;
+      const prevMonthDays = new Date(cut.getFullYear(), cut.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    const totalDays = Math.floor((cut - dob) / (1000 * 60 * 60 * 24));
+    const relaxText = relax > 0 ? `Standard Upper Age Relaxation: +${relax} Years` : 'Category: General / Unreserved';
+
+    document.getElementById('exactAgeText').innerText = `${years} Years, ${months} Months, ${days} Days`;
+    document.getElementById('extraStats').innerText = `Total Days: ${totalDays.toLocaleString()} days | ${relaxText}`;
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
 </body>
 </html>
