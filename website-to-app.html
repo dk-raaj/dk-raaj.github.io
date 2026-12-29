@@ -46,7 +46,7 @@
     <div id="actionBox" class="action-box">
       <p id="readyMsg" style="color: var(--success); font-weight: 600; font-size: 15px; margin: 0 0 12px 0;"></p>
       
-      <a id="apkLink" href="https://pwabuilder.com" target="_blank" rel="noopener" class="btn btn-green">
+      <a id="apkLink" href="https://pwabuilder.com" class="btn btn-green">
         📲 Download Android APK (Direct Builder)
       </a>
 
@@ -90,8 +90,11 @@ function prepareApp() {
 
   generatedJson = JSON.stringify(manifest, null, 2);
 
+  const builderUrl = new URL("https://pwabuilder.com");
+  builderUrl.searchParams.set("site", url);
+
   document.getElementById("readyMsg").innerText = "✅ \"" + name + "\" ऐप तैयार है! नीचे से चुनें:";
-  document.getElementById("apkLink").href = "https://pwabuilder.com" + encodeURIComponent(url);
+  document.getElementById("apkLink").href = builderUrl.toString();
   document.getElementById("actionBox").style.display = "block";
 }
 
