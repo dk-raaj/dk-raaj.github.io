@@ -46,12 +46,10 @@
     <div id="actionBox" class="action-box">
       <p id="readyMsg" style="color: var(--success); font-weight: 600; font-size: 15px; margin: 0 0 12px 0;"></p>
       
-      <!-- डायरेक्ट Android APK बनाने का बटन -->
-      <a id="apkLink" href="https://pwabuilder.com" target="_blank" class="btn btn-green">
+      <a id="apkLink" href="https://pwabuilder.com" target="_blank" rel="noopener" class="btn btn-green">
         📲 Download Android APK (Direct Builder)
       </a>
 
-      <!-- एक क्लिक में बनी-बनाई manifest.json फ़ाइल डाउनलोड -->
       <button type="button" onclick="downloadManifestFile()" class="btn btn-outline">
         ⬇️ Download Ready-Made App File (manifest.json)
       </button>
@@ -92,8 +90,8 @@ function prepareApp() {
 
   generatedJson = JSON.stringify(manifest, null, 2);
 
-  document.getElementById("readyMsg").innerText = `✅ "${name}" ऐप तैयार है! नीचे से चुनें:`;
-  document.getElementById("apkLink").href = `https://pwabuilder.com{encodeURIComponent(url)}`;
+  document.getElementById("readyMsg").innerText = "✅ \"" + name + "\" ऐप तैयार है! नीचे से चुनें:";
+  document.getElementById("apkLink").href = "https://pwabuilder.com" + encodeURIComponent(url);
   document.getElementById("actionBox").style.display = "block";
 }
 
