@@ -253,7 +253,7 @@
         
         
       </div>
-      <div class="count-pill">17 Smart Web &amp; Business Tools</div>
+      <div class="count-pill">17 Free Web &amp; Business Tools</div>
       <p class="hero-sub">Fast, browser-based business billing, government exam photo &amp; age calculators, ID/PDF utilities, and financial calculators designed for Indian users, students, and shopkeepers.</p>
       <input type="text" id="toolSearch" class="search-bar" placeholder="Search tools (GST, Photo, PDF, EMI, Age, QR, Resume...)" />
       <div class="tabs" id="catTabs">
@@ -272,7 +272,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🧾</div>
-            <span class="price-pill pro">₹299/Mo • ₹2,691/Yr</span>
+            <span class="price-pill pro">Free Tool</span>
           </div>
           <h2>GST Billing &amp; Invoice Pro</h2>
           <p>Create professional GST tax invoices, manage customer ledgers, track payments, and print A4/Thermal bills.</p>
@@ -287,7 +287,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">📦</div>
-            <span class="price-pill pro">₹299/Mo • ₹2,691/Yr</span>
+            <span class="price-pill pro">Free tool</span>
           </div>
           <h2>Inventory &amp; Stock Pro</h2>
           <p>Track product stock levels, purchase/sale entries, low-stock alerts, and daily business profit reports.</p>
@@ -302,7 +302,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🪪</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">Free tool </span>
           </div>
           <h2>Govt Exam Photo &amp; Sign Maker</h2>
           <p>Resize photos and signatures to exact SSC, UPSC, Railway &amp; IBPS KB/pixel specs with Name &amp; Date stamp.</p>
@@ -317,7 +317,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🎂</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">Free Tool</span>
           </div>
           <h2>Govt Exam Age Calculator</h2>
           <p>Calculate exact age in years, months, and days on exam cutoff dates with OBC/SC/ST relaxation check.</p>
@@ -332,7 +332,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🎓</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">Free Tool</span>
           </div>
           <h2>CGPA &amp; Percentage Converter</h2>
           <p>Convert 10-point CGPA to Percentage, calculate semester SGPA averages, and check total marks percentage.</p>
@@ -347,38 +347,11 @@
         <div>
           <div class="card-top">
             <div class="icon-box">📄</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">Free Tool</span>
           </div>
           <h2>Resume &amp; Bio-Data Maker</h2>
           <p>Build a clean job resume or marriage/official bio-data with photo preview and 1-click PDF export.</p>
         </div>
-        <button id="installAppBtn" style="display:none; background:#10b981; color:#0b111e; padding:8px 16px; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">
-  📲 Install App
-</button>
-
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js');
-  }
-
-  let deferredPrompt;
-  const installBtn = document.getElementById('installAppBtn');
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    installBtn.style.display = 'inline-block';
-  });
-
-  installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBtn.style.display = 'none';
-    }
-  });
-</script>
         
         <div class="card-foot">
           <span class="cat-label">Students &amp; Jobs</span>
@@ -390,7 +363,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🖼️</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">Free Tool</span>
           </div>
           <h2>Image Compressor &amp; Converter</h2>
           <p>Compress JPG, PNG, and WEBP photos to target KB size or convert formats offline inside your browser.</p>
@@ -405,7 +378,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">📱</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">Free Tool</span>
           </div>
           <h2>QR &amp; Barcode Generator</h2>
           <p>Generate high-resolution custom QR codes for links, UPI, WiFi, and Code-128 barcodes for retail products.</p>
@@ -420,7 +393,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🪪</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">Free Tool</span>
           </div>
           <h2>Front &amp; Back ID Card Joiner</h2>
           <p>Merge Aadhaar, PAN, Voter ID front &amp; back photos onto a single printable A4 page.</p>
@@ -435,7 +408,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">📑</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">Free Tool</span>
           </div>
           <h2>Image to PDF &amp; PDF Merger</h2>
           <p>Convert multiple photos into a single PDF document or combine PDF files offline.</p>
@@ -450,7 +423,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🏦</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">free tool</span>
           </div>
           <h2>Loan EMI &amp; SIP Calculator</h2>
           <p>Calculate home/car/personal loan monthly EMI, interest breakdown &amp; SIP returns.</p>
@@ -465,7 +438,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🧮</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">free tool</span>
           </div>
           <h2>Quick GST Tax Calculator</h2>
           <p>Add or remove 3%, 5%, 12%, 18%, and 28% GST with instant CGST, SGST, and IGST split.</p>
@@ -480,7 +453,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🏷️</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">free tool</span>
           </div>
           <h2>Discount &amp; Profit Margin Tool</h2>
           <p>Compute retail sale discounts, customer savings, cost-to-sale markup, and net profit percentage.</p>
@@ -495,7 +468,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">💬</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill"> free tool</span>
           </div>
           <h2>WhatsApp Direct Message</h2>
           <p>Send WhatsApp messages to any phone number worldwide without saving contacts in your phonebook.</p>
@@ -509,7 +482,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">✍️</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">free tool</span>
           </div>
           <h2>Word Counter &amp; Text Case Tool</h2>
           <p>Count words, characters, sentences, reading time, and convert text to UPPERCASE, lowercase, or Title Case.</p>
@@ -524,7 +497,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">🔐</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">free tool</span>
           </div>
           <h2>Strong Password Generator</h2>
           <p>Create cryptographically strong passwords with custom length, symbols, numbers, and strength meter.</p>
@@ -539,7 +512,7 @@
         <div>
           <div class="card-top">
             <div class="icon-box">📲</div>
-            <span class="price-pill">₹3/Day • ₹80/Mo</span>
+            <span class="price-pill">free tool</span>
           </div>
           <h2>Website to Android App Config</h2>
           <p>Generate PWA manifest, app icons, and WebView wrapper configuration for converting websites into apps.</p>
